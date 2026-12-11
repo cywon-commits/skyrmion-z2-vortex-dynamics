@@ -1,0 +1,11 @@
+FREE edge R=11.0 Rd=3.0R	ratios xx 0.773 yy 0.867 sqrt(det) 0.819
+FREE edge R=11.0 Rd=4.0R	ratios xx 0.862 yy 0.917 sqrt(det) 0.889
+FREE edge R=11.0 Rd=5.0R	ratios xx 0.910 yy 0.943 sqrt(det) 0.926
+FREE edge R=11.0 Rd=8.0R	ratios xx 0.967 yy 0.972 sqrt(det) 0.970
+FREE edge R=11.0 Rd=12.0R	ratios xx 0.989 yy 0.984 sqrt(det) 0.987
+Rd=3.0R	ratios xx 1.122 yy 1.049 sqrt(det) 1.085;  1 + 1.886/x^2 = 1.210  (free edge 1 - 1.886/x^2 = 0.790)
+Rd=4.0R	ratios xx 1.109 yy 1.043 sqrt(det) 1.076;  1 + 1.886/x^2 = 1.118  (free edge 1 - 1.886/x^2 = 0.882)
+Rd=5.0R	ratios xx 1.085 yy 1.032 sqrt(det) 1.058;  1 + 1.886/x^2 = 1.075  (free edge 1 - 1.886/x^2 = 0.925)
+Rd=8.0R	ratios xx 1.044 yy 1.011 sqrt(det) 1.028;  1 + 1.886/x^2 = 1.029  (free edge 1 - 1.886/x^2 = 0.971)
+Rd=12.0R	ratios xx 1.025 yy 1.002 sqrt(det) 1.013;  1 + 1.886/x^2 = 1.013  (free edge 1 - 1.886/x^2 = 0.987)
+R=16.0 Rd=5.0R	ratios xx 1.082 yy 1.036 sqrt(det) 1.058;  1 + 1.886/x^2 = 1.075  (free edge 1 - 1.886/x^2 = 0.925)

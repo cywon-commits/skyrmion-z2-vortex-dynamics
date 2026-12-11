@@ -1,0 +1,6 @@
+g=0.6 R=11.0 Rd=5.0R pin w=0.3 lam=5.0: Kxx/L -11.087 Kyy/L -5.133 sqrt(det)/L 7.544  u = -0.877  u/(xi^2/rho*) = -7.43  u/(xi^2/(w rho*)) = -2.23   min amp 0.019
+g=0.6 R=11.0 Rd=5.0R pin w=0.5 lam=20.0: Kxx/L 0.874 Kyy/L 0.699 sqrt(det)/L 0.782  u = 0.187  u/(xi^2/rho*) = 1.58  u/(xi^2/(w rho*)) = 0.79   min amp 0.004
+g=0.6 R=11.0 Rd=5.0R pin w=0.8 lam=5.0: Kxx/L 0.877 Kyy/L 0.670 sqrt(det)/L 0.767  u = 0.210  u/(xi^2/rho*) = 1.78  u/(xi^2/(w rho*)) = 1.42   min amp 0.005
+g=0.6 R=11.0 Rd=5.0R pin w=1.2 lam=5.0: Kxx/L 0.885 Kyy/L 0.567 sqrt(det)/L 0.708  u = 0.310  u/(xi^2/rho*) = 2.63  u/(xi^2/(w rho*)) = 3.15   min amp 0.001
+g=0.6 R=11.0 Rd=5.0R pin w=2.0 lam=5.0: Kxx/L 0.662 Kyy/L 0.336 sqrt(det)/L 0.471  u = 0.968  u/(xi^2/rho*) = 8.20  u/(xi^2/(w rho*)) = 16.40   min amp 0.000
+g=0.6 R=11.0 Rd=5.0R pin w=1.2 lam=20.0: Kxx/L 0.871 Kyy/L 0.508 sqrt(det)/L 0.665  u = 0.396  u/(xi^2/rho*) = 3.35  u/(xi^2/(w rho*)) = 4.02   min amp 0.000
