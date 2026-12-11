@@ -1,0 +1,7 @@
+R=11.0 Rd=3.0R h=0.25: Kxx=0.06226 Kyy=0.13743  London 0.08038 0.15702  ratios xx 0.775 yy 0.875 sqrt(det) 0.823;  point-image estimate 1 + K_img/sqrt(KL det) = 0.795
+R=11.0 Rd=4.0R h=0.25: Kxx=0.06915 Kyy=0.14519  London 0.08038 0.15702  ratios xx 0.860 yy 0.925 sqrt(det) 0.892;  point-image estimate 1 + K_img/sqrt(KL det) = 0.884
+R=11.0 Rd=5.0R h=0.25: Kxx=0.07285 Kyy=0.14915  London 0.08038 0.15702  ratios xx 0.906 yy 0.950 sqrt(det) 0.928;  point-image estimate 1 + K_img/sqrt(KL det) = 0.926
+R=11.0 Rd=8.0R h=0.25: Kxx=0.07730 Kyy=0.15377  London 0.08038 0.15702  ratios xx 0.962 yy 0.979 sqrt(det) 0.970;  point-image estimate 1 + K_img/sqrt(KL det) = 0.971
+R=11.0 Rd=12.0R h=0.25: Kxx=0.07901 Kyy=0.15550  London 0.08038 0.15702  ratios xx 0.983 yy 0.990 sqrt(det) 0.987;  point-image estimate 1 + K_img/sqrt(KL det) = 0.987
+R=8.0 Rd=5.0R h=0.25: ratios xx 0.909 yy 0.950 sqrt(det) 0.929;  point-image estimate 1 + K_img/sqrt(KL det) = 0.927
+R=16.0 Rd=5.0R h=0.25: ratios xx 0.903 yy 0.950 sqrt(det) 0.926;  point-image estimate 1 + K_img/sqrt(KL det) = 0.924

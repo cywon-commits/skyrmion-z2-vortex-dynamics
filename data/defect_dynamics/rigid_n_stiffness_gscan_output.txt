@@ -1,0 +1,8 @@
+g=0.53 R=11.0 Rd=5.0R bond:-1.0 d=0.5: residual 9.7e-08  Kxx=0.00172 (London 0.00262, ratio 0.655)  Kyy=0.00263 (London 0.00524, ratio 0.501)  sqrt(det) ratio 0.573  linear terms +4.55e-04,+2.03e-03
+  London Hessian at the actual zeros: xx 0.00259 yy 0.00520 xy +0.00008  sqrt(det) 0.00367;  measured/London: xx 0.662 yy 0.505 sqrt(det) 0.578
+g=0.56 R=11.0 Rd=5.0R bond:-1.0 d=0.5: residual 1.1e-07  Kxx=0.00402 (London 0.00511, ratio 0.786)  Kyy=0.00674 (London 0.01021, ratio 0.660)  sqrt(det) ratio 0.720  linear terms +5.15e-04,+4.14e-03
+  London Hessian at the actual zeros: xx 0.00507 yy 0.01014 xy +0.00017  sqrt(det) 0.00717;  measured/London: xx 0.792 yy 0.664 sqrt(det) 0.726
+g=0.65 R=11.0 Rd=5.0R bond:-1.0 d=0.5: residual 1.1e-07  Kxx=0.01020 (London 0.01193, ratio 0.855)  Kyy=0.01847 (London 0.02387, ratio 0.774)  sqrt(det) ratio 0.813  linear terms +1.13e-03,+9.72e-03
+  London Hessian at the actual zeros: xx 0.01184 yy 0.02370 xy +0.00040  sqrt(det) 0.01675;  measured/London: xx 0.861 yy 0.779 sqrt(det) 0.819
+g=0.53 R=16.0 Rd=5.0R bond:-1.0 d=0.5: residual 4.0e-07  Kxx=0.00085 (London 0.00124, ratio 0.682)  Kyy=0.00159 (London 0.00248, ratio 0.642)  sqrt(det) ratio 0.662  linear terms +1.86e-04,+9.03e-04
+  London Hessian at the actual zeros: xx 0.00120 yy 0.00245 xy +0.00003  sqrt(det) 0.00172;  measured/London: xx 0.704 yy 0.648 sqrt(det) 0.676
