@@ -1,0 +1,36 @@
+g=0.6 R=11.0 Rd=5.0R bond:3.0 d=0.5: residual 7.1e-07  Kxx=0.01074 (London 0.00824, ratio 1.303)  Kyy=0.00401 (London 0.01649, ratio 0.243)  sqrt(det) ratio 0.563  linear terms +1.06e-03,+2.13e-03
+  X = (0.0, 0.0)  zeros at ['(6.313,-0.696)', '(-6.440,-0.263)']
+  X = (0.0, 0.5)  zeros at ['(6.313,-0.696)', '(-6.441,-0.261)']
+  X = (0.0, -0.5)  zeros at ['(6.312,-0.696)', '(-6.439,-0.265)']
+/home/claude/skyrmion-z2-vortex-dynamics/run/../scripts/rigid_n_stiffness.py:37: RuntimeWarning: invalid value encountered in sqrt
+  f"Kyy={Kyy:.5f} (London {Ly:.5f}, ratio {Kyy/Ly:.3f})  sqrt(det) ratio {np.sqrt(Kxx*Kyy/(Lx*Ly)):.3f}  "
+g=0.6 R=11.0 Rd=5.0R bond:30.0 d=0.5: residual 3.5e-07  Kxx=0.04560 (London 0.00824, ratio 5.531)  Kyy=-0.06807 (London 0.01649, ratio -4.128)  sqrt(det) ratio nan  linear terms +1.60e-03,-3.39e-02
+  X = (0.0, 0.0)  zeros at ['(6.310,-0.696)', '(-6.440,-0.263)']
+  X = (0.0, 0.5)  zeros at ['(6.310,-0.696)', '(-6.440,-0.263)']
+  X = (0.0, -0.5)  zeros at ['(6.310,-0.696)', '(-6.440,-0.263)']
+g=0.6 R=11.0 Rd=5.0R bond:-1.0 d=0.5: residual 1.8e-07  Kxx=0.00690 (London 0.00824, ratio 0.837)  Kyy=0.01203 (London 0.01649, ratio 0.729)  sqrt(det) ratio 0.781  linear terms +1.08e-03,+6.16e-03
+  X = (0.0, 0.0)  zeros at ['(6.310,-0.696)', '(-6.440,-0.263)']
+  X = (0.0, 0.5)  zeros at ['(6.310,-0.696)', '(-6.440,-0.263)']
+  X = (0.0, -0.5)  zeros at ['(6.310,-0.696)', '(-6.440,-0.263)']
+g=0.6 R=8.0 Rd=5.0R bond:-1.0 d=0.5: residual 8.7e-08  Kxx=0.01175 (London 0.01559, ratio 0.754)  Kyy=0.01995 (London 0.03117, ratio 0.640)  sqrt(det) ratio 0.695  linear terms +1.54e-03,+1.08e-03
+  London Hessian at the actual zeros: xx 0.01390 yy 0.03026 xy -0.00073  sqrt(det) 0.02050;  measured/London: xx 0.846 yy 0.659 sqrt(det) 0.747
+g=0.6 R=11.0 Rd=5.0R bond:-1.0 d=0.5: residual 1.8e-07  Kxx=0.00690 (London 0.00824, ratio 0.837)  Kyy=0.01203 (London 0.01649, ratio 0.729)  sqrt(det) ratio 0.781  linear terms +1.08e-03,+6.16e-03
+  London Hessian at the actual zeros: xx 0.00818 yy 0.01637 xy +0.00028  sqrt(det) 0.01157;  measured/London: xx 0.843 yy 0.734 sqrt(det) 0.787
+g=0.6 R=16.0 Rd=5.0R bond:-1.0 d=0.5: residual 1.2e-07  Kxx=0.00320 (London 0.00390, ratio 0.820)  Kyy=0.00622 (London 0.00779, ratio 0.799)  sqrt(det) ratio 0.809  linear terms +1.47e-04,+3.29e-03
+  London Hessian at the actual zeros: xx 0.00378 yy 0.00772 xy +0.00009  sqrt(det) 0.00540;  measured/London: xx 0.845 yy 0.806 sqrt(det) 0.826
+Traceback (most recent call last):
+  File "/home/claude/skyrmion-z2-vortex-dynamics/run/../scripts/rigid_n_stiffness.py", line 47, in <module>
+    print("  X =",X," zeros at",["(%.3f,%.3f)"%tuple(z) for z in zpos[X]])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+g=0.6 R=22.0 Rd=4.0R bond:-1.0 d=0.5: residual 2.4e-07  Kxx=0.00150 (London 0.00206, ratio 0.726)  Kyy=0.00320 (London 0.00412, ratio 0.776)  sqrt(det) ratio 0.751  linear terms -4.88e-04,+1.09e-03
+  London Hessian at the actual zeros: xx 0.00205 yy 0.00411 xy -0.00000  sqrt(det) 0.00290;  measured/London: xx 0.731 yy 0.778 sqrt(det) 0.754
+Traceback (most recent call last):
+  File "/home/claude/skyrmion-z2-vortex-dynamics/run/../scripts/rigid_n_stiffness.py", line 47, in <module>
+    print("  X =",X," zeros at",["(%.3f,%.3f)"%tuple(z) for z in zpos[X]])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+g=0.6 R=11.0 Rd=3.0R bond:-1.0 d=0.5: residual 1.9e-07  Kxx=0.00330 (London 0.00824, ratio 0.400)  Kyy=0.00845 (London 0.01649, ratio 0.513)  sqrt(det) ratio 0.453  linear terms -2.49e-04,+7.38e-03
+  London Hessian at the actual zeros: xx 0.00818 yy 0.01637 xy +0.00028  sqrt(det) 0.01157;  measured/London: xx 0.403 yy 0.516 sqrt(det) 0.456
+g=0.6 R=11.0 Rd=8.0R bond:-1.0 d=0.5: residual 1.9e-07  Kxx=0.00788 (London 0.00824, ratio 0.955)  Kyy=0.01257 (London 0.01649, ratio 0.762)  sqrt(det) ratio 0.853  linear terms +8.19e-04,+6.50e-03
+  London Hessian at the actual zeros: xx 0.00818 yy 0.01637 xy +0.00028  sqrt(det) 0.01157;  measured/London: xx 0.963 yy 0.767 sqrt(det) 0.860

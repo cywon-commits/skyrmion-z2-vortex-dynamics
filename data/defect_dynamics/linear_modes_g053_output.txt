@@ -1,0 +1,20 @@
+== g=0.53 R=11 Rd/R=3
+g=0.53 R=11.0 bond:3: N=3945 moving=3484  max tangential residual 1.3e-06  Phi-Phi0 -2.97e-02
+London omega_X = 0.00086;  modes (omega>0 member of each pair):
+  omega 0.00249  period   2524.4  |dX| 0.223  sense CCW  tilt nan  |dX|/(R tilt/2) nan  A core(r<1.5
+  omega 0.02501  period    251.2  |dX| 0.093  sense CW  tilt nan  |dX|/(R tilt/2) nan  A core(r<1.5R
+== g=0.53 R=11 Rd/R=4
+g=0.53 R=11.0 bond:3: N=7026 moving=6401  max tangential residual 6.9e-06  Phi-Phi0 -7.58e-02
+London omega_X = 0.00086;  modes (omega>0 member of each pair):
+  omega 0.00118  period   5333.3  |dX| 0.240  sense CCW  tilt nan  |dX|/(R tilt/2) nan  A core(r<1.5
+  omega 0.01227  period    512.1  |dX| 0.285  sense CW  tilt nan  |dX|/(R tilt/2) nan  A core(r<1.5R
+== g=0.53 R=11 Rd/R=5
+g=0.53 R=11.0 bond:3: N=10973 moving=10183  max tangential residual 1.4e-06  Phi-Phi0 -6.33e-02
+London omega_X = 0.00086;  modes (omega>0 member of each pair):
+  omega 0.00069  period   9089.1  |dX| 0.246  sense CCW  tilt 0.0011  |dX|/(R tilt/2) 39.14  A core(
+  omega 0.00703  period    893.7  |dX| 0.284  sense CW  tilt 0.0199  |dX|/(R tilt/2) 2.59  A core(r<
+== g=0.53 R=11 Rd/R=8
+g=0.53 R=11.0 bond:3: N=28084 moving=26825  max tangential residual 2.8e-06  Phi-Phi0 -6.58e-02
+London omega_X = 0.00086;  modes (omega>0 member of each pair):
+  omega 0.00052  period  12058.7  |dX| 0.264  sense CCW  tilt 0.0003  |dX|/(R tilt/2) 151.54  A core
+  omega 0.00228  period   2759.3  |dX| 0.265  sense CW  tilt 0.0117  |dX|/(R tilt/2) 4.13  A core(r<
