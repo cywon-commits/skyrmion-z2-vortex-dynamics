@@ -1,0 +1,47 @@
+g=0.53 R=11.0 Rd=8.0R free zeros: residual 1.7e-07  X0=(-0.17,-0.09)  zeros at distance 7.41, 7.34 (rho* = 6.35)
+  three-body continuum: omega_X (pinned zeros) = 0.00086, omega_rel (free zeros) = 0.00764, |dZ|/|dX| = 7.83 opposite, same sense
+  omega 0.00006  |dX| 0.270 CCW  zeros |dz1| 0.282 CCW, |dz2| 0.351 CCW  common/X 1.17 (corr +1.00)  differential 0.042
+  omega 0.00215  |dX| 1.519 CW  zeros |dz1| 0.266 CW, |dz2| 0.299 CW  common/X 0.19 (corr -0.88)  differential 0.022
+  omega 0.00341  |dX| 0.002 CW  zeros |dz1| 0.084 CW, |dz2| 0.095 CW  common/X 2.82 (corr -0.79)  differential 0.090
+  omega 0.00505  |dX| 0.006 CW  zeros |dz1| 0.342 CCW, |dz2| 0.371 CCW  common/X 3.25 (corr +0.48)  differential 0.357
+  omega 0.00605  |dX| 0.092 CCW  zeros |dz1| 0.487 CCW, |dz2| 0.519 CCW  common/X 5.43 (corr -1.00)  differential 0.050
+  omega 0.00699  |dX| 0.008 CCW  zeros |dz1| 0.471 CCW, |dz2| 0.645 CCW  common/X 12.43 (corr -0.97)  differential 0.556
+  omega 0.00874  |dX| 0.170 CCW  zeros |dz1| 0.281 CCW, |dz2| 0.423 CCW  common/X 2.08 (corr +0.95)  differential 0.072
+  omega 0.00886  |dX| 0.059 CCW  zeros |dz1| 0.077 CCW, |dz2| 0.107 CCW  common/X 1.55 (corr +0.76)  differential 0.017
+g=0.56 R=11.0 Rd=8.0R free zeros: residual 5.7e-07  X0=(0.27,0.15)  zeros at distance 6.51, 6.48 (rho* = 6.35)
+  three-body continuum: omega_X (pinned zeros) = 0.00190, omega_rel (free zeros) = 0.00887, |dZ|/|dX| = 3.67 opposite, same sense
+  omega 0.00077  |dX| 0.218 CCW  zeros |dz1| 0.190 CCW, |dz2| 0.189 CCW  common/X 0.87 (corr +0.99)  differential 0.001
+  omega 0.00219  |dX| 1.477 CW  zeros |dz1| 0.177 CW, |dz2| 0.170 CW  common/X 0.12 (corr -0.82)  differential 0.004
+  omega 0.00368  |dX| 0.005 CW  zeros |dz1| 0.129 CCW, |dz2| 0.131 CCW  common/X 0.38 (corr +0.30)  differential 0.130
+  omega 0.00538  |dX| 0.006 CW  zeros |dz1| 0.322 CCW, |dz2| 0.315 CCW  common/X 0.73 (corr -0.83)  differential 0.319
+  omega 0.00836  |dX| 0.006 CCW  zeros |dz1| 0.293 CCW, |dz2| 0.313 CCW  common/X 2.31 (corr -0.89)  differential 0.303
+  omega 0.00898  |dX| 0.130 CCW  zeros |dz1| 0.360 CCW, |dz2| 0.198 CCW  common/X 2.12 (corr -0.99)  differential 0.091
+  omega 0.00957  |dX| 0.087 CW  zeros |dz1| 0.106 CCW, |dz2| 0.065 CW  common/X 0.95 (corr +0.12)  differential 0.032
+  omega 0.01145  |dX| 0.042 CW  zeros |dz1| 0.404 CCW, |dz2| 0.343 CCW  common/X 8.88 (corr -0.57)  differential 0.033
+g=0.6 R=11.0 Rd=8.0R free zeros: residual 6.7e-07  X0=(0.29,0.15)  zeros at distance 6.28, 6.24 (rho* = 6.35)
+  three-body continuum: omega_X (pinned zeros) = 0.00362, omega_rel (free zeros) = 0.01085, |dZ|/|dX| = 2.00 opposite, same sense
+  omega 0.00209  |dX| 1.461 CW  zeros |dz1| 0.075 CCW, |dz2| 0.077 CCW  common/X 0.05 (corr -0.30)  differential 0.001
+  omega 0.00296  |dX| 0.449 CCW  zeros |dz1| 0.121 CCW, |dz2| 0.121 CCW  common/X 0.27 (corr +0.99)  differential 0.000
+  omega 0.00430  |dX| 0.005 CW  zeros |dz1| 0.045 CW, |dz2| 0.046 CW  common/X 0.23 (corr +0.24)  differential 0.045
+  omega 0.00590  |dX| 0.011 CW  zeros |dz1| 0.054 CCW, |dz2| 0.053 CCW  common/X 0.08 (corr -0.78)  differential 0.054
+  omega 0.01062  |dX| 0.217 CCW  zeros |dz1| 0.121 CCW, |dz2| 0.119 CCW  common/X 0.55 (corr -0.89)  differential 0.001
+  omega 0.01068  |dX| 0.206 CCW  zeros |dz1| 0.122 CCW, |dz2| 0.121 CCW  common/X 0.59 (corr -0.98)  differential 0.001
+  omega 0.01420  |dX| 0.389 CW  zeros |dz1| 0.122 CCW, |dz2| 0.119 CCW  common/X 0.31 (corr -0.31)  differential 0.003
+  omega 0.01504  |dX| 0.008 CCW  zeros |dz1| 0.022 CCW, |dz2| 0.034 CCW  common/X 0.81 (corr -0.88)  differential 0.028
+g=0.56 R=16.0 Rd=8.0R free zeros: residual 2.7e-07  X0=(0.28,0.16)  zeros at distance 9.32, 9.27 (rho* = 9.24)
+  three-body continuum: omega_X (pinned zeros) = 0.00090, omega_rel (free zeros) = 0.00419, |dZ|/|dX| = 3.67 opposite, same sense
+  omega 0.00059  |dX| 0.442 CCW  zeros |dz1| 0.234 CCW, |dz2| 0.235 CCW  common/X 0.53 (corr +1.00)  differential 0.000
+  omega 0.00103  |dX| 2.099 CW  zeros |dz1| 0.207 CCW, |dz2| 0.206 CCW  common/X 0.10 (corr -0.67)  differential 0.001
+  omega 0.00178  |dX| 0.004 CW  zeros |dz1| 0.094 CCW, |dz2| 0.096 CCW  common/X 0.26 (corr -0.30)  differential 0.095
+  omega 0.00253  |dX| 0.009 CW  zeros |dz1| 0.218 CCW, |dz2| 0.215 CCW  common/X 0.20 (corr -0.79)  differential 0.217
+  omega 0.00436  |dX| 0.306 CCW  zeros |dz1| 0.292 CCW, |dz2| 0.292 CCW  common/X 0.95 (corr -1.00)  differential 0.001
+  omega 0.00448  |dX| 0.126 CW  zeros |dz1| 0.061 CCW, |dz2| 0.062 CCW  common/X 0.49 (corr +0.27)  differential 0.003
+  omega 0.00603  |dX| 0.389 CW  zeros |dz1| 0.302 CCW, |dz2| 0.298 CCW  common/X 0.77 (corr -0.24)  differential 0.004
+  omega 0.00631  |dX| 0.007 CCW  zeros |dz1| 0.254 CCW, |dz2| 0.277 CCW  common/X 1.94 (corr -0.99)  differential 0.265
+
+relative mode: lattice vs three-body formula with London K at the actual zero distances (no fitted factor)
+omega_rel = sqrt(Kxx Kyy) (G_X + 2G_v)/(G_X 2G_v) = 0.398 g(2g+1)/((1-g) R^2) x [London geometry factor at rho_actual vs rho*]
+g=0.53 R=11: rho_actual 7.37 (rho* 6.35)  predicted 0.00613  lattice 0.00605  ratio 0.987   (pinned-zero omega_X = 0.00087)
+g=0.56 R=11: rho_actual 6.50 (rho* 6.35)  predicted 0.00861  lattice 0.00898  ratio 1.042   (pinned-zero omega_X = 0.00190)
+g=0.56 R=16: rho_actual 9.30 (rho* 9.24)  predicted 0.00416  lattice 0.00436  ratio 1.048   (pinned-zero omega_X = 0.00090)
+g=0.6 R=11: rho_actual 6.26 (rho* 6.35)  predicted 0.01105  lattice 0.01065  ratio 0.964   (pinned-zero omega_X = 0.00362)
