@@ -1,0 +1,32 @@
+# python3 scripts/phase_dipole.py calib 0.6 11 5
+calib g=0.6 R=11.0 Rd=5.0R: relax residual 4.2e-07; A-flux inside the disk -3.841 pi;  zeros pinned at the B/C sites nearest +-rho* = +-6.35
+ annulus 2.0R..3.50R (2412 sites)
+   shift zeros by (+1.500,+0.866): flux centre dX = (-0.000,-0.000) (imposed (+0.000,+0.000));  dipole dZ = (+1.492,+0.824) (pins moved (+1.500,+0.866));  dZ.d/|d|^2 = +0.984  residual 0.052
+   shift zeros by (-1.500,+0.866): flux centre dX = (-0.000,-0.000) (imposed (-0.000,+0.000));  dipole dZ = (-1.471,+0.776) (pins moved (-1.500,+0.866));  dZ.d/|d|^2 = +0.959  residual 0.073
+   shift zeros by (+0.000,+1.732): flux centre dX = (-0.000,-0.000) (imposed (+0.000,+0.000));  dipole dZ = (+0.023,+1.589) (pins moved (+0.000,+1.732));  dZ.d/|d|^2 = +0.918  residual 0.052
+   shift core  by (+1.500,+0.866): flux centre dX = (+1.440,+0.832) (imposed (+1.500,+0.866));  dipole dZ = (+0.077,+0.103) (pins moved (+0.000,+0.000));  dZ.d/|d|^2 = +0.068  residual 0.196
+   shift core  by (-1.500,+0.866): flux centre dX = (-1.440,+0.832) (imposed (-1.500,+0.866));  dipole dZ = (-0.085,+0.131) (pins moved (-0.000,+0.000));  dZ.d/|d|^2 = +0.080  residual 0.242
+   shift core  by (+0.000,+1.732): flux centre dX = (-0.000,+1.663) (imposed (+0.000,+1.732));  dipole dZ = (-0.015,+0.193) (pins moved (+0.000,+0.000));  dZ.d/|d|^2 = +0.111  residual 0.239
+   shift both  by (+1.500,+0.866): flux centre dX = (+1.440,+0.832) (imposed (+1.500,+0.866));  dipole dZ = (+1.545,+0.886) (pins moved (+1.500,+0.866));  dZ.d/|d|^2 = +1.028  residual 0.089
+   shift both  by (-1.500,+0.866): flux centre dX = (-1.440,+0.832) (imposed (-1.500,+0.866));  dipole dZ = (-1.545,+0.899) (pins moved (-1.500,+0.866));  dZ.d/|d|^2 = +1.032  residual 0.081
+   shift both  by (+0.000,+1.732): flux centre dX = (-0.000,+1.663) (imposed (+0.000,+1.732));  dipole dZ = (-0.002,+1.787) (pins moved (+0.000,+1.732));  dZ.d/|d|^2 = +1.032  residual 0.087
+ annulus 3.0R..3.50R (949 sites)
+   shift zeros by (+1.500,+0.866): flux centre dX = (-0.000,-0.000) (imposed (+0.000,+0.000));  dipole dZ = (+1.492,+0.822) (pins moved (+1.500,+0.866));  dZ.d/|d|^2 = +0.983  residual 0.044
+   shift zeros by (-1.500,+0.866): flux centre dX = (-0.000,-0.000) (imposed (-0.000,+0.000));  dipole dZ = (-1.470,+0.778) (pins moved (-1.500,+0.866));  dZ.d/|d|^2 = +0.959  residual 0.046
+   shift zeros by (+0.000,+1.732): flux centre dX = (-0.000,-0.000) (imposed (+0.000,+0.000));  dipole dZ = (+0.023,+1.590) (pins moved (+0.000,+1.732));  dZ.d/|d|^2 = +0.918  residual 0.041
+   shift core  by (+1.500,+0.866): flux centre dX = (+1.440,+0.832) (imposed (+1.500,+0.866));  dipole dZ = (+0.085,+0.106) (pins moved (+0.000,+0.000));  dZ.d/|d|^2 = +0.073  residual 0.056
+   shift core  by (-1.500,+0.866): flux centre dX = (-1.440,+0.832) (imposed (-1.500,+0.866));  dipole dZ = (-0.091,+0.133) (pins moved (-0.000,+0.000));  dZ.d/|d|^2 = +0.084  residual 0.118
+   shift core  by (+0.000,+1.732): flux centre dX = (-0.000,+1.663) (imposed (+0.000,+1.732));  dipole dZ = (-0.013,+0.199) (pins moved (+0.000,+0.000));  dZ.d/|d|^2 = +0.115  residual 0.128
+   shift both  by (+1.500,+0.866): flux centre dX = (+1.440,+0.832) (imposed (+1.500,+0.866));  dipole dZ = (+1.553,+0.888) (pins moved (+1.500,+0.866));  dZ.d/|d|^2 = +1.033  residual 0.066
+   shift both  by (-1.500,+0.866): flux centre dX = (-1.440,+0.832) (imposed (-1.500,+0.866));  dipole dZ = (-1.550,+0.903) (pins moved (-1.500,+0.866));  dZ.d/|d|^2 = +1.036  residual 0.066
+   shift both  by (+0.000,+1.732): flux centre dX = (-0.000,+1.663) (imposed (+0.000,+1.732));  dipole dZ = (-0.001,+1.793) (pins moved (+0.000,+1.732));  dZ.d/|d|^2 = +1.035  residual 0.066
+ annulus 2.0R..2.50R (650 sites)
+   shift zeros by (+1.500,+0.866): flux centre dX = (-0.000,-0.000) (imposed (+0.000,+0.000));  dipole dZ = (+1.492,+0.824) (pins moved (+1.500,+0.866));  dZ.d/|d|^2 = +0.984  residual 0.052
+   shift zeros by (-1.500,+0.866): flux centre dX = (-0.000,-0.000) (imposed (-0.000,+0.000));  dipole dZ = (-1.471,+0.775) (pins moved (-1.500,+0.866));  dZ.d/|d|^2 = +0.959  residual 0.055
+   shift zeros by (+0.000,+1.732): flux centre dX = (-0.000,-0.000) (imposed (+0.000,+0.000));  dipole dZ = (+0.023,+1.589) (pins moved (+0.000,+1.732));  dZ.d/|d|^2 = +0.918  residual 0.051
+   shift core  by (+1.500,+0.866): flux centre dX = (+1.440,+0.832) (imposed (+1.500,+0.866));  dipole dZ = (+0.073,+0.101) (pins moved (+0.000,+0.000));  dZ.d/|d|^2 = +0.066  residual 0.174
+   shift core  by (-1.500,+0.866): flux centre dX = (-1.440,+0.832) (imposed (-1.500,+0.866));  dipole dZ = (-0.082,+0.130) (pins moved (-0.000,+0.000));  dZ.d/|d|^2 = +0.079  residual 0.299
+   shift core  by (+0.000,+1.732): flux centre dX = (-0.000,+1.663) (imposed (+0.000,+1.732));  dipole dZ = (-0.017,+0.189) (pins moved (+0.000,+0.000));  dZ.d/|d|^2 = +0.109  residual 0.301
+   shift both  by (+1.500,+0.866): flux centre dX = (+1.440,+0.832) (imposed (+1.500,+0.866));  dipole dZ = (+1.541,+0.884) (pins moved (+1.500,+0.866));  dZ.d/|d|^2 = +1.026  residual 0.086
+   shift both  by (-1.500,+0.866): flux centre dX = (-1.440,+0.832) (imposed (-1.500,+0.866));  dipole dZ = (-1.542,+0.897) (pins moved (-1.500,+0.866));  dZ.d/|d|^2 = +1.030  residual 0.081
+   shift both  by (+0.000,+1.732): flux centre dX = (-0.000,+1.663) (imposed (+0.000,+1.732));  dipole dZ = (-0.003,+1.784) (pins moved (+0.000,+1.732));  dZ.d/|d|^2 = +1.030  residual 0.088
