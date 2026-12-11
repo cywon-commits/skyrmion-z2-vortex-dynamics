@@ -1,0 +1,7 @@
+g=0.6 R=8.0 bond:3: N=8358 moving=7674  max tangential residual 4.7e-06  Phi-Phi
+  omega 0.00433  period   1451.6  |dX| 0.272  sense CCW  tilt 0.0014  |dX|/(R ti
+  omega 0.01010  period    622.1  |dX| 0.302  sense CW  tilt 0.0228  |dX|/(R til
+g=0.6 R=22.0 bond:3: N=63209 moving=61304  max tangential residual 1.2e-06  Phi-Phi0 -1.26e-01
+London omega_X = 0.00090;  modes (omega>0 member of each pair):
+  omega 0.00094  period   6687.3  |dX| 0.306  sense CCW  tilt 0.0028  |dX|/(R tilt/2) 9.87  A core(r<1.5R) 0.19  A out 0.14  BC near zero(<3) 0.01  BC rest 0.66
+  omega 0.00119  period   5294.3  |dX| 0.310  sense CW  tilt 0.0073  |dX|/(R tilt/2) 3.85  A core(r<1.5R) 0.06  A out 0.30  BC near zero(<3) 0.00  BC rest 0.64

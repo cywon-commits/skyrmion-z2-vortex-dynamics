@@ -54,6 +54,7 @@ I=np.eye(nq); dn=[(field(I[a]*d[a])-field(-I[a]*d[a]))/(2*d[a]) for a in range(n
 n0=field(q0); Gam=np.array([[s*np.sum(n0*np.cross(dn[b],dn[a]))*h*h for b in range(nq)] for a in range(nq)])
 dC=np.array([(centre(field(I[a]*d[a]))-centre(field(-I[a]*d[a])))/(2*d[a]) for a in range(nq)]).T   # dX_obs/dq
 GX=abs(Gam[0,1]); wX=np.sqrt(Kxx*Kyy)/GX; wB=np.sqrt(np.sqrt(3)/2*c*(c+g)/np.sqrt(3))/s*(j01/RD)**2
+np.set_printoptions(precision=4,suppress=True); print("Gamma=\n",Gam,"\nK=\n",K) if "--mat" in sys.argv else None
 mu,V=eig(K,Gam)     # Gam qdot = K q -> q = v e^{mu t}, Gam mu v = K v
 print(f"g={g} R={R} Rd/R={RdR} kfac={kfac} mu={mu}: G_X={GX:.4f} (4 pi s = {4*np.pi*s:.4f})  G_beta={abs(Gam[2,3]):.2f} "
       f"(s pi R_D^2 J1^2 = {s*np.pi*RD**2*0.2695:.2f})  G_Xbeta={Gam[0,2]:+.4f},{Gam[0,3]:+.4f} (2 pi s R = {2*np.pi*s*R:.4f})  "
