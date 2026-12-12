@@ -1,0 +1,188 @@
+# python3 scripts/common_mode_scan.py scan 0.53 8
+g=0.53 R=8.0 Rd=8.0R  xi_e=1.486 rho_n=0.0337 2 pi rho_n/R^2=0.00330 G_X=4.2892 G_v=0.2738 K_bd=3.52e-04  zeros at 5.73, 5.68 (rho* 4.62)
+  w 0.00010 CCW |X| 0.262 |Z| 0.269 |da| 0.082  dZ/dX +1.029  (amp +1.100)  res 0.25
+  w 0.00408 CW  |X| 0.005 |Z| 0.047 |da| 0.005  dZ/dX -9.113  (amp -10.361)  res 0.40
+  w 0.00613 CCW |X| 0.000 |Z| 0.001 |da| 0.038  dZ/dX -3.128  (amp +9.056)  res 0.57
+  w 0.00962 CCW |X| 0.003 |Z| 0.026 |da| 0.062  dZ/dX -8.161  (amp -4.114)  res 0.34
+  common mode: w 0.00010, share dZ/dX +1.029;  model: K_w=0 -> 0.00007, +1.009;  K_w -> inf -> 0.00124, +0.011
+RESULT g=0.53 R=8.0 xi_e=1.486 w_c=0.00010 s=+1.029 K_w(share)=nan K_w(freq)=0.00006 lambda(share)=nan lambda(freq)=0.018 rho_n=0.03366
+# python3 scripts/common_mode_scan.py scan 0.54 8
+g=0.54 R=8.0 Rd=8.0R  xi_e=1.299 rho_n=0.0445 2 pi rho_n/R^2=0.00437 G_X=4.1202 G_v=0.3583 K_bd=3.47e-04  zeros at 5.57, 5.48 (rho* 4.62)
+  w 0.00025 CCW |X| 0.262 |Z| 0.249 |da| 0.035  dZ/dX +0.949  (amp +1.295)  res 0.23
+  w 0.00410 CW  |X| 0.007 |Z| 0.043 |da| 0.002  dZ/dX -5.448  (amp -7.000)  res 0.37
+  w 0.00631 CCW |X| 0.001 |Z| 0.002 |da| 0.036  dZ/dX -2.617  (amp +0.961)  res 0.59
+  w 0.00983 CCW |X| 0.001 |Z| 0.005 |da| 0.049  dZ/dX -5.413  (amp -3.396)  res 0.39
+  common mode: w 0.00025, share dZ/dX +0.949;  model: K_w=0 -> 0.00007, +1.008;  K_w -> inf -> 0.00177, +0.015
+RESULT g=0.54 R=8.0 xi_e=1.299 w_c=0.00025 s=+0.949 K_w(share)=0.00023 K_w(freq)=0.00048 lambda(share)=0.052 lambda(freq)=0.110 rho_n=0.04448
+# python3 scripts/common_mode_scan.py scan 0.55 8
+g=0.55 R=8.0 Rd=8.0R  xi_e=1.173 rho_n=0.0551 2 pi rho_n/R^2=0.00541 G_X=3.9574 G_v=0.4397 K_bd=3.43e-04  zeros at 5.31, 5.30 (rho* 4.62)
+  w 0.00064 CCW |X| 0.265 |Z| 0.216 |da| 0.008  dZ/dX +0.816  (amp +1.297)  res 0.22
+  w 0.00411 CW  |X| 0.012 |Z| 0.038 |da| 0.002  dZ/dX -2.381  (amp -3.278)  res 0.37
+  w 0.00651 CCW |X| 0.000 |Z| 0.001 |da| 0.032  dZ/dX -2.446  (amp -0.829)  res 0.59
+  w 0.01005 CCW |X| 0.000 |Z| 0.003 |da| 0.034  dZ/dX -5.231  (amp -4.440)  res 0.43
+  common mode: w 0.00064, share dZ/dX +0.816;  model: K_w=0 -> 0.00007, +1.007;  K_w -> inf -> 0.00241, +0.021
+RESULT g=0.55 R=8.0 xi_e=1.173 w_c=0.00064 s=+0.816 K_w(share)=0.00117 K_w(freq)=0.00174 lambda(share)=0.217 lambda(freq)=0.322 rho_n=0.05511
+# python3 scripts/common_mode_scan.py scan 0.56 8
+g=0.56 R=8.0 Rd=8.0R  xi_e=1.080 rho_n=0.0656 2 pi rho_n/R^2=0.00644 G_X=3.8003 G_v=0.5182 K_bd=3.40e-04  zeros at 5.12, 5.16 (rho* 4.62)
+  w 0.00118 CCW |X| 0.267 |Z| 0.187 |da| 0.006  dZ/dX +0.697  (amp +1.142)  res 0.23
+  w 0.00412 CW  |X| 0.020 |Z| 0.033 |da| 0.002  dZ/dX -0.728  (amp -0.982)  res 0.71
+  w 0.00673 CCW |X| 0.000 |Z| 0.001 |da| 0.028  dZ/dX -0.955  (amp -0.179)  res 0.56
+  w 0.01028 CCW |X| 0.000 |Z| 0.002 |da| 0.024  dZ/dX -4.589  (amp -3.427)  res 0.47
+  common mode: w 0.00118, share dZ/dX +0.697;  model: K_w=0 -> 0.00007, +1.007;  K_w -> inf -> 0.00309, +0.026
+RESULT g=0.56 R=8.0 xi_e=1.080 w_c=0.00118 s=+0.697 K_w(share)=0.00284 K_w(freq)=0.00392 lambda(share)=0.441 lambda(freq)=0.609 rho_n=0.06557
+# python3 scripts/common_mode_scan.py scan 0.57 8
+g=0.57 R=8.0 Rd=8.0R  xi_e=1.009 rho_n=0.0759 2 pi rho_n/R^2=0.00745 G_X=3.6488 G_v=0.5940 K_bd=3.36e-04  zeros at 5.21, 5.15 (rho* 4.62)
+  w 0.00203 CCW |X| 0.267 |Z| 0.140 |da| 0.004  dZ/dX +0.514  (amp +0.903)  res 0.27
+  w 0.00408 CW  |X| 0.025 |Z| 0.033 |da| 0.002  dZ/dX -0.277  (amp -0.660)  res 0.68
+  w 0.00695 CW  |X| 0.000 |Z| 0.002 |da| 0.034  dZ/dX -10.871  (amp -11.430)  res 0.51
+  w 0.01049 CW  |X| 0.001 |Z| 0.002 |da| 0.027  dZ/dX -1.879  (amp -3.019)  res 0.46
+  common mode: w 0.00203, share dZ/dX +0.514;  model: K_w=0 -> 0.00007, +1.007;  K_w -> inf -> 0.00365, +0.030
+RESULT g=0.57 R=8.0 xi_e=1.009 w_c=0.00203 s=+0.514 K_w(share)=0.00686 K_w(freq)=0.00905 lambda(share)=0.921 lambda(freq)=1.215 rho_n=0.07587
+# python3 scripts/common_mode_scan.py scan 0.58 8
+g=0.58 R=8.0 Rd=8.0R  xi_e=0.952 rho_n=0.0860 2 pi rho_n/R^2=0.00844 G_X=3.5025 G_v=0.6671 K_bd=3.32e-04  zeros at 5.10, 5.03 (rho* 4.62)
+  w 0.00300 CCW |X| 0.263 |Z| 0.099 |da| 0.003  dZ/dX +0.371  (amp +0.739)  res 0.31
+  w 0.00409 CCW |X| 0.055 |Z| 0.037 |da| 0.002  dZ/dX +0.339  (amp +0.481)  res 0.42
+  w 0.00720 CCW |X| 0.001 |Z| 0.002 |da| 0.028  dZ/dX +1.845  (amp +2.264)  res 0.44
+  w 0.01072 CW  |X| 0.001 |Z| 0.001 |da| 0.021  dZ/dX -0.341  (amp -1.102)  res 0.50
+  common mode: w 0.00300, share dZ/dX +0.371;  model: K_w=0 -> 0.00007, +1.006;  K_w -> inf -> 0.00441, +0.035
+RESULT g=0.58 R=8.0 xi_e=0.952 w_c=0.00300 s=+0.371 K_w(share)=0.01417 K_w(freq)=0.01710 lambda(share)=1.679 lambda(freq)=2.025 rho_n=0.08601
+# python3 scripts/common_mode_scan.py scan 0.60 8
+g=0.6 R=8.0 Rd=8.0R  xi_e=0.866 rho_n=0.1058 2 pi rho_n/R^2=0.01039 G_X=3.2245 G_v=0.8061 K_bd=3.26e-04  zeros at 4.62, 4.57 (rho* 4.62)
+  w 0.00401 CCW |X| 0.091 |Z| 0.005 |da| 0.001  dZ/dX +0.031  (amp +0.314)  res 0.90
+  w 0.00492 CCW |X| 0.249 |Z| 0.064 |da| 0.001  dZ/dX +0.248  (amp +0.505)  res 0.33
+  w 0.00777 CCW |X| 0.001 |Z| 0.001 |da| 0.020  dZ/dX +0.195  (amp +0.585)  res 0.48
+  w 0.01127 CW  |X| 0.001 |Z| 0.001 |da| 0.020  dZ/dX +0.247  (amp -0.397)  res 0.77
+  common mode: w 0.00492, share dZ/dX +0.248;  model: K_w=0 -> 0.00007, +1.005;  K_w -> inf -> 0.00660, +0.051
+RESULT g=0.6 R=8.0 xi_e=0.866 w_c=0.00492 s=+0.248 K_w(share)=0.03615 K_w(freq)=0.03088 lambda(share)=3.479 lambda(freq)=2.971 rho_n=0.10585
+# python3 scripts/common_mode_scan.py scan 0.62 8
+g=0.62 R=8.0 Rd=8.0R  xi_e=0.804 rho_n=0.1252 2 pi rho_n/R^2=0.01229 G_X=2.9645 G_v=0.9362 K_bd=3.20e-04  zeros at 4.58, 4.54 (rho* 4.62)
+  w 0.00391 CCW |X| 0.058 |Z| 0.010 |da| 0.001  dZ/dX -0.147  (amp +0.009)  res 0.84
+  w 0.00670 CCW |X| 0.254 |Z| 0.044 |da| 0.001  dZ/dX +0.167  (amp +0.365)  res 0.36
+  w 0.00841 CCW |X| 0.002 |Z| 0.001 |da| 0.017  dZ/dX +0.163  (amp +0.420)  res 0.50
+  w 0.01182 CW  |X| 0.001 |Z| 0.001 |da| 0.013  dZ/dX +0.358  (amp -0.046)  res 0.80
+  common mode: w 0.00670, share dZ/dX +0.167;  model: K_w=0 -> 0.00007, +1.005;  K_w -> inf -> 0.00844, +0.061
+RESULT g=0.62 R=8.0 xi_e=0.804 w_c=0.00670 s=+0.167 K_w(share)=0.06948 K_w(freq)=0.04490 lambda(share)=5.655 lambda(freq)=3.654 rho_n=0.12515
+# python3 scripts/common_mode_scan.py scan 0.52 11
+g=0.52 R=11.0 Rd=8.0R  xi_e=1.803 rho_n=0.0226 2 pi rho_n/R^2=0.00118 G_X=4.4647 G_v=0.1860 K_bd=1.83e-04  zeros at 7.69, 7.71 (rho* 6.35)
+  w 0.00004 CCW |X| 0.262 |Z| 0.271 |da| 0.026  dZ/dX +1.036  (amp +0.995)  res 0.22
+  w 0.00214 CW  |X| 0.003 |Z| 0.047 |da| 0.002  dZ/dX -13.868  (amp -12.322)  res 0.35
+  w 0.00332 CW  |X| 0.000 |Z| 0.000 |da| 0.028  dZ/dX -0.061  (amp +28.999)  res 0.90
+  w 0.00494 CCW |X| 0.000 |Z| 0.002 |da| 0.048  dZ/dX -9.847  (amp +10.034)  res 0.38
+  common mode: w 0.00004, share dZ/dX +1.036;  model: K_w=0 -> 0.00004, +1.009;  K_w -> inf -> 0.00046, +0.004
+RESULT g=0.52 R=11.0 xi_e=1.803 w_c=0.00004 s=+1.036 K_w(share)=nan K_w(freq)=0.00000 lambda(share)=nan lambda(freq)=0.000 rho_n=0.02265
+# python3 scripts/common_mode_scan.py scan 0.53 11
+g=0.53 R=11.0 Rd=8.0R  xi_e=1.486 rho_n=0.0337 2 pi rho_n/R^2=0.00175 G_X=4.2892 G_v=0.2738 K_bd=1.81e-04  zeros at 7.41, 7.34 (rho* 6.35)
+  w 0.00006 CCW |X| 0.261 |Z| 0.264 |da| 0.043  dZ/dX +1.013  (amp +1.144)  res 0.19
+  w 0.00215 CW  |X| 0.005 |Z| 0.045 |da| 0.004  dZ/dX -8.826  (amp -9.702)  res 0.32
+  w 0.00341 CCW |X| 0.000 |Z| 0.001 |da| 0.032  dZ/dX -3.969  (amp +3.800)  res 0.90
+  w 0.00505 CCW |X| 0.000 |Z| 0.002 |da| 0.051  dZ/dX -5.745  (amp +5.620)  res 0.39
+  common mode: w 0.00006, share dZ/dX +1.013;  model: K_w=0 -> 0.00004, +1.008;  K_w -> inf -> 0.00073, +0.007
+RESULT g=0.53 R=11.0 xi_e=1.486 w_c=0.00006 s=+1.013 K_w(share)=nan K_w(freq)=0.00004 lambda(share)=nan lambda(freq)=0.026 rho_n=0.03366
+# python3 scripts/common_mode_scan.py scan 0.54 11
+g=0.54 R=11.0 Rd=8.0R  xi_e=1.299 rho_n=0.0445 2 pi rho_n/R^2=0.00231 G_X=4.1202 G_v=0.3583 K_bd=1.79e-04  zeros at 7.14, 7.15 (rho* 6.35)
+  w 0.00022 CCW |X| 0.263 |Z| 0.226 |da| 0.005  dZ/dX +0.856  (amp +1.303)  res 0.18
+  w 0.00216 CW  |X| 0.008 |Z| 0.040 |da| 0.001  dZ/dX -4.339  (amp -6.333)  res 0.31
+  w 0.00351 CCW |X| 0.000 |Z| 0.001 |da| 0.035  dZ/dX -3.220  (amp -2.739)  res 0.90
+  w 0.00516 CCW |X| 0.000 |Z| 0.001 |da| 0.044  dZ/dX -6.230  (amp -8.737)  res 0.42
+  common mode: w 0.00022, share dZ/dX +0.856;  model: K_w=0 -> 0.00004, +1.007;  K_w -> inf -> 0.00104, +0.009
+RESULT g=0.54 R=11.0 xi_e=1.299 w_c=0.00022 s=+0.856 K_w(share)=0.00038 K_w(freq)=0.00053 lambda(share)=0.165 lambda(freq)=0.231 rho_n=0.04448
+# python3 scripts/common_mode_scan.py scan 0.55 11
+g=0.55 R=11.0 Rd=8.0R  xi_e=1.173 rho_n=0.0551 2 pi rho_n/R^2=0.00286 G_X=3.9574 G_v=0.4397 K_bd=1.77e-04  zeros at 6.95, 7.00 (rho* 6.35)
+  w 0.00053 CCW |X| 0.266 |Z| 0.178 |da| 0.002  dZ/dX +0.669  (amp +1.123)  res 0.19
+  w 0.00217 CW  |X| 0.015 |Z| 0.033 |da| 0.001  dZ/dX -1.422  (amp -2.361)  res 0.50
+  w 0.00361 CCW |X| 0.000 |Z| 0.001 |da| 0.030  dZ/dX +0.280  (amp +1.143)  res 0.83
+  w 0.00527 CCW |X| 0.000 |Z| 0.001 |da| 0.030  dZ/dX -5.583  (amp -4.891)  res 0.47
+  common mode: w 0.00053, share dZ/dX +0.669;  model: K_w=0 -> 0.00004, +1.007;  K_w -> inf -> 0.00138, +0.012
+RESULT g=0.55 R=11.0 xi_e=1.173 w_c=0.00053 s=+0.669 K_w(share)=0.00142 K_w(freq)=0.00180 lambda(share)=0.495 lambda(freq)=0.627 rho_n=0.05511
+# python3 scripts/common_mode_scan.py scan 0.56 11
+RESULT g=0.56 R=11.0 xi_e=1.080 w_c=0.00077 s=+0.637 K_w(share)=0.00224 K_w(freq)=0.00271 lambda(share)=0.658 lambda(freq)=0.797 rho_n=0.06557
+# python3 scripts/common_mode_scan.py scan 0.57 11
+g=0.57 R=11.0 Rd=8.0R  xi_e=1.009 rho_n=0.0759 2 pi rho_n/R^2=0.00394 G_X=3.6488 G_v=0.5940 K_bd=1.73e-04  zeros at 6.45, 6.42 (rho* 6.35)
+  w 0.00134 CCW |X| 0.265 |Z| 0.112 |da| 0.001  dZ/dX +0.421  (amp +0.685)  res 0.20
+  w 0.00219 CW  |X| 0.037 |Z| 0.028 |da| 0.000  dZ/dX +0.293  (amp +0.139)  res 0.48
+  w 0.00383 CW  |X| 0.000 |Z| 0.001 |da| 0.029  dZ/dX +1.193  (amp +0.378)  res 0.67
+  w 0.00551 CW  |X| 0.000 |Z| 0.000 |da| 0.025  dZ/dX +0.001  (amp -0.965)  res 0.79
+  common mode: w 0.00134, share dZ/dX +0.421;  model: K_w=0 -> 0.00004, +1.006;  K_w -> inf -> 0.00225, +0.019
+RESULT g=0.57 R=11.0 xi_e=1.009 w_c=0.00134 s=+0.421 K_w(share)=0.00612 K_w(freq)=0.00651 lambda(share)=1.554 lambda(freq)=1.652 rho_n=0.07587
+# python3 scripts/common_mode_scan.py scan 0.58 11
+g=0.58 R=11.0 Rd=8.0R  xi_e=0.952 rho_n=0.0860 2 pi rho_n/R^2=0.00447 G_X=3.5025 G_v=0.6671 K_bd=1.71e-04  zeros at 6.38, 6.35 (rho* 6.35)
+  w 0.00186 CCW |X| 0.249 |Z| 0.069 |da| 0.000  dZ/dX +0.275  (amp +0.511)  res 0.25
+  w 0.00221 CCW |X| 0.097 |Z| 0.041 |da| 0.000  dZ/dX +0.369  (amp +0.479)  res 0.28
+  w 0.00398 CCW |X| 0.000 |Z| 0.000 |da| 0.024  dZ/dX +0.967  (amp +0.850)  res 0.56
+  w 0.00564 CW  |X| 0.000 |Z| 0.000 |da| 0.015  dZ/dX +0.117  (amp -0.477)  res 0.80
+  common mode: w 0.00186, share dZ/dX +0.275;  model: K_w=0 -> 0.00004, +1.005;  K_w -> inf -> 0.00268, +0.022
+RESULT g=0.58 R=11.0 xi_e=0.952 w_c=0.00186 s=+0.275 K_w(share)=0.01309 K_w(freq)=0.01129 lambda(share)=2.931 lambda(freq)=2.528 rho_n=0.08601
+# python3 scripts/common_mode_scan.py scan 0.59 11
+g=0.59 R=11.0 Rd=8.0R  xi_e=0.905 rho_n=0.0960 2 pi rho_n/R^2=0.00498 G_X=3.3612 G_v=0.7378 K_bd=1.70e-04  zeros at 6.33, 6.29 (rho* 6.35)
+  w 0.00209 CCW |X| 0.110 |Z| 0.012 |da| 0.000  dZ/dX +0.078  (amp +0.311)  res 0.63
+  w 0.00248 CCW |X| 0.241 |Z| 0.057 |da| 0.000  dZ/dX +0.235  (amp +0.406)  res 0.25
+  w 0.00414 CCW |X| 0.001 |Z| 0.000 |da| 0.020  dZ/dX +0.532  (amp +0.638)  res 0.47
+  w 0.00577 CW  |X| 0.000 |Z| 0.000 |da| 0.010  dZ/dX +0.193  (amp -0.322)  res 0.82
+  common mode: w 0.00248, share dZ/dX +0.235;  model: K_w=0 -> 0.00004, +1.005;  K_w -> inf -> 0.00314, +0.025
+RESULT g=0.59 R=11.0 xi_e=0.905 w_c=0.00248 s=+0.235 K_w(share)=0.01827 K_w(freq)=0.02007 lambda(share)=3.666 lambda(freq)=4.027 rho_n=0.09600
+# python3 scripts/common_mode_scan.py scan 0.60 11
+g=0.6 R=11.0 Rd=8.0R  xi_e=0.866 rho_n=0.1058 2 pi rho_n/R^2=0.00550 G_X=3.2245 G_v=0.8061 K_bd=1.68e-04  zeros at 6.28, 6.24 (rho* 6.35)
+  w 0.00209 CCW |X| 0.066 |Z| 0.006 |da| 0.000  dZ/dX -0.087  (amp +0.104)  res 0.98
+  w 0.00296 CCW |X| 0.253 |Z| 0.045 |da| 0.000  dZ/dX +0.175  (amp +0.322)  res 0.27
+  w 0.00430 CCW |X| 0.001 |Z| 0.000 |da| 0.018  dZ/dX +0.348  (amp +0.445)  res 0.49
+  w 0.00590 CW  |X| 0.000 |Z| 0.000 |da| 0.008  dZ/dX +0.233  (amp -0.213)  res 0.81
+  common mode: w 0.00296, share dZ/dX +0.175;  model: K_w=0 -> 0.00003, +1.005;  K_w -> inf -> 0.00362, +0.028
+RESULT g=0.6 R=11.0 xi_e=0.866 w_c=0.00296 s=+0.175 K_w(share)=0.02894 K_w(freq)=0.02561 lambda(share)=5.266 lambda(freq)=4.660 rho_n=0.10585
+# python3 scripts/common_mode_scan.py scan 0.62 11
+g=0.62 R=11.0 Rd=8.0R  xi_e=0.804 rho_n=0.1252 2 pi rho_n/R^2=0.00650 G_X=2.9645 G_v=0.9362 K_bd=1.65e-04  zeros at 6.22, 6.17 (rho* 6.35)
+  w 0.00202 CW  |X| 0.056 |Z| 0.010 |da| 0.000  dZ/dX -0.145  (amp -0.022)  res 0.76
+  w 0.00394 CCW |X| 0.252 |Z| 0.029 |da| 0.000  dZ/dX +0.115  (amp +0.220)  res 0.29
+  w 0.00464 CCW |X| 0.002 |Z| 0.000 |da| 0.014  dZ/dX +0.175  (amp +0.256)  res 0.51
+  w 0.00619 CW  |X| 0.000 |Z| 0.000 |da| 0.006  dZ/dX +0.257  (amp -0.097)  res 0.77
+  common mode: w 0.00394, share dZ/dX +0.115;  model: K_w=0 -> 0.00003, +1.005;  K_w -> inf -> 0.00468, +0.033
+RESULT g=0.62 R=11.0 xi_e=0.804 w_c=0.00394 s=+0.115 K_w(share)=0.05616 K_w(freq)=0.03529 lambda(share)=8.642 lambda(freq)=5.431 rho_n=0.12515
+# python3 scripts/common_mode_scan.py scan 0.54 16
+g=0.54 R=16.0 Rd=8.0R  xi_e=1.299 rho_n=0.0445 2 pi rho_n/R^2=0.00109 G_X=4.1202 G_v=0.3583 K_bd=8.28e-05  zeros at 8.53, 10.06 (rho* 9.24)
+  w 0.00008 CCW |X| 0.260 |Z| 0.245 |da| 0.058  dZ/dX +0.944  (amp +0.151)  res 0.24
+  w 0.00101 CW  |X| 0.009 |Z| 0.040 |da| 0.006  dZ/dX -4.261  (amp -0.144)  res 0.32
+  w 0.00167 CCW |X| 0.001 |Z| 0.003 |da| 0.008  dZ/dX -0.349  (amp +0.013)  res 0.82
+  w 0.00241 CCW |X| 0.002 |Z| 0.008 |da| 0.006  dZ/dX -4.299  (amp -2.746)  res 0.39
+  common mode: w 0.00008, share dZ/dX +0.944;  model: K_w=0 -> 0.00002, +1.005;  K_w -> inf -> 0.00058, +0.006
+RESULT g=0.54 R=16.0 xi_e=1.299 w_c=0.00008 s=+0.944 K_w(share)=0.00012 K_w(freq)=0.00016 lambda(share)=0.112 lambda(freq)=0.150 rho_n=0.04448
+# python3 scripts/common_mode_scan.py scan 0.56 16
+g=0.56 R=16.0 Rd=8.0R  xi_e=1.080 rho_n=0.0656 2 pi rho_n/R^2=0.00161 G_X=3.8003 G_v=0.5182 K_bd=8.09e-05  zeros at 9.32, 9.27 (rho* 9.24)
+  w 0.00059 CCW |X| 0.265 |Z| 0.094 |da| 0.000  dZ/dX +0.356  (amp +0.579)  res 0.23
+  w 0.00103 CW  |X| 0.031 |Z| 0.025 |da| 0.000  dZ/dX +0.183  (amp -0.042)  res 0.55
+  w 0.00178 CW  |X| 0.000 |Z| 0.000 |da| 0.024  dZ/dX +2.383  (amp +1.465)  res 0.62
+  w 0.00253 CW  |X| 0.000 |Z| 0.000 |da| 0.021  dZ/dX +0.055  (amp -0.896)  res 0.77
+  common mode: w 0.00059, share dZ/dX +0.356;  model: K_w=0 -> 0.00002, +1.005;  K_w -> inf -> 0.00091, +0.008
+RESULT g=0.56 R=16.0 xi_e=1.080 w_c=0.00059 s=+0.356 K_w(share)=0.00320 K_w(freq)=0.00335 lambda(share)=1.990 lambda(freq)=2.082 rho_n=0.06557
+# python3 scripts/common_mode_scan.py scan 0.58 16
+g=0.58 R=16.0 Rd=8.0R  xi_e=0.952 rho_n=0.0860 2 pi rho_n/R^2=0.00211 G_X=3.5025 G_v=0.6671 K_bd=7.92e-05  zeros at 9.22, 9.17 (rho* 9.24)
+  w 0.00098 CCW |X| 0.154 |Z| 0.015 |da| 0.000  dZ/dX +0.092  (amp +0.256)  res 0.47
+  w 0.00111 CCW |X| 0.217 |Z| 0.042 |da| 0.000  dZ/dX +0.187  (amp +0.287)  res 0.24
+  w 0.00191 CCW |X| 0.000 |Z| 0.000 |da| 0.014  dZ/dX +0.459  (amp +0.457)  res 0.49
+  w 0.00264 CW  |X| 0.000 |Z| 0.000 |da| 0.007  dZ/dX +0.251  (amp -0.245)  res 0.80
+  common mode: w 0.00111, share dZ/dX +0.187;  model: K_w=0 -> 0.00002, +1.005;  K_w -> inf -> 0.00129, +0.011
+RESULT g=0.58 R=16.0 xi_e=0.952 w_c=0.00111 s=+0.187 K_w(share)=0.00999 K_w(freq)=0.01366 lambda(share)=4.732 lambda(freq)=6.472 rho_n=0.08601
+# python3 scripts/common_mode_scan.py zeros 0.60 11 0.03 12
+g=0.6 R=11.0 Rd=8.0R  xi_e=0.866 rho_n=0.1058 2 pi rho_n/R^2=0.00550 G_X=3.2245 G_v=0.8061 K_bd=1.68e-04  zeros at 6.28, 6.24 (rho* 6.35)
+  w 0.02965 CCW |X| 0.008 |Z| 0.239 |da| 0.000  dZ/dX +30.178  (amp +16.844)  res 0.66
+  w 0.02951 CCW |X| 0.000 |Z| 0.012 |da| 0.002  dZ/dX +34.806  (amp +18.911)  res 0.89
+  w 0.03068 CCW |X| 0.000 |Z| 0.002 |da| 0.001  dZ/dX +16.248  (amp +10.796)  res 0.71
+  w 0.02855 CW  |X| 0.008 |Z| 0.137 |da| 0.000  dZ/dX -15.250  (amp -1.727)  res 0.77
+  w 0.03176 CW  |X| 0.008 |Z| 0.158 |da| 0.000  dZ/dX -19.392  (amp -2.072)  res 0.75
+  w 0.02784 CCW |X| 0.017 |Z| 0.032 |da| 0.001  dZ/dX -0.735  (amp +3.653)  res 0.61
+  w 0.03399 CCW |X| 0.000 |Z| 0.001 |da| 0.044  dZ/dX +1.221  (amp +4.609)  res 0.83
+  w 0.03508 CW  |X| 0.004 |Z| 0.025 |da| 0.004  dZ/dX +3.832  (amp +2.502)  res 0.74
+  w 0.02308 CW  |X| 0.001 |Z| 0.011 |da| 0.000  dZ/dX -17.920  (amp -1.761)  res 0.59
+  w 0.02265 CCW |X| 0.000 |Z| 0.002 |da| 0.007  dZ/dX +16.374  (amp +7.398)  res 0.54
+  w 0.03797 CCW |X| 0.000 |Z| 0.002 |da| 0.002  dZ/dX +4.547  (amp +2.383)  res 0.95
+  w 0.02188 CCW |X| 0.000 |Z| 0.007 |da| 0.000  dZ/dX +43.418  (amp +10.524)  res 0.96
+  w 0.03820 CW  |X| 0.000 |Z| 0.001 |da| 0.008  dZ/dX -1.802  (amp +0.229)  res 0.77
+  w 0.03913 CW  |X| 0.000 |Z| 0.001 |da| 0.002  dZ/dX -9.025  (amp -3.588)  res 0.96
+  w 0.03987 CW  |X| 0.000 |Z| 0.005 |da| 0.225  dZ/dX +7.014  (amp +9.799)  res 0.50
+  w 0.01969 CW  |X| 0.000 |Z| 0.001 |da| 0.015  dZ/dX -3.265  (amp +0.095)  res 0.52
+  w 0.04137 CCW |X| 0.000 |Z| 0.008 |da| 0.165  dZ/dX -52.025  (amp -53.479)  res 0.70
+  w 0.01836 CCW |X| 0.000 |Z| 0.002 |da| 0.026  dZ/dX +6.416  (amp +4.323)  res 0.53
+  w 0.04227 CW  |X| 0.000 |Z| 0.003 |da| 0.062  dZ/dX -28.308  (amp -9.336)  res 0.69
+  w 0.04341 CCW |X| 0.001 |Z| 0.035 |da| 0.368  dZ/dX -23.334  (amp -32.212)  res 0.59
+  w 0.01639 CW  |X| 0.000 |Z| 0.000 |da| 0.001  dZ/dX -2.622  (amp -0.477)  res 0.65
+  w 0.04366 CCW |X| 0.015 |Z| 0.362 |da| 0.029  dZ/dX -23.394  (amp -32.566)  res 0.42
+  w 0.01504 CCW |X| 0.000 |Z| 0.001 |da| 0.004  dZ/dX +2.110  (amp +5.665)  res 0.91
+  w 0.04514 CW  |X| 0.000 |Z| 0.003 |da| 0.404  dZ/dX -16.118  (amp +0.948)  res 0.47
