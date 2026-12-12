@@ -1,0 +1,63 @@
+# python3 scripts/pair_angle_static.py 0.53 11 5
+g=0.53 R=11.0 Rd=5.0R: free equilibrium E = -15979.502169; pair half-length 7.34, axis 43.0 deg
+  dphi  -30 deg: E - E_free = +0.01447
+  dphi  -20 deg: E - E_free = +0.00715
+  dphi  -10 deg: E - E_free = +0.00438
+  dphi   -5 deg: E - E_free = +0.00171
+  dphi   +0 deg: E - E_free = +0.00366
+  dphi   +5 deg: E - E_free = +0.00204
+  dphi  +10 deg: E - E_free = +0.00302
+  dphi  +20 deg: E - E_free = +0.00958
+  dphi  +30 deg: E - E_free = +0.02142
+  E_phiphi: parabola (|dphi| <= 10 deg) 0.0700;  E = a + b cos 2(dphi - d0): amplitude 0.0315 -> curvature 0.1260, minimum at +87.5 deg;  K_t = E_phiphi/(2 rho_p^2) = 0.00065
+  rho_p 6.34: E - E_free = +0.00653
+  rho_p 6.84: E - E_free = +0.00366
+  rho_p 7.34: E - E_free = +0.00366
+  rho_p 7.84: E - E_free = +0.00223
+  rho_p 8.34: E - E_free = +0.00563
+  breathing: d2E/d rho_p^2 = 0.00635 -> per-zero K_r = 0.00318;  minimum at rho_p 7.45
+RESULT g=0.53 R=11.0 Rd=5 Ephiphi=0.0700 Kt_static=0.00065 Kr_static=0.00318 rp=7.345 axis=43.0 rho_n=0.03366
+
+# python3 scripts/pair_angle_static.py 0.53 11 8
+g=0.53 R=11.0 Rd=8.0R: free equilibrium E = -41078.974772; pair half-length 7.37, axis 43.4 deg
+  dphi  -30 deg: E - E_free = +0.01467
+  dphi  -20 deg: E - E_free = +0.01179
+  dphi  -10 deg: E - E_free = +0.00572
+  dphi   -5 deg: E - E_free = +0.00350
+  dphi   +0 deg: E - E_free = +0.00356
+  dphi   +5 deg: E - E_free = +0.00152
+  dphi  +10 deg: E - E_free = +0.00398
+  dphi  +20 deg: E - E_free = +0.00883
+  dphi  +30 deg: E - E_free = +0.02075
+  E_phiphi: parabola (|dphi| <= 10 deg) 0.1361;  E = a + b cos 2(dphi - d0): amplitude 0.0302 -> curvature 0.1207, minimum at +89.1 deg;  K_t = E_phiphi/(2 rho_p^2) = 0.00125
+  rho_p 6.37: E - E_free = +0.00511
+  rho_p 6.87: E - E_free = +0.00203
+  rho_p 7.37: E - E_free = +0.00356
+  rho_p 7.87: E - E_free = +0.00211
+  rho_p 8.37: E - E_free = +0.00537
+  breathing: d2E/d rho_p^2 = 0.00555 -> per-zero K_r = 0.00277;  minimum at rho_p 7.35
+RESULT g=0.53 R=11.0 Rd=8 Ephiphi=0.1361 Kt_static=0.00125 Kr_static=0.00277 rp=7.374 axis=43.4 rho_n=0.03366
+
+# python3 scripts/pair_angle_static.py 0.53 11 12
+g=0.53 R=11.0 Rd=12.0R: free equilibrium E = -92656.806013; pair half-length 7.39, axis 43.9 deg
+  dphi  -30 deg: E - E_free = +0.01761
+  dphi  -20 deg: E - E_free = +0.01181
+  dphi  -10 deg: E - E_free = +0.00300
+  dphi   -5 deg: E - E_free = +0.00300
+  dphi   +0 deg: E - E_free = +0.00626
+  dphi   +5 deg: E - E_free = +0.00128
+  dphi  +10 deg: E - E_free = +0.00296
+  dphi  +20 deg: E - E_free = +0.01169
+  dphi  +30 deg: E - E_free = +0.02621
+  E_phiphi: parabola (|dphi| <= 10 deg) -0.0918;  E = a + b cos 2(dphi - d0): amplitude 0.0392 -> curvature 0.1569, minimum at +88.0 deg;  K_t = E_phiphi/(2 rho_p^2) = -0.00084
+  rho_p 6.39: E - E_free = +0.00417
+  rho_p 6.89: E - E_free = +0.00411
+  rho_p 7.39: E - E_free = +0.00626
+  rho_p 7.89: E - E_free = +0.00233
+  rho_p 8.39: E - E_free = +0.00578
+  breathing: d2E/d rho_p^2 = 0.00054 -> per-zero K_r = 0.00027;  minimum at rho_p 6.86
+RESULT g=0.53 R=11.0 Rd=12 Ephiphi=-0.0918 Kt_static=-0.00084 Kr_static=0.00027 rp=7.391 axis=43.9 rho_n=0.03366
+
+# recomputed with the fixed print (fit over +-30 deg, a - (E_phiphi/4) cos 2(dphi - d_min)):
+#   Rd=5R: E_phiphi 0.1260 (3.74 rho_n), d_min -2.5 deg, K_t 0.00117;  Rd=8R: 0.1206 (3.58 rho_n), -0.9 deg, 0.00111;  Rd=12R: 0.1569 (4.66 rho_n), -2.0 deg, 0.00144
+#   (the 'minimum at +88..89 deg' printed above was the direction of the maximum; the small-angle parabola is dominated by the pin registry, +-0.002)

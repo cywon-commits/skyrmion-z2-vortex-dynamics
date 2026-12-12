@@ -66,10 +66,13 @@ def setup(g,R,k,kap=0.005):
     def pfx(x): return f"({x.real:+.3f},{x.imag:+.3f})"
 
     return dict(locals())
-def equilibrium(ns):
+def equilibrium(ns,phase=0.):
+    """phase: rotate the canting vector of the initial ansatz (edge ring included) about n by this angle (rad)"""
     D,A,R,k,kap,rs,BC=ns["D"],ns["A"],ns["R"],ns["k"],ns["kap"],ns["rs"],ns["BC"]; zeros_amp=ns["zeros_amp"]
     # ---------------- free three-body equilibrium (as free_three_body.py) ------------------------------------------------------
     n=bp(D.pos,R); S=D.ansatz(R,[rs+0j,-rs+0j]); S[A]=-n[A]
+    if phase:
+        t=S-np.sum(S*n,1)[:,None]*n; par=S-t; S=par+np.cos(phase)*t+np.sin(phase)*np.cross(n,t)
     w_=lambda Az: ((1+Az)/2)**2; Phi0=w_(S[A,2]).sum()
     mov=np.hypot(*D.pos.T)<k*R-2; idx=np.where(mov)[0]; St=S.copy()
     def f(v):

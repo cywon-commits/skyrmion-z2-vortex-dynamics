@@ -1,0 +1,7 @@
+# python3 scripts/pair_phase_lock.py 0.53 11 5 0 30 60 90 120
+g=0.53 R=11.0 Rd=5.0R
+  far phase turned by   0.0 deg: pair axis   43.0 deg (mod 180), zeros at 7.39, 7.30 from the core;  axis - phase =   43.0
+  far phase turned by  30.0 deg: pair axis  144.6 deg (mod 180), zeros at 7.31, 7.40 from the core;  axis - phase =  114.6
+  far phase turned by  60.0 deg: pair axis  150.0 deg (mod 180), zeros at 7.40, 7.39 from the core;  axis - phase =   90.0
+  far phase turned by  90.0 deg: pair axis  155.6 deg (mod 180), zeros at 7.29, 7.37 from the core;  axis - phase =   65.6
+  far phase turned by 120.0 deg: pair axis  163.1 deg (mod 180), zeros at 7.33, 7.31 from the core;  axis - phase =   43.1

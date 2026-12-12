@@ -1,0 +1,41 @@
+# python3 scripts/pair_orientation.py 0.53 11 8
+# python3 scripts/pair_orientation.py 0.53 11
+RESULT g=0.53 R=11.0 Rd=8 w_d=0.00699 q_ff=0.5792 Kr_ff=0.00330 Kt_ff=0.00111 q_amp=0.6741 Kr_amp=0.00284 Kt_amp=0.00129 KrL=0.00286 KtL=0.00047 Frad=-0.00344 rp=7.374 rho_n=0.03366 Gv=0.2738 axis=43.4
+
+# python3 scripts/pair_orientation.py 0.53 11 5
+g=0.53 R=11.0 Rd=5.0R  xi_e=1.486 rho_n=0.0337 G_v=0.2738  pair half-length 7.34 (rho* 6.35), axis 43.0 deg;  London (X fixed): K_r^L = +0.00289, K_t^L = +0.00046, radial force per zero -0.00336
+  differential mode w 0.00717 [far field]: |d_r|/|d_t| = 0.586  ->  K_r = 0.00335, K_t = 0.00115   (orbit CCW)
+  differential mode w 0.00717 [amplitude]: |d_r|/|d_t| = 0.755  ->  K_r = 0.00260, K_t = 0.00148   (orbit CCW)
+RESULT g=0.53 R=11.0 w_d=0.00717 q_ff=0.5864 Kr_ff=0.00335 Kt_ff=0.00115 q_amp=0.7552 Kr_amp=0.00260 Kt_amp=0.00148 KrL=0.00289 KtL=0.00046 Frad=-0.00336 rp=7.345 rho_n=0.03366 Gv=0.2738 axis=43.0
+
+# python3 scripts/pair_orientation.py 0.53 11 12
+g=0.53 R=11.0 Rd=12.0R  xi_e=1.486 rho_n=0.0337 G_v=0.2738  pair half-length 7.39 (rho* 6.35), axis 43.9 deg;  London (X fixed): K_r^L = +0.00285, K_t^L = +0.00047, radial force per zero -0.00349
+  differential mode w 0.00604 [far field]: |d_r|/|d_t| = 0.311  ->  K_r = 0.00532, K_t = 0.00051   (orbit CCW)
+  differential mode w 0.00604 [amplitude]: |d_r|/|d_t| = 0.409  ->  K_r = 0.00404, K_t = 0.00068   (orbit CCW)
+RESULT g=0.53 R=11.0 Rd=12 w_d=0.00604 q_ff=0.3106 Kr_ff=0.00532 Kt_ff=0.00051 q_amp=0.4090 Kr_amp=0.00404 Kt_amp=0.00068 KrL=0.00285 KtL=0.00047 Frad=-0.00349 rp=7.391 rho_n=0.03366 Gv=0.2738 axis=43.9
+
+# python3 scripts/pair_orientation.py 0.53 8 8
+g=0.53 R=8.0 Rd=8.0R  xi_e=1.486 rho_n=0.0337 G_v=0.2738  pair half-length 5.70 (rho* 4.62), axis 43.5 deg;  London (X fixed): K_r^L = +0.00468, K_t^L = +0.00113, radial force per zero -0.00646
+  differential mode w 0.01215 [far field]: |d_r|/|d_t| = 0.629  ->  K_r = 0.00529, K_t = 0.00209   (orbit CCW)
+  differential mode w 0.01215 [amplitude]: |d_r|/|d_t| = 0.695  ->  K_r = 0.00478, K_t = 0.00231   (orbit CCW)
+RESULT g=0.53 R=8.0 Rd=8 w_d=0.01215 q_ff=0.6294 Kr_ff=0.00529 Kt_ff=0.00209 q_amp=0.6952 Kr_amp=0.00478 Kt_amp=0.00231 KrL=0.00468 KtL=0.00113 Frad=-0.00646 rp=5.705 rho_n=0.03366 Gv=0.2738 axis=43.5
+
+# python3 scripts/pair_orientation.py 0.54 11 8
+g=0.54 R=11.0 Rd=8.0R  xi_e=1.299 rho_n=0.0445 G_v=0.3583  pair half-length 7.15 (rho* 6.35), axis 42.5 deg;  London (X fixed): K_r^L = +0.00405, K_t^L = +0.00051, radial force per zero -0.00367
+  differential mode w 0.00840 [far field]: |d_r|/|d_t| = 0.599  ->  K_r = 0.00503, K_t = 0.00180   (orbit CCW)
+  differential mode w 0.00840 [amplitude]: |d_r|/|d_t| = 0.725  ->  K_r = 0.00415, K_t = 0.00218   (orbit CCW)
+RESULT g=0.54 R=11.0 w_d=0.00840 q_ff=0.5988 Kr_ff=0.00503 Kt_ff=0.00180 q_amp=0.7254 Kr_amp=0.00415 Kt_amp=0.00218 KrL=0.00405 KtL=0.00051 Frad=-0.00367 rp=7.149 rho_n=0.04448 Gv=0.3583 axis=42.5
+
+# python3 scripts/pair_orientation.py 0.55 11 8
+g=0.55 R=11.0 Rd=8.0R  xi_e=1.173 rho_n=0.0551 G_v=0.4397  pair half-length 6.97 (rho* 6.35), axis 41.7 deg;  London (X fixed): K_r^L = +0.00530, K_t^L = +0.00052, radial force per zero -0.00365
+  differential mode w 0.01092 [far field]: |d_r|/|d_t| = 0.656  ->  K_r = 0.00732, K_t = 0.00315   (orbit CCW)
+  differential mode w 0.01092 [amplitude]: |d_r|/|d_t| = 0.786  ->  K_r = 0.00611, K_t = 0.00377   (orbit CCW)
+RESULT g=0.55 R=11.0 Rd=8 w_d=0.01092 q_ff=0.6564 Kr_ff=0.00732 Kt_ff=0.00315 q_amp=0.7859 Kr_amp=0.00611 Kt_amp=0.00377 KrL=0.00530 KtL=0.00052 Frad=-0.00365 rp=6.975 rho_n=0.05511 Gv=0.4397 axis=41.7
+
+# python3 scripts/pair_orientation.py 0.56 11 8
+g=0.56 R=11.0 Rd=8.0R  xi_e=1.080 rho_n=0.0656 G_v=0.5182  pair half-length 6.50 (rho* 6.35), axis -0.0 deg;  London (X fixed): K_r^L = +0.00732, K_t^L = +0.00017, radial force per zero -0.00109
+  differential mode w 0.00836 [far field]: |d_r|/|d_t| = 0.609  ->  K_r = 0.00711, K_t = 0.00264   (orbit CCW)
+  differential mode w 0.00836 [amplitude]: |d_r|/|d_t| = 0.399  ->  K_r = 0.01085, K_t = 0.00173   (orbit CCW)
+RESULT g=0.56 R=11.0 Rd=8 edge=fixed w_d=0.00836 q_ff=0.6091 Kr_ff=0.00711 Kt_ff=0.00264 q_amp=0.3993 Kr_amp=0.01085 Kt_amp=0.00173 KrL=0.00732 KtL=0.00017 Frad=-0.00109 rp=6.496 rho_n=0.06557 Gv=0.5182 axis=-0.0
+
+# note: Rd = 12R: the differential mode mixes with the denser spin-wave spectrum (K_r far from London); not used
