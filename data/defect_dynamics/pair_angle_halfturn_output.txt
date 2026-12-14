@@ -1,0 +1,62 @@
+# Half-turn pinned scans, canting free at the edge ring (ring A), g = 0.53, R = 11, Rd = 5R
+
+# PAS_ANGLES=0,15,...,165 PAS_RADIAL=0 PAS_OFF=0.31,0.17 gtol 1e-7 python3 scripts/pair_angle_static.py 0.53 11 5 A
+g=0.53 R=11.0 Rd=5.0R ring=A lattice offset (0.31, 0.17): free equilibrium E = -15993.229763; pair half-length 7.40, axis 30.1 deg
+  dphi   +0 deg: E - E_free = +0.00694
+  dphi  +15 deg: E - E_free = +0.00975
+  dphi  +30 deg: E - E_free = +0.01829
+  dphi  +45 deg: E - E_free = +0.02005
+  dphi  +60 deg: E - E_free = +0.01463
+  dphi  +75 deg: E - E_free = +0.00392
+  dphi  +90 deg: E - E_free = +0.14641
+  dphi +105 deg: E - E_free = +0.00373
+  dphi +120 deg: E - E_free = +0.01047
+  dphi +135 deg: E - E_free = +0.01982
+  dphi +150 deg: E - E_free = +0.01818
+  dphi +165 deg: E - E_free = +0.00973
+  harmonics of E(dphi) over a half turn: |U_2| = 0.0206, |U_4| = 0.0161, |U_6| = 0.0251, |U_8| = 0.0248, |U_10| = 0.0240;  fit residual rms 0.0123
+  E_phiphi: parabola (|dphi| <= 10 deg, sensitive to the pin registry, +-0.002) 0.0000;  fit over +-30 deg E = a - (E_phiphi/4) cos 2(dphi - d_min): E_phiphi = 0.0824, d_min = -0.9 deg;  K_t = E_phiphi/(2 rho_p^2) = 0.00075
+  breathing: d2E/d rho_p^2 = nan -> per-zero K_r = nan;  minimum at rho_p nan
+RESULT g=0.53 R=11.0 Rd=5 ring=A Ephiphi=0.0824 Kt_static=0.00075 Kr_static=nan rp=7.402 axis=30.1 rho_n=0.03366
+
+# PAS_ANGLES=0,15,...,165 PAS_RADIAL=0 PAS_OFF=0.31,0.17 gtol 1e-9 python3 scripts/pair_angle_static.py 0.53 11 5 A
+g=0.53 R=11.0 Rd=5.0R ring=A lattice offset (0.31, 0.17): free equilibrium E = -15993.229763; pair half-length 7.40, axis 30.1 deg
+  dphi   +0 deg: E - E_free = +0.00694
+  dphi  +15 deg: E - E_free = +0.00975
+  dphi  +30 deg: E - E_free = +0.01829
+  dphi  +45 deg: E - E_free = +0.02005
+  dphi  +60 deg: E - E_free = +0.01463
+  dphi  +75 deg: E - E_free = +0.00392
+  dphi  +90 deg: E - E_free = +0.14641
+  dphi +105 deg: E - E_free = +0.00373
+  dphi +120 deg: E - E_free = +0.01047
+  dphi +135 deg: E - E_free = +0.01982
+  dphi +150 deg: E - E_free = +0.01818
+  dphi +165 deg: E - E_free = +0.00973
+  harmonics of E(dphi) over a half turn: |U_2| = 0.0206, |U_4| = 0.0161, |U_6| = 0.0251, |U_8| = 0.0248, |U_10| = 0.0240;  fit residual rms 0.0123
+  E_phiphi: parabola (|dphi| <= 10 deg, sensitive to the pin registry, +-0.002) 0.0000;  fit over +-30 deg E = a - (E_phiphi/4) cos 2(dphi - d_min): E_phiphi = 0.0824, d_min = -0.9 deg;  K_t = E_phiphi/(2 rho_p^2) = 0.00075
+  breathing: d2E/d rho_p^2 = nan -> per-zero K_r = nan;  minimum at rho_p nan
+RESULT g=0.53 R=11.0 Rd=5 ring=A Ephiphi=0.0824 Kt_static=0.00075 Kr_static=nan rp=7.402 axis=30.1 rho_n=0.03366
+
+# PAS_ANGLES=0,15,...,165 PAS_RADIAL=0 PAS_OFF=0,0 (skyrmion centre on an A site) gtol 1e-7 python3 scripts/pair_angle_static.py 0.53 11 5 A
+g=0.53 R=11.0 Rd=5.0R ring=A lattice offset (0.0, 0.0): free equilibrium E = -15985.147231; pair half-length 6.60, axis 0.0 deg
+  dphi   +0 deg: E - E_free = +0.00207
+  dphi  +15 deg: E - E_free = -0.01424
+  dphi  +30 deg: E - E_free = -0.01248
+  dphi  +45 deg: E - E_free = -0.02197
+  dphi  +60 deg: E - E_free = -0.02490
+  dphi  +75 deg: E - E_free = -0.02176
+  dphi  +90 deg: E - E_free = +0.15279
+  dphi +105 deg: E - E_free = -0.02176
+  dphi +120 deg: E - E_free = -0.02490
+  dphi +135 deg: E - E_free = -0.02197
+  dphi +150 deg: E - E_free = -0.01248
+  dphi +165 deg: E - E_free = -0.01424
+  harmonics of E(dphi) over a half turn: |U_2| = 0.0209, |U_4| = 0.0334, |U_6| = 0.0293, |U_8| = 0.0307, |U_10| = 0.0252;  fit residual rms 0.0163
+  E_phiphi: parabola (|dphi| <= 10 deg, sensitive to the pin registry, +-0.002) 0.0000;  fit over +-30 deg E = a - (E_phiphi/4) cos 2(dphi - d_min): E_phiphi = 0.0835, d_min = +0.0 deg;  K_t = E_phiphi/(2 rho_p^2) = 0.00096
+  breathing: d2E/d rho_p^2 = nan -> per-zero K_r = nan;  minimum at rho_p nan
+RESULT g=0.53 R=11.0 Rd=5 ring=A Ephiphi=0.0835 Kt_static=0.00096 Kr_static=nan rp=6.599 axis=0.0 rho_n=0.03366
+
+# harmonics of the offset-(0.31,0.17) scan without the failed 90-deg point (11 points; cell run_vtt6cwn5j3tahf39g489936y6h):
+#   |U_2| 0.0037, |U_4| 0.0082 (phase -176 deg: minima at 0 and 90 deg), |U_6| 0.0009, |U_8| 0.0008; residual rms 0.0005
+# the gtol 1e-9 run repeats the 1e-7 run to all printed digits; the offset-(0,0) run's unpinned state is not a minimum (pinned states lie lower), so it gives no clean landscape

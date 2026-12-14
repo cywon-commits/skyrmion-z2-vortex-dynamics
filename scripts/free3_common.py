@@ -11,8 +11,10 @@ import numpy as np
 from scipy.optimize import minimize
 from defect_dyn_common import *
 from lin_modes_core import slow_modes, sense
-def setup(g,R,k,kap=0.005):
-    D=Disk(g,k*R); A=D.sub==0; B=D.sub==1; Cs=D.sub==2; BC=~A; rs=R/np.sqrt(3); c=1/(2*g); A_c=3*np.sqrt(3)/2
+def setup(g,R,k,kap=0.005,off=(0.31,0.17)):
+    """off: lattice offset of the disk; the skyrmion is set up at the origin, so off = (0, 0) puts its centre on an A site
+    (a C3 centre of the lattice)"""
+    D=Disk(g,k*R,off=off); A=D.sub==0; B=D.sub==1; Cs=D.sub==2; BC=~A; rs=R/np.sqrt(3); c=1/(2*g); A_c=3*np.sqrt(3)/2
     GX=4*np.pi*(2*c-1)/A_c; Gv=4*np.pi*(1-c)/A_c
     # ---- covariant gradient of the canting phase ------------------------------------------------------------------------------
     bonds=[]                                     # (site, neighbour) for B->C and C->B, with complete neighbour triples only
@@ -73,6 +75,8 @@ def equilibrium(ns,phase=0.,ring="all"):
     D,A,R,k,kap,rs,BC=ns["D"],ns["A"],ns["R"],ns["k"],ns["kap"],ns["rs"],ns["BC"]; zeros_amp=ns["zeros_amp"]
     # ---------------- free three-body equilibrium (as free_three_body.py) ------------------------------------------------------
     n=bp(D.pos,R); S=D.ansatz(R,[rs+0j,-rs+0j]); S[A]=-n[A]
+    bad=~np.isfinite(S).all(1)                     # ansatz frame singular points (n = +-x) landing exactly on a site
+    if bad.any(): S[bad]=np.where(A[bad,None],-n[bad],n[bad])
     if phase:
         t=S-np.sum(S*n,1)[:,None]*n; par=S-t; S=par+np.cos(phase)*t+np.sin(phase)*np.cross(n,t)
     w_=lambda Az: ((1+Az)/2)**2; Phi0=w_(S[A,2]).sum()
