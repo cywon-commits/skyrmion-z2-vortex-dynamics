@@ -12,12 +12,13 @@ term F/rho is cancelled by U'/rho).  So K_t needs something that breaks that rot
 far-field canting phase relative to the skyrmion's helicity) gives cos 2 phi.  See pair_angle_static.py, pair_phase_lock.py.
 London references (X fixed, at the actual positions): breathing K_r^L and tangential K_t^L (= F_rad/rho, non-zero only because
 London alone does not hold the zeros where they sit).
-usage: python3 pair_orientation.py g R [Rd/R=8] [nmodes=10] [w0=0]"""
+usage: python3 pair_orientation.py g R [Rd/R=8] [nmodes=10] [w0=0] [ring: all | A (canting free at the edge)]"""
 import numpy as np, sys
 from free3_common import *
 g,R=float(sys.argv[1]),float(sys.argv[2]); k=float(sys.argv[3]) if len(sys.argv)>3 else 8.
 nm=int(sys.argv[4]) if len(sys.argv)>4 else 10; w0=float(sys.argv[5]) if len(sys.argv)>5 else 0.; kap=0.005
-ns=setup(g,R,k,kap); eq=equilibrium(ns); fr=frame(ns,eq)
+ring=sys.argv[6] if len(sys.argv)>6 else "all"
+ns=setup(g,R,k,kap); eq=equilibrium(ns,ring=ring); fr=frame(ns,eq)
 D,Gv,c=ns["D"],ns["Gv"],ns["c"]; S0,X0,Z0=eq["S0"],eq["X0"],eq["Z0"]; rho=g*(1-c*c)/np.sqrt(3)
 MS=ns["MS"]; w=fr["w"]; sel=fr["sel"]
 def laurent(dU,dWs):
@@ -48,6 +49,6 @@ for lab,(r_,t_) in (("far field",(cr,ct)),("amplitude",(dar,dat))):
     q=abs(r_)/abs(t_); Kr=om*Gv/q; Kt=om*Gv*q
     sense_=np.sign(np.imag(np.conj(r_)*t_))
     print(f"  differential mode w {om:.5f} [{lab:9s}]: |d_r|/|d_t| = {q:.3f}  ->  K_r = {Kr:.5f}, K_t = {Kt:.5f}   (orbit {'CCW' if sense_<0 else 'CW'})")
-print(f"RESULT g={g} R={R} Rd={k:g} w_d={om:.5f} q_ff={abs(cr)/abs(ct):.4f} Kr_ff={om*Gv*abs(ct)/abs(cr):.5f} Kt_ff={om*Gv*abs(cr)/abs(ct):.5f} "
+print(f"RESULT g={g} R={R} Rd={k:g} ring={ring} w_d={om:.5f} q_ff={abs(cr)/abs(ct):.4f} Kr_ff={om*Gv*abs(ct)/abs(cr):.5f} Kt_ff={om*Gv*abs(cr)/abs(ct):.5f} "
       f"q_amp={abs(dar)/abs(dat):.4f} Kr_amp={om*Gv*abs(dat)/abs(dar):.5f} Kt_amp={om*Gv*abs(dar)/abs(dat):.5f} KrL={KrL:.5f} KtL={KtL:.5f} "
       f"Frad={Frad:.5f} rp={rp:.3f} rho_n={rho:.5f} Gv={Gv:.4f} axis={np.degrees(np.angle(u)):.1f}")

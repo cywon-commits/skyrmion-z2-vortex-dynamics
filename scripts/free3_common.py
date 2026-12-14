@@ -66,15 +66,20 @@ def setup(g,R,k,kap=0.005):
     def pfx(x): return f"({x.real:+.3f},{x.imag:+.3f})"
 
     return dict(locals())
-def equilibrium(ns,phase=0.):
-    """phase: rotate the canting vector of the initial ansatz (edge ring included) about n by this angle (rad)"""
+def equilibrium(ns,phase=0.,ring="all"):
+    """phase: rotate the canting vector of the initial ansatz (edge ring included) about n by this angle (rad).
+    ring: "all" holds every spin of the edge ring r > Rd - 2 (default); "A" holds only its A sites, so the canting (B, C) at the
+    edge is free and the far canting phase can turn while the n texture stays held; "BC" holds only its B, C sites (n free there)"""
     D,A,R,k,kap,rs,BC=ns["D"],ns["A"],ns["R"],ns["k"],ns["kap"],ns["rs"],ns["BC"]; zeros_amp=ns["zeros_amp"]
     # ---------------- free three-body equilibrium (as free_three_body.py) ------------------------------------------------------
     n=bp(D.pos,R); S=D.ansatz(R,[rs+0j,-rs+0j]); S[A]=-n[A]
     if phase:
         t=S-np.sum(S*n,1)[:,None]*n; par=S-t; S=par+np.cos(phase)*t+np.sin(phase)*np.cross(n,t)
     w_=lambda Az: ((1+Az)/2)**2; Phi0=w_(S[A,2]).sum()
-    mov=np.hypot(*D.pos.T)<k*R-2; idx=np.where(mov)[0]; St=S.copy()
+    mov=np.hypot(*D.pos.T)<k*R-2
+    if ring=="A": mov=mov|BC
+    if ring=="BC": mov=mov|A
+    idx=np.where(mov)[0]; St=S.copy()
     def f(v):
         V=v.reshape(-1,3); nr=np.linalg.norm(V,axis=1)[:,None]; u=V/nr; St[idx]=u; H=D.Jm@St; dP=w_(St[A,2]).sum()-Phi0
         H[A,2]+=kap*dP*(1+St[A,2])/2; Hf=H[idx]

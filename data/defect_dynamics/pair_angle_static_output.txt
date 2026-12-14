@@ -61,3 +61,35 @@ RESULT g=0.53 R=11.0 Rd=12 Ephiphi=-0.0918 Kt_static=-0.00084 Kr_static=0.00027 
 # recomputed with the fixed print (fit over +-30 deg, a - (E_phiphi/4) cos 2(dphi - d_min)):
 #   Rd=5R: E_phiphi 0.1260 (3.74 rho_n), d_min -2.5 deg, K_t 0.00117;  Rd=8R: 0.1206 (3.58 rho_n), -0.9 deg, 0.00111;  Rd=12R: 0.1569 (4.66 rho_n), -2.0 deg, 0.00144
 #   (the 'minimum at +88..89 deg' printed above was the direction of the maximum; the small-angle parabola is dominated by the pin registry, +-0.002)
+
+# python3 scripts/pair_angle_static.py 0.53 11 8 BC   (n free at the edge ring, canting held)
+g=0.53 R=11.0 Rd=8.0R ring=BC: free equilibrium E = -41080.647589; pair half-length 7.37, axis 43.4 deg
+  dphi  -30 deg: E - E_free = +0.01467
+  dphi  -20 deg: E - E_free = +0.01179
+  dphi  -10 deg: E - E_free = +0.00572
+  dphi   -5 deg: E - E_free = +0.00349
+  dphi   +0 deg: E - E_free = +0.00356
+  dphi   +5 deg: E - E_free = +0.00152
+  dphi  +10 deg: E - E_free = +0.00397
+  dphi  +20 deg: E - E_free = +0.00883
+  dphi  +30 deg: E - E_free = +0.02076
+  E_phiphi: parabola (|dphi| <= 10 deg, sensitive to the pin registry, +-0.002) 0.1359;  fit over +-30 deg E = a - (E_phiphi/4) cos 2(dphi - d_min): E_phiphi = 0.1207, d_min = -0.9 deg;  K_t = E_phiphi/(2 rho_p^2) = 0.00111
+  rho_p 6.37: E - E_free = +0.00510
+  rho_p 6.87: E - E_free = +0.00202
+  rho_p 7.37: E - E_free = +0.00356
+  rho_p 7.87: E - E_free = +0.00211
+  rho_p 8.37: E - E_free = +0.00537
+  breathing: d2E/d rho_p^2 = 0.00554 -> per-zero K_r = 0.00277;  minimum at rho_p 7.35
+RESULT g=0.53 R=11.0 Rd=8 ring=BC Ephiphi=0.1207 Kt_static=0.00111 Kr_static=0.00277 rp=7.373 axis=43.4 rho_n=0.03366
+
+# PAS_ANGLES=-30,-20,0,20,30 PAS_RADIAL=0 PAS_GTOL=1e-7 python3 scripts/pair_angle_static.py 0.53 11 5 A   (canting free at the edge ring)
+g=0.53 R=11.0 Rd=5.0R ring=A: free equilibrium E = -15993.229763; pair half-length 7.40, axis 30.1 deg
+  dphi  -30 deg: E - E_free = +0.01818
+  dphi  -20 deg: E - E_free = +0.00944
+  dphi   +0 deg: E - E_free = +0.00694
+  dphi  +20 deg: E - E_free = +0.00939
+  dphi  +30 deg: E - E_free = +0.01829
+  E_phiphi: parabola (|dphi| <= 10 deg, sensitive to the pin registry, +-0.002) 0.0000;  fit over +-30 deg E = a - (E_phiphi/4) cos 2(dphi - d_min): E_phiphi = 0.0978, d_min = -0.0 deg;  K_t = E_phiphi/(2 rho_p^2) = 0.00089
+  breathing: d2E/d rho_p^2 = nan -> per-zero K_r = nan;  minimum at rho_p nan
+RESULT g=0.53 R=11.0 Rd=5 ring=A Ephiphi=0.0978 Kt_static=0.00089 Kr_static=nan rp=7.402 axis=30.1 rho_n=0.03366
+# (the full scan at Rd = 8R with ring A did not finish within 1.5 h: slow L-BFGS convergence with the free canting edge)

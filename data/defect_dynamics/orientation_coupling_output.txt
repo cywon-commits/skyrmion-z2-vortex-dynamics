@@ -1,0 +1,10 @@
+# python3 scripts/orientation_coupling.py 0.53 11 8
+g=0.53 R=11.0 Rd=8.0R  rho_n=0.0337; int |d n|^2 = 24.331 (BP 8 pi = 25.133 inside the infinite plane)
+  C (weighted by the local canting stiffness) = -0.541-0.186i, |C| = 0.572, arg C = -161.0 deg  ->  rho_n |C| = 0.0193 (0.57 rho_n)
+  C (unweighted)                              = -0.560-0.191i, |C| = 0.592
+    part zero cores (within 3 of a zero)     : -0.009-0.002i
+    part skyrmion r < 1.5 R, outside cores   : -0.365-0.105i
+    part 1.5 R < r < 3 R                     : -0.118-0.053i
+    part r > 3 R                             : -0.049-0.025i
+  rigid lattice turn of the canting frame: E(+-30 deg) = +0.0090, +0.0025;  cos 2 beta fit: curvature 0.0484 (1.44 rho_n), slope at 0 -0.0074
+RESULT g=0.53 R=11.0 Rd=8 absC=0.5719 argC=-161.0 rhoC=0.01925 rigid=0.04842 rho_n=0.03366
