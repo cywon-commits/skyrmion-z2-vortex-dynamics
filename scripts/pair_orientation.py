@@ -12,13 +12,15 @@ term F/rho is cancelled by U'/rho).  So K_t needs something that breaks that rot
 far-field canting phase relative to the skyrmion's helicity) gives cos 2 phi.  See pair_angle_static.py, pair_phase_lock.py.
 London references (X fixed, at the actual positions): breathing K_r^L and tangential K_t^L (= F_rad/rho, non-zero only because
 London alone does not hold the zeros where they sit).
+environment: PO_OFF lattice offset (default 0.31,0.17; 0,0 puts the skyrmion centre on an A site), PO_AXIS initial pair axis in deg
 usage: python3 pair_orientation.py g R [Rd/R=8] [nmodes=10] [w0=0] [ring: all | A (canting free at the edge)]"""
-import numpy as np, sys
+import numpy as np, sys, os
 from free3_common import *
 g,R=float(sys.argv[1]),float(sys.argv[2]); k=float(sys.argv[3]) if len(sys.argv)>3 else 8.
 nm=int(sys.argv[4]) if len(sys.argv)>4 else 10; w0=float(sys.argv[5]) if len(sys.argv)>5 else 0.; kap=0.005
 ring=sys.argv[6] if len(sys.argv)>6 else "all"
-ns=setup(g,R,k,kap); eq=equilibrium(ns,ring=ring); fr=frame(ns,eq)
+OFF=tuple(float(x) for x in os.environ.get("PO_OFF","0.31,0.17").split(",")); AX=np.radians(float(os.environ.get("PO_AXIS","0")))
+ns=setup(g,R,k,kap,off=OFF); eq=equilibrium(ns,ring=ring,axis=AX); fr=frame(ns,eq)
 D,Gv,c=ns["D"],ns["Gv"],ns["c"]; S0,X0,Z0=eq["S0"],eq["X0"],eq["Z0"]; rho=g*(1-c*c)/np.sqrt(3)
 MS=ns["MS"]; w=fr["w"]; sel=fr["sel"]
 def laurent(dU,dWs):

@@ -1,0 +1,182 @@
+# Pair-angle landscape vs lattice registry (g=0.53, R=11, Rd=5R).  Image starts (combined rotation of the free equilibrium), PAI_IMAGE_ONLY=1.
+# Lattice offset = t*(0.31,0.17), t = 0, 1/4, 1/2, 3/4, 1.  off (0,0): skyrmion centre on an A site (C3 point); the free equilibrium there
+# is reached from a pair started off the symmetry axis (PAI_AXES=20; 20, 40, 75 deg all give the same state, 0.0284 below the axis-0 saddle).
+# Hard pins: the B and C sites nearest each zero held along n.  The harmonic fit assumes 180-deg periodicity (not valid at off=0, which is 120-periodic).
+
+# PAS_OFF=0.0,0.0 PAI_IMAGE_ONLY=1 PAI_AXES=... python3 scripts/pair_angle_image.py 0.53 11 5 A 15 30 ... 165
+  start axis  20.0 deg: E = -15985.175639
+g=0.53 R=11.0 Rd=5.0R ring=A offset (0.0, 0.0): free equilibrium E = -15985.175639; pair half-length 5.98, axis -3.0 deg
+  dphi   E-E_free (start: rotated image)   E-E_free (start: S0)
+    0.0  +0.02123   +nan
+   15.0  +0.01531   +nan
+   30.0  +0.14674   +nan
+   45.0  +0.01482   +nan
+   60.0  +0.01355   +nan
+   75.0  +0.01265   +nan
+   90.0  +0.01790   +nan
+  105.0  +0.02465   +nan
+  120.0  +0.02124   +nan
+  135.0  +0.01551   +nan
+  150.0  +0.14672   +nan
+  165.0  +0.01486   +nan
+  harmonics (image start, 10 of 12 angles): |U_2| = 0.0027, |U_4| = 0.0038, |U_6| = 0.0034, |U_8| = 0.0014;  residual rms 0.0004
+RESULT off=(0.0, 0.0) ring=A U2=0.00269 U4=0.00381 U6=0.00335 U8=0.00145 rp=5.978 axis=-3.0
+
+# PAS_OFF=0.0775,0.0425 PAI_IMAGE_ONLY=1 PAI_AXES=... python3 scripts/pair_angle_image.py 0.53 11 5 A 15 30 ... 165
+  start axis   0.0 deg: E = -15998.451390
+  start axis  20.0 deg: E = -15998.451390
+  start axis  40.0 deg: E = -15998.451390
+g=0.53 R=11.0 Rd=5.0R ring=A offset (0.0775, 0.0425): free equilibrium E = -15998.451390; pair half-length 5.93, axis 15.1 deg
+  dphi   E-E_free (start: rotated image)   E-E_free (start: S0)
+    0.0  +0.02127   +nan
+   15.0  +0.02055   +nan
+   30.0  +0.01031   +nan
+   45.0  +0.00856   +nan
+   60.0  +0.01232   +nan
+   75.0  +0.01320   +nan
+   90.0  +0.01534   +nan
+  105.0  +0.02416   +nan
+  120.0  +0.02196   +nan
+  135.0  +0.01674   +nan
+  150.0  +0.01533   +nan
+  165.0  +0.01018   +nan
+  harmonics (image start, 12 of 12 angles): |U_2| = 0.0036, |U_4| = 0.0045, |U_6| = 0.0027, |U_8| = 0.0024;  residual rms 0.0010
+RESULT off=(0.0775, 0.0425) ring=A U2=0.00359 U4=0.00454 U6=0.00274 U8=0.00244 rp=5.930 axis=15.1
+
+# PAS_OFF=0.155,0.085 PAI_IMAGE_ONLY=1 PAI_AXES=... python3 scripts/pair_angle_image.py 0.53 11 5 A 15 30 ... 165
+  start axis   0.0 deg: E = -16000.522297
+  start axis  20.0 deg: E = -16000.522610
+  start axis  40.0 deg: E = -16000.522297
+g=0.53 R=11.0 Rd=5.0R ring=A offset (0.155, 0.085): free equilibrium E = -16000.522610; pair half-length 5.88, axis 27.7 deg
+  dphi   E-E_free (start: rotated image)   E-E_free (start: S0)
+    0.0  +0.01837   +nan
+   15.0  +0.01411   +nan
+   30.0  +0.00996   +nan
+   45.0  +0.00913   +nan
+   60.0  +0.01519   +nan
+   75.0  +0.01801   +nan
+   90.0  +0.01879   +nan
+  105.0  +0.02385   +nan
+  120.0  +0.01905   +nan
+  135.0  +0.01176   +nan
+  150.0  +0.00822   +nan
+  165.0  +0.00873   +nan
+  harmonics (image start, 12 of 12 angles): |U_2| = 0.0042, |U_4| = 0.0045, |U_6| = 0.0026, |U_8| = 0.0008;  residual rms 0.0010
+RESULT off=(0.155, 0.085) ring=A U2=0.00423 U4=0.00446 U6=0.00263 U8=0.00081 rp=5.879 axis=27.7
+
+# PAS_OFF=0.2325,0.1275 PAI_IMAGE_ONLY=1 PAI_AXES=... python3 scripts/pair_angle_image.py 0.53 11 5 A 15 30 ... 165
+  start axis   0.0 deg: E = -15997.563870
+  start axis  20.0 deg: E = -15997.563870
+  start axis  40.0 deg: E = -15997.563870
+g=0.53 R=11.0 Rd=5.0R ring=A offset (0.2325, 0.1275): free equilibrium E = -15997.563870; pair half-length 7.49, axis 30.0 deg
+  dphi   E-E_free (start: rotated image)   E-E_free (start: S0)
+    0.0  +0.00118   +nan
+   15.0  +0.00785   +nan
+   30.0  +0.01862   +nan
+   45.0  +0.01978   +nan
+   60.0  +0.00978   +nan
+   75.0  +0.02604   +nan
+   90.0  +0.02320   +nan
+  105.0  +0.01077   +nan
+  120.0  +0.00759   +nan
+  135.0  +0.01125   +nan
+  150.0  +0.02601   +nan
+  165.0  +0.02357   +nan
+  harmonics (image start, 12 of 12 angles): |U_2| = 0.0023, |U_4| = 0.0059, |U_6| = 0.0083, |U_8| = 0.0035;  residual rms 0.0019
+RESULT off=(0.2325, 0.1275) ring=A U2=0.00227 U4=0.00589 U6=0.00835 U8=0.00349 rp=7.494 axis=30.0
+
+# PAS_OFF=0.31,0.17 PAI_IMAGE_ONLY=1 PAI_AXES=... python3 scripts/pair_angle_image.py 0.53 11 5 A 15 30 ... 165
+  start axis   0.0 deg: E = -15993.229763
+  start axis  20.0 deg: E = -15993.229763
+  start axis  40.0 deg: E = -15993.229763
+g=0.53 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15993.229763; pair half-length 7.40, axis 30.1 deg
+  dphi   E-E_free (start: rotated image)   E-E_free (start: S0)
+    0.0  +0.00694   +nan
+   15.0  +0.01003   +nan
+   30.0  +0.01844   +nan
+   45.0  +0.02039   +nan
+   60.0  +0.01563   +nan
+   75.0  +0.00501   +nan
+   90.0  +0.02000   +nan
+  105.0  +0.01234   +nan
+  120.0  +0.00831   +nan
+  135.0  +0.01160   +nan
+  150.0  +0.02613   +nan
+  165.0  +0.00927   +nan
+  harmonics (image start, 12 of 12 angles): |U_2| = 0.0009, |U_4| = 0.0036, |U_6| = 0.0062, |U_8| = 0.0035;  residual rms 0.0024
+RESULT off=(0.31, 0.17) ring=A U2=0.00088 U4=0.00364 U6=0.00617 U8=0.00350 rp=7.402 axis=30.1
+
+# Soft pins instead of hard pins: PAI_SOFT=0.3,1.0 (Gaussian field h0 exp(-|r-z|^2/w^2) along n on B, C; E without the field term, vs measured angle)
+
+# pai_soft_all_offg  (offg = offset 0.31,0.17; off0 = 0,0)
+  start axis  20.0 deg: E = -15979.502128
+g=0.53 R=11.0 Rd=5.0R ring=all offset (0.31, 0.17): free equilibrium E = -15979.502128; pair half-length 7.35, axis 43.0 deg
+  dphi   E-E_free (start: rotated image)   E-E_free (start: S0)
+  soft pins: h0 = 0.3, w = 1.0; columns: dphi, E-E_free (field term removed), measured pair angle - axis, half-length
+    0.0  +0.00132      0.36   7.347
+   15.0  +0.00565     13.59   7.337
+   30.0  +0.01634     27.68   7.228
+   45.0  +0.02498     44.43   7.129
+   60.0  +0.01912     62.39   7.134
+   75.0  +0.00800     77.40   7.250
+   90.0  +0.00167     90.69   7.309
+  105.0  +0.00335    103.48   7.381
+  120.0  +0.01113    118.13   7.197
+  135.0  +0.01777    134.84   7.122
+  150.0  +0.01351    151.62   7.204
+  165.0  +0.00524    166.45   7.330
+  harmonics (image start, 12 of 12 angles): |U_2| = 0.0035, |U_4| = 0.0100, |U_6| = 0.0002, |U_8| = 0.0001;  residual rms 0.0001
+RESULT off=(0.31, 0.17) ring=all U2=0.00351 U4=0.00998 U6=0.00016 U8=0.00009 rp=7.348 axis=43.0
+
+# pai_soft_all_off0  (offg = offset 0.31,0.17; off0 = 0,0)
+  start axis  20.0 deg: E = -15972.019522
+g=0.53 R=11.0 Rd=5.0R ring=all offset (0.0, 0.0): free equilibrium E = -15972.019522; pair half-length 7.28, axis -42.6 deg
+  dphi   E-E_free (start: rotated image)   E-E_free (start: S0)
+  soft pins: h0 = 0.3, w = 1.0; columns: dphi, E-E_free (field term removed), measured pair angle - axis, half-length
+    0.0  +0.00111     -0.29   7.251
+   15.0  +0.00531     13.76   7.355
+   30.0  +0.01291     28.00   7.144
+   45.0  +0.01714     44.87   7.041
+   60.0  +0.01022     62.18   7.131
+   75.0  +0.00311     76.75   7.358
+   90.0  +0.00161     89.13   7.294
+  105.0  +0.00806    102.35   7.210
+  120.0  +0.01955    117.43   7.112
+
+# pai_soft_A_offg  (offg = offset 0.31,0.17; off0 = 0,0)
+  start axis  20.0 deg: E = -15993.229763
+g=0.53 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15993.229763; pair half-length 7.40, axis 30.1 deg
+  dphi   E-E_free (start: rotated image)   E-E_free (start: S0)
+  soft pins: h0 = 0.3, w = 1.0; columns: dphi, E-E_free (field term removed), measured pair angle - axis, half-length
+    0.0  +0.00148      0.03   7.323
+   15.0  +0.00520     13.99   7.472
+   30.0  +0.01366     28.21   7.327
+   45.0  +0.01794     46.34   7.233
+   60.0  +0.00900     62.42   7.293
+   75.0  +0.02340     73.56   7.108
+   90.0  +0.01930     92.79   7.204
+  105.0  +0.01026    107.16   7.343
+  120.0  +0.00708    119.54   7.427
+  135.0  +0.01069    133.18   7.412
+  150.0  +0.01937    147.62   7.274
+  165.0  +0.00519    166.05   7.471
+  harmonics (image start, 12 of 12 angles): |U_2| = 0.0055, |U_4| = 0.0032, |U_6| = 0.0062, |U_8| = 0.0011;  residual rms 0.0023
+RESULT off=(0.31, 0.17) ring=A U2=0.00553 U4=0.00317 U6=0.00616 U8=0.00112 rp=7.402 axis=30.1
+
+# pai_soft_A_off0  (offg = offset 0.31,0.17; off0 = 0,0)
+  start axis  20.0 deg: E = -15985.175639
+g=0.53 R=11.0 Rd=5.0R ring=A offset (0.0, 0.0): free equilibrium E = -15985.175639; pair half-length 5.98, axis -3.0 deg
+  dphi   E-E_free (start: rotated image)   E-E_free (start: S0)
+  soft pins: h0 = 0.3, w = 1.0; columns: dphi, E-E_free (field term removed), measured pair angle - axis, half-length
+    0.0  +0.01892      1.05   6.186
+   15.0  +0.01349     13.12   5.913
+   30.0  +0.01466     29.75   6.053
+   45.0  +0.01276     45.14   5.974
+   60.0  +0.00454     59.33   6.319
+   75.0  +0.00557     72.57   6.227
+   90.0  +0.01113     87.45   6.212
+  105.0  +0.01943    102.40   6.038
+  120.0  +0.01896    120.89   6.179
+
+# Canting winding in the lab frame (in-plane angle of the B-site canting t = S - (S.n)n around rings), free equilibria, PAI axis start 20 deg
+# all eight cases (offset 0.31,0.17 and 0,0; ring all and A; edge ring, r=25-27, r=12-14): winding 0.000 (|t| = 0.331-0.339)
