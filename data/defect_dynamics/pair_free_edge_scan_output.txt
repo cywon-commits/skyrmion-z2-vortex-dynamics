@@ -1,0 +1,71 @@
+# Free-edge (ring A) pair-angle scans vs g and R, soft pins 0.3,1.0, start beta = 0, gtol 1e-9:
+# PEP_BETAS=0 PAS_GTOL=1e-9 PEP_ALPHAS=-20,-10,0,10,20,45,90 python3 scripts/pair_edge_phase.py g R 5 A
+
+# pepA_0.52_11
+g=0.52 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -16080.890475; pair half-length 7.93, axis 30.1 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+  -20.0   0.0  +0.00543    -16.93      -5.48       -6.22     7.821
+  -10.0   0.0  +0.00180     -8.40      -3.26       -3.69     7.919
+    0.0   0.0  +0.00088      0.02       0.00        0.01     7.965
+   10.0   0.0  +0.00181      8.39       3.26        3.70     7.920
+   20.0   0.0  +0.00545     16.92       5.52        6.26     7.819
+   45.0   0.0  +0.01663     45.30      -6.53       -7.10     7.510
+   90.0   0.0  +0.00148     90.03      -0.06       -0.07     7.893
+
+# pepA_0.53_11
+g=0.53 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15993.229763; pair half-length 7.40, axis 30.1 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+  -20.0   0.0  +0.00706    -18.27      -5.56       -6.01     7.367
+  -10.0   0.0  +0.00279     -8.25      -3.97       -4.28     7.476
+    0.0   0.0  +0.00148      0.03       0.00        0.01     7.323
+   10.0   0.0  +0.00284      8.27       3.94        4.26     7.479
+   20.0   0.0  +0.00707     18.21       5.57        6.04     7.365
+   45.0   0.0  +0.01794     46.34     -16.19      -17.00     7.233
+   90.0   0.0  -0.00178     90.06      -0.22       -0.24     7.318
+
+# pepA_0.54_11
+g=0.54 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15912.729714; pair half-length 5.82, axis 27.1 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+  -20.0   0.0  +0.01712    -18.39    -113.00     -112.84     6.062
+  -10.0   0.0  +0.01397     -9.69    -112.72     -112.52     6.146
+    0.0   0.0  +0.01144      0.80    -112.52     -112.27     6.186
+   10.0   0.0  +0.01222     12.04     -21.92      -22.32     5.969
+   20.0   0.0  +0.00849     20.08     -12.50      -12.79     6.061
+   45.0   0.0  +0.00932     44.91      11.24       11.52     6.045
+   90.0   0.0  +0.02658     90.83      10.45       10.60     6.043
+
+# pepA_0.55_11
+g=0.55 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15839.022792; pair half-length 6.17, axis 15.1 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+  -20.0   0.0  +0.01922    -19.17      -1.98       -2.01     6.184
+  -10.0   0.0  +0.01942      0.42      -5.67       -5.77     5.897
+    0.0   0.0  +0.02058      0.82    -103.31     -103.25     6.287
+   10.0   0.0  +0.01757      9.27     -97.03      -96.76     6.411
+   20.0   0.0  +0.01327     22.00     -28.18      -28.47     6.291
+   45.0   0.0  +0.00577     46.26       2.38        2.44     6.303
+
+# pepA_0.53_8
+g=0.53 R=8.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -8404.460694; pair half-length 5.86, axis 30.0 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+  -20.0   0.0  +0.00885    -16.65      -8.07       -8.80     5.880
+  -10.0   0.0  +0.00285     -7.91      -4.41       -4.80     5.879
+    0.0   0.0  +0.00174     -0.04       0.01        0.01     5.839
+   10.0   0.0  +0.00289      7.90       4.38        4.74     5.890
+   20.0   0.0  +0.00879     16.73       8.12        8.81     5.886
+   45.0   0.0  +0.02376     46.40     -16.41      -17.40     5.486
+   90.0   0.0  -0.00357     89.95      -0.12       -0.24     5.768
+
+# pepA_0.53_16
+g=0.53 R=16.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -33955.255399; pair half-length 9.00, axis 0.4 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+  -20.0   0.0  +0.01417    -20.06      -0.47       -0.50     8.983
+  -10.0   0.0  +0.01325     -9.66      -0.84       -0.89     8.978
+    0.0   0.0  +0.01313      0.41      -1.77       -1.89     9.005
+   10.0   0.0  +0.01524      9.93      -5.72       -6.02     9.057
+   20.0   0.0  +0.01442     20.84     -11.95      -12.68     9.043
+   45.0   0.0  +0.00472     45.47      -9.00       -9.56     9.162
+   90.0   0.0  +0.01581     90.45       1.08        1.22     9.024
+
+# clean (extended branch, E(-a) = E(a) to 6e-5): barrier E(45)-E(0) = 0.0158 (g .52, R 11), 0.0165 (.53, 11), 0.0220 (.53, 8); x R = 0.173, 0.181, 0.176
+# curvature at 0 (quadratic / quartic fit over +-20): 0.107/0.080, 0.108/0.133, 0.173/0.105
+# g .54, .55 (R 11) and g .53 (R 16) relaxed to the compact branch (rho_p 5.8-6.2; 9.0) and the soft pins move them between branches (edge phase jumps of ~100 deg): not used
