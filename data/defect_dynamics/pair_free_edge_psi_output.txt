@@ -41,6 +41,9 @@ g=0.54 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15912.72
     0.0   0.0  +0.00195     -0.11      -0.36       -0.37     6.889
    10.0   0.0  +0.00327      9.07      10.10       10.35     6.976
    20.0   0.0  +0.00770     18.44      20.81       21.26     7.016
+   45.0   0.0  +0.01197     43.98    -175.31     -174.27     7.032
+   90.0   0.0  +0.01167     89.67     -10.34      -10.83     6.990
+
 
 # fx_0.55_11  (x4: start beta = 4 alpha; b45, b0: alpha = 45, 0 with several start phases; fx: beta = 0)
 g=0.55 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15839.022792; pair half-length 6.99, axis 58.8 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
@@ -62,4 +65,5 @@ g=0.53 R=16.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -33955.25
    10.0   0.0  +0.00233      9.56       6.47        6.87     10.038
    20.0   0.0  +0.00566     19.37      12.47       13.19     9.978
    45.0   0.0  +0.01485     44.62      11.05       11.72     9.924
-# (fx_0.54_11 and fx_0.53_16: the 45 and 90 deg points were not finished when this file was written)
+   90.0   0.0  +0.00359     89.90       0.62        0.72     9.998
+# (fx_0.54_11 and fx_0.53_16: 45 and 90 deg points added after the run finished; R=16: E(45)-E(0) = 0.0138, cubic-term 2A = 0.0154)
