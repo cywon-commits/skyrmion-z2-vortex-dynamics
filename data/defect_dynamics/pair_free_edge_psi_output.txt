@@ -1,0 +1,65 @@
+# 2026-12-20: free-edge (ring A) scans with the corrected zero locator (global start) and psi starts; soft pins 0.3,1.0, gtol 1e-9
+# locator check (equilibrium, global start): g=0.53 R=16: half-length 10.01, axis 61.1 (old start: 9.00 / 11.57); g=0.53 R=11 ring A 7.40, 30.1; ring all 7.35, 43.0;
+#   g=0.54 R=11: 6.95, 59.1 (old 5.82, 27.1); g=0.55 R=11: 6.99, 58.8 (old 6.17, 15.1)
+
+# x4_0.53_11  (x4: start beta = 4 alpha; b45, b0: alpha = 45, 0 with several start phases; fx: beta = 0)
+g=0.53 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15993.229763; pair half-length 7.40, axis 30.1 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+    0.0   0.0  +0.00148      0.03       0.00        0.01     7.323
+   15.0  60.0  +0.00520     13.99       6.05        6.54     7.472
+   30.0 120.0  +0.00314     29.99     116.92      117.58     7.413
+   45.0 180.0  +0.00675     44.01     131.26      132.54     7.412
+   60.0 240.0  +0.00793     60.39    -118.41     -118.87     7.428
+   75.0 300.0  +0.00122     76.08     -12.01      -12.63     7.254
+   90.0 360.0  -0.00178     90.06      -0.22       -0.24     7.318
+
+# b45_0.53_11  (x4: start beta = 4 alpha; b45, b0: alpha = 45, 0 with several start phases; fx: beta = 0)
+g=0.53 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15993.229763; pair half-length 7.40, axis 30.1 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+   45.0   0.0  +0.01794     46.34     -16.19      -17.00     7.233
+   45.0  60.0  +0.00675     44.01     131.26      132.53     7.412
+   45.0 120.0  +0.00675     44.01     131.26      132.54     7.412
+   45.0 180.0  +0.00675     44.01     131.26      132.54     7.412
+   45.0 240.0  +0.01143     46.73    -124.90     -125.76     7.415
+   45.0 300.0  +0.01143     46.73    -124.90     -125.76     7.415
+
+# b0_0.53_11  (x4: start beta = 4 alpha; b45, b0: alpha = 45, 0 with several start phases; fx: beta = 0)
+g=0.53 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15993.229763; pair half-length 7.40, axis 30.1 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+    0.0   0.0  +0.00148      0.03       0.00        0.01     7.323
+    0.0  60.0  +0.00148      0.03      -0.00        0.00     7.323
+    0.0 120.0  +0.00148      0.03      -0.01        0.00     7.323
+    0.0 180.0  +0.00148      0.03      -0.04       -0.03     7.323
+    0.0 240.0  +0.00148      0.03      -0.02       -0.01     7.323
+    0.0 300.0  +0.00148      0.03      -0.02       -0.01     7.323
+
+# fx_0.54_11  (x4: start beta = 4 alpha; b45, b0: alpha = 45, 0 with several start phases; fx: beta = 0)
+g=0.54 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15912.729714; pair half-length 6.95, axis 59.1 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+  -20.0   0.0  +0.00769    -18.32     -23.65      -24.03     7.066
+  -10.0   0.0  +0.00328     -9.12     -11.18      -11.43     6.957
+    0.0   0.0  +0.00195     -0.11      -0.36       -0.37     6.889
+   10.0   0.0  +0.00327      9.07      10.10       10.35     6.976
+   20.0   0.0  +0.00770     18.44      20.81       21.26     7.016
+
+# fx_0.55_11  (x4: start beta = 4 alpha; b45, b0: alpha = 45, 0 with several start phases; fx: beta = 0)
+g=0.55 R=11.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -15839.022792; pair half-length 6.99, axis 58.8 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+  -20.0   0.0  +0.01044    -20.29     -25.81      -26.12     7.027
+  -10.0   0.0  +0.00439     -9.46     -11.01      -11.21     6.969
+    0.0   0.0  +0.00313      1.16       1.73        1.75     7.017
+   10.0   0.0  +0.00477      8.19      12.04       12.26     6.994
+   20.0   0.0  +0.00912     19.00      24.98       25.39     6.988
+   45.0   0.0  +0.02439     44.12     117.04      117.26     6.988
+   90.0   0.0  +0.01238     88.92     -82.83      -82.51     7.041
+
+# fx_0.53_16  (x4: start beta = 4 alpha; b45, b0: alpha = 45, 0 with several start phases; fx: beta = 0)
+g=0.53 R=16.0 Rd=5.0R ring=A offset (0.31, 0.17): free equilibrium E = -33955.255399; pair half-length 10.01, axis 61.1 deg; soft pins h0=0.3, w=1.0; gtol 1e-09
+  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length
+  -20.0   0.0  +0.00558    -19.07     -11.97      -12.71     9.958
+  -10.0   0.0  +0.00231     -9.58      -6.46       -6.87     10.033
+    0.0   0.0  +0.00107     -0.07      -0.07       -0.08     10.045
+   10.0   0.0  +0.00233      9.56       6.47        6.87     10.038
+   20.0   0.0  +0.00566     19.37      12.47       13.19     9.978
+   45.0   0.0  +0.01485     44.62      11.05       11.72     9.924
+# (fx_0.54_11 and fx_0.53_16: the 45 and 90 deg points were not finished when this file was written)

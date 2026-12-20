@@ -96,7 +96,12 @@ def equilibrium(ns,phase=0.,ring="all",axis=0.,rho0=None):
     dP=w_(S0[A,2]).sum()-Phi0; H0=D.Jm@S0; H0[A,2]+=kap*dP*(1+S0[A,2])/2
     onz=np.zeros(D.N); onz[A]=kap*dP/2; pz=np.zeros(D.N); pz[A]=(1+S0[A,2])/2
     def centre(S): ww=w_(S[A,2]); return (ww[:,None]*D.pos[A]).sum(0)/ww.sum()
-    X0=centre(S0); Z0=np.array(D.track(D.amp(S0,D.local_n(S0)),[np.array([rs,0.]),np.array([-rs,0.])],rad=3.0))
+    X0=centre(S0); p0=D.amp(S0,D.local_n(S0))
+    # global start for the zero locator (2026-12-20): the two deepest minima of the canting amplitude inside r < 3R, at least 4
+    # apart.  The earlier start (+-rs on the x axis, window 3) missed zeros farther than the window and returned a spurious centroid.
+    cand=np.where(BC&(np.hypot(*(D.pos-X0).T)<3*R))[0]; i1=cand[np.argmin(p0[cand])]
+    far=cand[np.sum((D.pos[cand]-D.pos[i1])**2,1)>16.]; i2=far[np.argmin(p0[far])]
+    Z0=np.array([D.pos[i1],D.pos[i2]]); Z0=Z0[np.argsort(-Z0[:,0])]
     for _ in range(5): Z0=zeros_amp(S0,list(Z0))
     return dict(S0=S0,H0=H0,onz=onz,pz=pz,idx=idx,X0=X0,Z0=Z0,centre=centre,mov=mov,dP=dP)
 def frame(ns,eq,r1=2.,r2f=0.7):

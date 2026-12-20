@@ -11,7 +11,7 @@ ring "all": the edge ring (r > Rd - 2) is held at S0 with its canting turned by 
 canting is free; beta is then only the starting phase, and the phase reached is measured.
 Printed per point: alpha, beta, E - E_free, measured alpha, phase reached near the edge (B sites, Rd-8 < r < Rd-3) and inside
 (3R < r < 3.5R), each relative to S0 (circular mean of the angle about n).
-environment: PAS_OFF lattice offset (default 0.31,0.17), PAS_GTOL (default 1e-8), PEP_RHO0 (initial pair half-length), PEP_ALPHAS, PEP_BETAS (deg lists; "follow": beta = alpha), PAI_SOFT
+environment: PAS_OFF lattice offset (default 0.31,0.17), PAS_GTOL (default 1e-8), PEP_RHO0 (initial pair half-length), PEP_ALPHAS, PEP_BETAS (deg lists; "follow": beta = alpha; "x4": beta = 4 alpha), PAI_SOFT
 usage: python3 pair_edge_phase.py g R [Rd/R=5] [ring=all]"""
 import numpy as np, sys, os
 from scipy.optimize import minimize
@@ -21,7 +21,7 @@ g,R=float(sys.argv[1]),float(sys.argv[2]); k=float(sys.argv[3]) if len(sys.argv)
 kap=0.005
 OFF=tuple(float(x) for x in os.environ.get("PAS_OFF","0.31,0.17").split(",")); GTOL=float(os.environ.get("PAS_GTOL","1e-8"))
 AL=[float(a) for a in os.environ.get("PEP_ALPHAS","0,15,30,45,60,75,90").split(",")]
-_be=os.environ.get("PEP_BETAS","0,30,60,90"); FOLLOW=_be=="follow"; BE=[None] if FOLLOW else [float(a) for a in _be.split(",")]
+_be=os.environ.get("PEP_BETAS","0,30,60,90"); FOLLOW=_be=="follow"; X4=_be=="x4"; BE=[None] if (FOLLOW or X4) else [float(a) for a in _be.split(",")]
 H0S,WS=[float(x) for x in os.environ.get("PAI_SOFT","0.3,1.0").split(",")]
 ns=setup(g,R,k,kap,off=OFF); RHO0=float(os.environ.get("PEP_RHO0","0")) or None
 eq=equilibrium(ns,ring=ring,axis=np.radians(20.),rho0=RHO0)
@@ -67,6 +67,7 @@ print(f"g={g} R={R} Rd={k}R ring={ring} offset {OFF}: free equilibrium E = {Efre
 print("  alpha  beta   E-E_free   alpha_meas  edge_phase  inner_phase  half-length")
 for b in BE:
     for a in AL:
+        if X4: b=4*a                                                # beta = 4 alpha: the minimum of the cubic term A cos(psi - 4 alpha) if psi = 0 is its minimum at alpha = 0
         if FOLLOW: b=a                                              # beta = alpha: the pure combined-symmetry image
         ta,tb=np.radians(a),np.radians(b); z=X0+rp*np.array([np.cos(phi0+ta),np.sin(phi0+ta)])
         S=image(ta); S=turn_canting(S,tb-ta,idx); S=turn_canting(S,tb,fixed)
