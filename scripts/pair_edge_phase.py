@@ -11,7 +11,7 @@ ring "all": the edge ring (r > Rd - 2) is held at S0 with its canting turned by 
 canting is free; beta is then only the starting phase, and the phase reached is measured.
 Printed per point: alpha, beta, E - E_free, measured alpha, phase reached near the edge (B sites, Rd-8 < r < Rd-3) and inside
 (3R < r < 3.5R), each relative to S0 (circular mean of the angle about n).
-environment: PAS_OFF lattice offset (default 0.31,0.17), PAS_GTOL (default 1e-8), PEP_ALPHAS, PEP_BETAS (deg lists; "follow": beta = alpha), PAI_SOFT
+environment: PAS_OFF lattice offset (default 0.31,0.17), PAS_GTOL (default 1e-8), PEP_RHO0 (initial pair half-length), PEP_ALPHAS, PEP_BETAS (deg lists; "follow": beta = alpha), PAI_SOFT
 usage: python3 pair_edge_phase.py g R [Rd/R=5] [ring=all]"""
 import numpy as np, sys, os
 from scipy.optimize import minimize
@@ -23,7 +23,8 @@ OFF=tuple(float(x) for x in os.environ.get("PAS_OFF","0.31,0.17").split(",")); G
 AL=[float(a) for a in os.environ.get("PEP_ALPHAS","0,15,30,45,60,75,90").split(",")]
 _be=os.environ.get("PEP_BETAS","0,30,60,90"); FOLLOW=_be=="follow"; BE=[None] if FOLLOW else [float(a) for a in _be.split(",")]
 H0S,WS=[float(x) for x in os.environ.get("PAI_SOFT","0.3,1.0").split(",")]
-ns=setup(g,R,k,kap,off=OFF); eq=equilibrium(ns,ring=ring,axis=np.radians(20.))
+ns=setup(g,R,k,kap,off=OFF); RHO0=float(os.environ.get("PEP_RHO0","0")) or None
+eq=equilibrium(ns,ring=ring,axis=np.radians(20.),rho0=RHO0)
 D,A,BC=ns["D"],ns["A"],ns["BC"]; S0,X0,Z0,idx=eq["S0"],eq["X0"],eq["Z0"],eq["idx"]
 w_=lambda Az: ((1+Az)/2)**2; Phi0=w_(S0[A,2]).sum()-eq["dP"]
 fixed=np.setdiff1d(np.arange(D.N),idx)

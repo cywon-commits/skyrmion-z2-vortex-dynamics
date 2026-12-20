@@ -68,13 +68,14 @@ def setup(g,R,k,kap=0.005,off=(0.31,0.17)):
     def pfx(x): return f"({x.real:+.3f},{x.imag:+.3f})"
 
     return dict(locals())
-def equilibrium(ns,phase=0.,ring="all",axis=0.):
+def equilibrium(ns,phase=0.,ring="all",axis=0.,rho0=None):
     """phase: rotate the canting vector of the initial ansatz (edge ring included) about n by this angle (rad).
     axis: angle (rad) of the pair axis in the initial ansatz (0: along x; a start off a symmetry axis avoids relaxing onto
     a symmetric saddle when the skyrmion centre sits on a C3 point).
     ring: "all" holds every spin of the edge ring r > Rd - 2 (default); "A" holds only its A sites, so the canting (B, C) at the
     edge is free and the far canting phase can turn while the n texture stays held; "BC" holds only its B, C sites (n free there)"""
     D,A,R,k,kap,rs,BC=ns["D"],ns["A"],ns["R"],ns["k"],ns["kap"],ns["rs"],ns["BC"]; zeros_amp=ns["zeros_amp"]
+    if rho0: rs=rho0                               # initial pair half-length (default R/sqrt 3); selects the branch reached
     # ---------------- free three-body equilibrium (as free_three_body.py) ------------------------------------------------------
     n=bp(D.pos,R); S=D.ansatz(R,[rs*np.exp(1j*axis),-rs*np.exp(1j*axis)]); S[A]=-n[A]
     bad=~np.isfinite(S).all(1)                     # ansatz frame singular points (n = +-x) landing exactly on a site
