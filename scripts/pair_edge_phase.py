@@ -11,7 +11,7 @@ ring "all": the edge ring (r > Rd - 2) is held at S0 with its canting turned by 
 canting is free; beta is then only the starting phase, and the phase reached is measured.
 Printed per point: alpha, beta, E - E_free, measured alpha, phase reached near the edge (B sites, Rd-8 < r < Rd-3) and inside
 (3R < r < 3.5R), each relative to S0 (circular mean of the angle about n).
-environment: PAS_OFF lattice offset (default 0.31,0.17), PAS_GTOL (default 1e-8), PEP_RHO0 (initial pair half-length), PEP_ALPHAS, PEP_BETAS (deg lists; "follow": beta = alpha; "x4": beta = 4 alpha), PAI_SOFT
+environment: PAS_OFF lattice offset (default 0.31,0.17), PAS_GTOL (default 1e-8), PEP_FREEZE_A=1 (A spins held at the exact BP texture), PEP_RHO0 (initial pair half-length), PEP_ALPHAS, PEP_BETAS (deg lists; "follow": beta = alpha; "x4": beta = 4 alpha), PAI_SOFT
 usage: python3 pair_edge_phase.py g R [Rd/R=5] [ring=all]"""
 import numpy as np, sys, os
 from scipy.optimize import minimize
@@ -26,7 +26,10 @@ H0S,WS=[float(x) for x in os.environ.get("PAI_SOFT","0.3,1.0").split(",")]
 ns=setup(g,R,k,kap,off=OFF); RHO0=float(os.environ.get("PEP_RHO0","0")) or None
 eq=equilibrium(ns,ring=ring,axis=np.radians(20.),rho0=RHO0)
 D,A,BC=ns["D"],ns["A"],ns["BC"]; S0,X0,Z0,idx=eq["S0"],eq["X0"],eq["Z0"],eq["idx"]
-w_=lambda Az: ((1+Az)/2)**2; Phi0=w_(S0[A,2]).sum()-eq["dP"]
+FREEZE=os.environ.get("PEP_FREEZE_A","0")=="1"      # hold every A spin at the exact BP texture (n cannot deform); B, C relax
+if FREEZE:
+    S0=S0.copy(); S0[A]=-bp(D.pos,R)[A]; idx=idx[~A[idx]]
+w_=lambda Az: ((1+Az)/2)**2; Phi0=w_(S0[A,2]).sum()-eq["dP"]*(0 if FREEZE else 1)
 fixed=np.setdiff1d(np.arange(D.N),idx)
 def energy(St):
     dP=w_(St[A,2]).sum()-Phi0; return 0.5*np.sum(St*(D.Jm@St))+0.5*kap*dP**2
@@ -51,7 +54,9 @@ def image(dphi):
     for sl in (0,1,2):
         m=D.sub==sl; V=np.stack([interp[sl][j](P[m]) for j in range(3)],1); ok=np.isfinite(V).all(1)
         Vm=S0[m].copy(); Vm[ok]=V[ok]; S[m]=Vm
-    S=unit(S)@np.array([[c,-s,0],[s,c,0],[0,0,1.]]).T; S[fixed]=S0[fixed]; return S
+    S=unit(S)@np.array([[c,-s,0],[s,c,0],[0,0,1.]]).T; S[fixed]=S0[fixed]
+    if FREEZE: S[A]=S0[A]
+    return S
 def soft_field(zs,Sref):
     nl=D.local_n(Sref); amp=np.zeros(D.N)
     for z in zs: amp+=H0S*np.exp(-np.sum((D.pos-z)**2,1)/WS**2)
@@ -60,7 +65,8 @@ rr=np.hypot(*(D.pos-X0).T); Rd=k*R; n0=D.local_n(S0); t0=S0-np.sum(S0*n0,1)[:,No
 def phase(St,lo,hi):
     m=(D.sub==1)&(rr>lo)&(rr<hi); n=D.local_n(St)[m]; t=St[m]-np.sum(St[m]*n,1)[:,None]*n
     a=np.arctan2(np.sum(n*np.cross(t0[m],t),1),np.sum(t0[m]*t,1)); return np.degrees(np.angle(np.exp(1j*a).mean()))
-Efree=relax(S0)[0]
+Efree,Sf=relax(S0)
+if FREEZE: S0=Sf; n0=D.local_n(S0); t0=S0-np.sum(S0*n0,1)[:,None]*n0; interp={s_:[LinearNDInterpolator(D.pos[D.sub==s_],S0[D.sub==s_,c_]) for c_ in range(3)] for s_ in (0,1,2)}
 zc=0.5*(Z0[0]-Z0[1]); rp=np.linalg.norm(zc); phi0=np.arctan2(zc[1],zc[0])
 print(f"g={g} R={R} Rd={k}R ring={ring} offset {OFF}: free equilibrium E = {Efree:.6f}; pair half-length {rp:.2f}, axis {np.degrees(phi0):.1f} deg;"
       f" soft pins h0={H0S}, w={WS}; gtol {GTOL}")
