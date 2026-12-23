@@ -796,3 +796,10 @@ Landau–Lifshitz 적분은 `scripts/llcore.c`(처음 실행할 때 자동으로
   - 격자(n 고정)와 방정식의 차는 0.06–0.10으로, g ≥ 0.55에서 약 0.07(a/ξ_e)²이다. 격자 분산의 4차 보정(Σ_δ(1 − cos k·δ) = (3/4)k²(1 − k²a²/16 + …))과 같은 크기다[추정]. ξ_e ≈ a인 이 범위에서는 2차 기울기 전개가 코어 폭을 10% 안으로 주지 못한다.
 - **우물**: 이 윤곽을 넣은 단단한 격자 합은 g ≥ 0.56에서 GL(ξ_e) 윤곽과 20% 안에서 같다(측정/단단 = 3.4 → 1.6). 연속체 윤곽으로는 앞 인자를 줄이지 못한다. 앞 인자는 격자가 코어를 더 좁히는 몫(위)과 n의 완화 몫에서 온다.
 - **정리**: 코어 폭의 닫힌 식은 얻지 못했다. 얻은 것은 (i) 캔팅 쪽의 정확한 2차 에너지와 강성 ∝ cos 2θ, (ii) ξ_e가 코어 안쪽 길이라는 것, (iii) 나머지 좁아짐이 (a/ξ_e)² 크기의 격자 보정이라는 것이다.
+
+## Gradient-induced moment (hard-mode response), 2026-12-23
+`scripts/gradient_induced_moment.py` → `data/defect_dynamics/gradient_induced_moment_output.txt`.
+Generalises the L-elimination of Dombre and Read (PRB 39, 6797, eqs. 28–29) from g = 1 to the canted phase:
+a texture changes the canting by δc = (|∇e|² − |∇n|²)/(16g) (moment 2δc along n) and tilts the B, C pair by
+η = (2g² − 1)(∇n·∇e)/4 (moment 2cη along e). Exact lattice spirals (g = 0.53–1.0, four axis angles) agree
+with both formulas to 0.1% at q = 0.05. The resulting change of the gyro shares is of order (a/R)², below 1% at R = 11.
