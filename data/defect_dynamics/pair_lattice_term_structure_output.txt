@@ -1,0 +1,13 @@
+36 points (alpha = 0, 20, 45; psi = 0..330)
+A + B         : cos(1psi-4alpha) 0.0105, cos(2psi-2alpha) 0.0039; residual 0.00157
+k = 3 + B     : cos(1psi-3alpha) 0.0105, cos(2psi-2alpha) 0.0040; residual 0.00130
+A + A' + B    : cos(1psi-4alpha) 0.0108, cos(1psi+2alpha) 0.0020, cos(2psi-2alpha) 0.0038; residual 0.00071
+A + A' + B + (2psi-8alpha) + (2psi+4alpha): cos(1psi-4alpha) 0.0108, cos(1psi+2alpha) 0.0020, cos(2psi-2alpha) 0.0038, cos(2psi-8alpha) 0.0001, cos(2psi+4alpha) 0.0001; residual 0.00070
+
+zero radius b = rho_p/R (London alone: 1/sqrt 3 = 0.577)
+  g=0.52 R=11: predicted 0.623, measured 0.721
+  g=0.53 R=11: predicted 0.616, measured 0.673
+  g=0.54 R=11: predicted 0.611, measured 0.632
+  g=0.55 R=11: predicted 0.607, measured 0.635
+  g=0.53 R= 8: predicted 0.627, measured 0.733
+  g=0.53 R=16: predicted 0.604, measured 0.626
