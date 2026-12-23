@@ -189,3 +189,80 @@ c.set_title("$A=18\\,s\\,|K(b)|\\,a/(A_cR)$")
 for ax, l in ((a, "a"), (mp, "b"), (b, "c"), (c, "d")):
     panel_letter(ax, l)
 finish(fig, "fig6_cubic_term_draft.png")
+
+# ---------- Fig. 3: Goldstone modes of uniform disks (values of uniform_disk_modes*_output.txt as tabulated in the project notes) ----------
+# g, Rd, B m=0 lattice, prediction, A m=0 lattice, prediction, A m=+-1 lattice, prediction
+UD = [(0.60, 33, 0.01746, 0.01755, 0.05393, 0.05371, 0.0859, 0.0856), (0.60, 55, 0.00609, 0.00609, 0.03169, 0.03163, 0.05048, 0.05039),
+      (0.60, 88, 0.00233, 0.00233, None, None, None, None), (0.56, 55, 0.00539, 0.00538, 0.02410, 0.02405, 0.03841, 0.03832),
+      (0.53, 55, 0.00494, 0.00493, 0.01681, 0.01676, 0.02681, 0.02671)]
+fig, (a, b) = plt.subplots(1, 2, figsize=(FW, 2.9), layout="constrained")
+sets = (("type B, $m=0$", 2, "o", BLUE), ("type A, $m=0$", 4, "s", ORANGE), ("type A, $m=\\pm1$", 6, "^", DARK))
+for lab, i, mk, col in sets:
+    P = np.array([(r[i + 1], r[i], r[0]) for r in UD if r[i] is not None])
+    a.loglog(P[:, 0], P[:, 1], mk, ms=4.5, color=col, label=lab)
+    b.plot(P[:, 2] + {2: -0.004, 4: 0, 6: 0.004}[i], 100 * (P[:, 1] / P[:, 0] - 1), mk, ms=4.5, color=col, label=lab)
+a.loglog([0.002, 0.1], [0.002, 0.1], color=GREY, lw=0.6, zorder=0)
+a.legend(loc="upper left")
+a.set(xlabel="predicted frequency ($J$)", ylabel="lattice frequency ($J$)", xlim=(0.002, 0.1), ylim=(0.002, 0.1))
+a.set_title("Lowest modes of uniform disks")
+b.axhline(0, color=GREY, lw=0.6)
+b.set(xlabel="coupling ratio $g$ (symbols offset for clarity)", ylabel="lattice / prediction $-$ 1  (%)", ylim=(-1.0, 1.0), xticks=[0.53, 0.56, 0.60])
+b.set_title("Deviation, no fitted number")
+panel_letter(a, "a"); panel_letter(b, "b")
+finish(fig, "fig3_goldstone_modes_draft.png")
+
+# ---------- Fig. 7: differential mode of the pair (three_body_cubic*_output.txt as tabulated in the project notes) ----------
+# label, lattice, London only, London + E3, + isotropic well read from the common mode
+DM = [("$g=0.53$\npair in trough", 0.00699, 0.00422, 0.00805, 0.00822), ("$g=0.55$\npair in trough", 0.01092, None, 0.00768, 0.01190),
+      ("$g=0.56$\npair on lattice axis", 0.00836, 0.00213, None, 0.00670), ("$g=0.56$\npair in trough", 0.01425, None, None, 0.01562)]
+fig, a = plt.subplots(figsize=(4.6, 2.9), layout="constrained")
+xs = np.arange(len(DM))
+ser = (("lattice", 1, "o", DARK, 0), ("London only", 2, "v", GREY, -0.18), ("London + $E_3$", 3, "s", ORANGE, 0.0), ("London + $E_3$ + well", 4, "D", BLUE, 0.18))
+for lab, i, mk, col, dx in ser:
+    pts = [(x + dx, 1e3 * d[i]) for x, d in zip(xs, DM) if d[i] is not None]
+    a.plot(*zip(*pts), mk, ms=6 if i == 1 else 4.5, color=col, mfc=col if i != 1 else "white", mew=1.2 if i == 1 else 0.8, label=lab, zorder=3 if i == 1 else 2)
+a.set_xticks(xs); a.set_xticklabels([d[0] for d in DM], fontsize=7)
+a.set(ylabel="differential-mode frequency ($10^{-3}J$)", ylim=(0, 21), xlim=(-0.5, 3.5))
+a.legend(loc="upper left", ncols=2)
+a.set_title("Differential mode of the zero pair, $R=11$")
+a.margins(0.04)
+p = str(OUT / "fig7_differential_mode_draft.png"); fig.savefig(p); check_figure(fig, p, final_width_in=4.6, min_pt=7); plt.close(fig)
+
+# ---------- Fig. 1: concept ----------
+from matplotlib.patches import Circle, FancyArrowPatch, Arc
+fig, (a, b, c) = plt.subplots(1, 3, figsize=(FW, 2.6), layout="constrained", gridspec_kw=dict(width_ratios=[1, 1.15, 1]))
+for ax in (a, c):
+    ax.set_aspect("equal"); ax.set_xlim(-1.75, 1.75); ax.set_ylim(-1.75, 1.75); set_frame(ax, "none"); ax.set_xticks([]); ax.set_yticks([])
+rr = np.linspace(0, 1.7, 200); xx, yy = np.meshgrid(np.linspace(-1.75, 1.75, 300), np.linspace(-1.75, 1.75, 300))
+q = 1 / (1 + xx**2 + yy**2)**2
+for ax in (a, c):
+    ax.imshow(q, extent=(-1.75, 1.75, -1.75, 1.75), cmap="Blues", vmin=0, vmax=1.6, origin="lower", zorder=0)
+b0 = 1 / np.sqrt(3)
+for sx in (1, -1):
+    a.add_patch(Circle((sx * b0, 0), 0.09, fc=ORANGE, ec="white", lw=0.6, zorder=3))
+a.plot([0], [0], "+", color=DARK, ms=7, mew=1.2)
+a.annotate("skyrmion of $\\mathbf{n}$\nshare $2c-1$", (0.05, 0.08), (-1.65, 1.15), fontsize=8, color=BLUE, arrowprops=dict(arrowstyle="-", lw=0.5, color=BLUE))
+a.annotate("zeros of the canting $\\mathbf{e}$\nshare $1-c$ each", (b0, -0.09), (-0.6, -1.6), fontsize=8, color=ORANGE, arrowprops=dict(arrowstyle="-", lw=0.5, color=ORANGE))
+a.plot([0, b0], [0.42, 0.42], color=DARK, lw=0.6); a.text(b0 / 2, 0.47, "$R/\\sqrt{3}$", fontsize=7, ha="center")
+a.set_title("Composite in the canted phase")
+gg = np.linspace(0.5, 1.0, 200)
+b.fill_between(gg, 0, 1 / gg - 1, color=BLUE, alpha=0.85, lw=0)
+b.fill_between(gg, 1 / gg - 1, 1, color=ORANGE, alpha=0.85, lw=0)
+b.text(0.53, 0.38, "skyrmion\n$2c-1$", color="white", fontsize=8)
+b.text(0.80, 0.62, "two zeros\n$2(1-c)$", color="white", fontsize=8)
+b.set(xlabel="coupling ratio $g$", ylabel="share of $4\\pi S|Q|/A_c$", xlim=(0.5, 1.0), ylim=(0, 1), xticks=[0.5, 0.75, 1.0], yticks=[0, 0.5, 1])
+b.text(0.5, 1.03, "collinear", fontsize=7, ha="left"); b.text(1.0, 1.03, "120° state", fontsize=7, ha="right")
+b.set_title("Sum rule", pad=14)
+th = np.linspace(0, 2 * np.pi, 200)
+c.plot(0.16 * np.cos(th), 0.16 * np.sin(th), color=BLUE, lw=1.2)
+for sx in (1, -1):
+    c.plot(sx * b0 + 0.42 * np.cos(th), 0.42 * np.sin(th), color=ORANGE, lw=1.2)
+    c.add_patch(Circle((sx * b0 + 0.42, 0), 0.07, fc=ORANGE, ec="white", lw=0.6, zorder=3))
+c.add_patch(Circle((-0.16, 0), 0.07, fc=BLUE, ec="white", lw=0.6, zorder=3))
+c.text(0, 1.45, "free zeros ($\\lambda\\ll1$): counter-motion,", fontsize=8, ha="center")
+c.text(0, 1.18, "$\\delta Z/\\delta X=-G_X/2G_v$", fontsize=8, ha="center")
+c.text(0, -1.3, "pinned zeros ($\\lambda\\gg1$): only the", fontsize=8, ha="center", color=DARK)
+c.text(0, -1.57, "skyrmion orbits, $\\omega_X\\to0$", fontsize=8, ha="center", color=DARK)
+c.set_title("Relative mode")
+panel_letter(a, "a", dx=-0.12); panel_letter(b, "b"); panel_letter(c, "c", dx=-0.12)
+finish(fig, "fig1_concept_draft.png")

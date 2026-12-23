@@ -1,6 +1,6 @@
 # Where the gyrotropic coupling of a skyrmion goes at a collinear–coplanar transition
 
-Draft v0, 2026-12-23. Working title. Figures 2, 4, 5, 6 exist as drafts in `figures/`; Figs. 1, 3, 7 are not drawn yet.
+Draft v0.1, 2026-12-23. Working title. Decided 2026-12-23: this is a paper of its own, and the third-order gradient term stays in it as one section (Sec. 6). Figures 1–7 exist as drafts in `figures/`.
 Status tags used in this draft: [P] proved, [N] checked against the lattice, [E] estimate. They are to be removed before submission.
 Units: J_AB = J_AC = J = 1, S = 1, lattice constant a = 1, ħ = 1.
 
@@ -122,7 +122,7 @@ E(α, ψ) = c_0 + A cos(ψ − 4α) + A′ cos(ψ + 2α) + B cos 2(ψ − α),  
 
 with A = 0.0086, 0.0108, 0.0144 for g = 0.52, 0.53, 0.55 at R = 11, within 1–3% of Eq. (8) (Fig. 6). The landscape does not depend on the registry (five offsets, |U_4| = 0.0100 each) or on how the zeros are held. A′ ≈ 0.2A is the second term allowed by symmetry; B is the continuum shear coupling ½ρ_n(e·∂n)², which vanishes for a conformal texture. With the edge phase fixed the pair sees cos 4α: a peak-to-trough energy 2A and a preferred axis set by ψ.
 
-**Consequences [N].** (i) The differential mode of the pair, a zero mode of Eq. (1) apart from the breathing, acquires its frequency from E_3: at g = 0.53, R = 11 the lattice gives 0.0070, London alone 0.0042, London with Eq. (8) 0.0080. (ii) E_3 pushes the zeros outward from ρ*; this accounts for 30–60% of the observed shift (b = 0.63–0.73 against 0.577). (iii) At g = 0.56, R = 11 a pair started on a lattice axis stays on the maximum of E_3, held by the wells of Sec. 5, 0.020 above the state in the trough.
+**Consequences [N].** (i) The differential mode of the pair, a zero mode of Eq. (1) apart from the breathing, acquires its frequency from E_3: at g = 0.53, R = 11 the lattice gives 0.0070, London alone 0.0042, London with Eq. (8) 0.0080 (Fig. 7). (ii) E_3 pushes the zeros outward from ρ*; this accounts for 30–60% of the observed shift (b = 0.63–0.73 against 0.577). (iii) At g = 0.56, R = 11 a pair started on a lattice axis stays on the maximum of E_3, held by the wells of Sec. 5, 0.020 above the state in the trough.
 
 **Hierarchy of lattice corrections.** The Peierls well depends on the registry and falls as e^{−κξ_e}; the third-order term does not depend on the registry and falls as s a/R. Since A/ρ_n ∝ a/(sR), the third-order term grows relative to the London energy towards the transition, and the continuum limit is to be taken at fixed s with a/R → 0.
 
@@ -148,13 +148,13 @@ and the edge holds the tail of the texture with K_bd = 32πρ_B R²/R_D⁴, ρ_B
 
 ## Figures
 
-1. Concept: skyrmion and two zeros, shares of the gyro coupling, orbits in the two limits. (not drawn)
+1. Concept: skyrmion and two zeros, shares of the gyro coupling, orbits of the relative mode. (`figures/fig1_concept_draft.png`; schematic)
 2. Sum rule: skyrmion share and zero share against 2c − 1 and 2(1 − c); deviation of the skyrmion share for R = 11, 16, 22. (`figures/fig2_sum_rule_draft.png`)
-3. Goldstone modes of uniform disks against the predictions. (not drawn)
+3. Goldstone modes of uniform disks against the predictions, and their deviation (below 1%). (`figures/fig3_goldstone_modes_draft.png`)
 4. Three-body modes: ω R² against g for free and held zeros; lattice against Eq. (4) at the measured zero radius. (`figures/fig4_three_body_modes_draft.png`)
 5. Wells and boundary: K_w/ρ_n against ξ_e; map of λ with the line λ = 1 and the lattice crossings. (`figures/fig5_wells_boundary_draft.png`)
 6. Third-order term: cuts of E(α, ψ) with the fit of Eq. (9); fitted landscape; fitted A against Eq. (8); the kernel K(b). (`figures/fig6_cubic_term_draft.png`)
-7. Differential mode: London, London with E_3, lattice. (not drawn)
+7. Differential mode of the pair at R = 11: lattice, London, London with E_3, and with the well read from the common mode; g = 0.56 in both pair orientations. (`figures/fig7_differential_mode_draft.png`)
 
 ## References (bibliographic data checked through Crossref unless marked)
 
@@ -163,8 +163,8 @@ and the edge holds the tail of the texture with K_bd = 32πρ_B R²/R_D⁴, ρ_B
 - D. A. Garanin and E. M. Chudnovsky, arXiv:2604.07605 (2026) (introduction only)
 - B. Pradenas and O. Tchernyshyov, Phys. Rev. Lett. 132, 096703 (2024). doi:10.1103/PhysRevLett.132.096703
 - L. Cai, E. M. Chudnovsky and D. A. Garanin, Phys. Rev. B 86, 024429 (2012). doi:10.1103/PhysRevB.86.024429 (not read in full)
-- H. Watanabe and H. Murayama, Phys. Rev. Lett. 108, 251602 (2012) (NOT CHECKED: neither the DOI nor the text)
-- Y. Hidaka, Phys. Rev. Lett. 110, 091601 (2013) (NOT CHECKED)
-- A. A. Thiele, Phys. Rev. Lett. 30, 230 (1973) (NOT CHECKED)
+- H. Watanabe and H. Murayama, Phys. Rev. Lett. 108, 251602 (2012); arXiv:1203.0609 (content checked through an automatic summary of the arXiv text: n_BG − n_NGB = ½ rank ρ, type-A and type-B modes; doi:10.1103/PhysRevLett.108.251602)
+- Y. Hidaka, Phys. Rev. Lett. 110, 091601 (2013); arXiv:1203.1494 (abstract read in the arXiv text: number of modes = broken charges − ½ rank⟨[Q_a, Q_b]⟩; doi:10.1103/PhysRevLett.110.091601)
+- A. A. Thiele, Phys. Rev. Lett. 30, 230 (1973). doi:10.1103/PhysRevLett.30.230 (bibliographic data only; text not read)
 - A. A. Belavin and A. M. Polyakov, JETP Lett. 22, 245 (1975) (no DOI)
 - Companion paper (collinear–noncollinear defect correspondence), in preparation.

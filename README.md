@@ -825,3 +825,7 @@ the relative mode moves by 0.5-2% in frequency and 1-3% in dZ/dX (g = 0.53: -7.8
 `manuscript/draft.md`: first prose draft following the outline (abstract, Secs. 1-8, figure list, references with their check status).
 Draft figures 2, 4, 5, 6 in `figures/` (`scripts/draft_figures.py`); Figs. 1, 3, 7 are not drawn. In Fig. 4 the g = 0.60 lattice mode at 0.01065
 is left out: it is a disk mode, not the relative mode.
+
+## Draft v0.1 and Figs. 1, 3, 7 (2026-12-23)
+Decided: a paper of its own, with the third-order gradient term as one section. `manuscript/draft.md` v0.1; draft figures 1-7 in `figures/`
+(Fig. 1 is a schematic; Figs. 3 and 7 use the values tabulated in the notes). References: Watanabe-Murayama, Hidaka, Thiele DOIs resolved.
