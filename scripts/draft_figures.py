@@ -71,6 +71,7 @@ finish(fig, "fig2_sum_rule_draft.png")
 ft = (DATA / "free_three_body_output.txt").read_text()
 rel = np.array([[float(x) for x in m] for m in re.findall(
     r"g=([\d.]+) R=(\d+): rho_actual ([\d.]+) \(rho\* [\d.]+\)\s+predicted ([\d.]+)\s+lattice ([\d.]+)", ft)])
+rel = rel[rel[:, 0] < 0.6]      # g = 0.60: that lattice mode is a disk mode, the zeros are lattice-held (goldstone doc, sec. 5.5)
 fig, (a, b) = plt.subplots(1, 2, figsize=(FW, 2.9), layout="constrained")
 gg = np.linspace(0.5, 0.64, 200)
 wrel = 0.398 * gg * (2 * gg + 1) / (1 - gg)
@@ -80,18 +81,20 @@ a.text(0.644, 1.60, "free zeros:\nrelative mode", va="center", color=BLUE, fonts
 a.text(0.644, 0.70, "pinned zeros:\nskyrmion orbit", va="center", color=ORANGE, fontsize=8)
 for R, mfc in ((11, BLUE), (16, "white")):
     s = rel[:, 1] == R
-    a.plot(rel[s, 0], rel[s, 4] * R**2, "o" if R == 11 else "s", ms=4.5, color=BLUE, mfc=mfc, label=f"lattice, free zeros, $R={R}$")
+    a.plot(rel[s, 0], rel[s, 4] * R**2, "o" if R == 11 else "s", ms=4.5, color=BLUE, mfc=mfc, label=f"lattice, relative mode, $R={R}$")
+a.plot([0.60], [0.00296 * 121], "v", ms=5, color=ORANGE, label="lattice, lattice-held zeros")
 a.plot([0.5], [0.796], "D", ms=4, color=DARK, clip_on=False)
 a.annotate("0.796 at the transition", (0.5, 0.796), (0.512, 0.45), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.5, color=GREY))
 a.legend(loc="upper left")
-a.set(xlabel="coupling ratio $g$", ylabel="mode frequency $\\omega R^2/J$", xlim=(0.497, 0.70), ylim=(0, 2.05), xticks=[0.5, 0.52, 0.54, 0.56, 0.58, 0.6, 0.62, 0.64])
+a.set(xlabel="coupling ratio $g$", ylabel="mode frequency $\\omega R^2/J$", xlim=(0.497, 0.70), ylim=(0, 2.3), xticks=[0.5, 0.52, 0.54, 0.56, 0.58, 0.6, 0.62, 0.64])
 a.set_title("Three-body modes (zeros at $\\rho^*=R/\\sqrt{3}$)")
 for R, mfc in ((11, BLUE), (16, "white")):
     s = rel[:, 1] == R
     b.plot(rel[s, 0], rel[s, 4] / rel[s, 3], "o" if R == 11 else "s", ms=4.5, color=BLUE, mfc=mfc, label=f"$R={R}$")
 b.axhline(1, color=GREY, lw=0.6)
 b.legend(loc="upper right")
-b.set(xlabel="coupling ratio $g$", ylabel="lattice / prediction", ylim=(0.9, 1.1), xlim=(0.515, 0.615))
+b.set(xlabel="coupling ratio $g$", ylabel="lattice / prediction", ylim=(0.9, 1.1), xlim=(0.515, 0.575))
+b.text(0.5585, 1.062, "lower hybrid with\nan $m=2$ disk mode", fontsize=8, color=GREY, ha="right")
 b.set_title("Relative mode at the measured zero radius")
 panel_letter(a, "a"); panel_letter(b, "b")
 finish(fig, "fig4_three_body_modes_draft.png")
@@ -147,7 +150,7 @@ print(f"fig6 fit g=0.53 R=11: A={amp[0]:.4f} A'={amp[1]:.4f} B={amp[2]:.4f} rms 
 cf = (DATA / "cubic_term_closed_form_output.txt").read_text().split("\n")
 Kb = np.array([[float(x) for x in l.split()] for l in cf if re.match(r"\s+\d\.\d\d\s+-0\.", l)])
 meas = [(0.52, 11, 0.0086, 0.00854), (0.53, 11, 0.0108, 0.01105), (0.55, 11, 0.0144, 0.01466), (0.53, 8, 0.0137, 0.01333)]
-fig, (a, b, c) = plt.subplots(1, 3, figsize=(FW, 2.7), layout="constrained", gridspec_kw=dict(width_ratios=[1.35, 1, 1]))
+fig, ((a, mp), (b, c)) = plt.subplots(2, 2, figsize=(FW, 5.4), layout="constrained")
 pp = np.radians(np.linspace(0, 330, 200))
 for a0, col, mk in ((0, BLUE, "o"), (20, ORANGE, "s"), (45, DARK, "^")):
     s = L[:, 0] == a0
@@ -156,6 +159,19 @@ for a0, col, mk in ((0, BLUE, "o"), (20, ORANGE, "s"), (45, DARK, "^")):
 a.legend(loc="upper center", ncols=3, handletextpad=0.1, columnspacing=0.6, title="pair angle $\\alpha$")
 a.set(xlabel="edge canting phase $\\psi$ (deg)", ylabel="pair energy $E-c_0$ ($10^{-2}J$)", xticks=[0, 90, 180, 270], ylim=(-1.9, 3.0))
 a.set_title("$E(\\alpha,\\psi)$: lattice and 3-harmonic fit")
+AA, PP = np.meshgrid(np.linspace(0, 90, 181), np.linspace(0, 360, 241))
+Em = (basis(np.radians(AA).ravel(), np.radians(PP).ravel()) @ coef - coef[0]).reshape(AA.shape)
+pc = mp.pcolormesh(AA, PP, 100 * Em, cmap="RdBu_r", vmin=-1.8, vmax=1.8, shading="auto", rasterized=True)
+cb = fig.colorbar(pc, ax=mp); cb.set_label("$E-c_0$ ($10^{-2}J$), fitted model")
+ph_a = np.degrees(np.arctan2(coef[2], coef[1]))          # A cos(psi - 4 alpha - ph_a)
+aa = np.linspace(0, 90, 400); tr_ = (4 * aa + ph_a + 180) % 360
+tr_[np.abs(np.diff(tr_, prepend=tr_[0])) > 180] = np.nan
+mp.plot(aa, tr_, color=DARK, lw=1, ls="--")
+for a0 in (0, 20, 45):
+    mp.axvline(a0 if a0 else 0.6, color=GREY, lw=0.6)
+mp.text(52, 20, "trough of\n$A\\cos(\\psi-4\\alpha)$", fontsize=8, color=DARK)
+mp.set(xlabel="pair angle $\\alpha$ (deg)", ylabel="edge canting phase $\\psi$ (deg)", xticks=[0, 20, 45, 90], yticks=[0, 90, 180, 270, 360], xlim=(0, 90), ylim=(0, 360))
+mp.set_title("Fitted landscape (cuts of panel a: grey lines)")
 mm = np.array(meas)
 s11 = mm[:, 1] == 11
 b.plot(100 * mm[s11, 3], 100 * mm[s11, 2], "o", ms=4.5, color=BLUE, label="$R=11$; $g=0.52,0.53,0.55$")
@@ -170,6 +186,6 @@ c.plot([0.67], [k67], "o", ms=6, mfc="none", color=ORANGE)
 c.annotate("measured zeros\n$b=0.67$", (0.67, k67), (0.75, 0.02), fontsize=8, color=ORANGE, arrowprops=dict(arrowstyle="-", lw=0.5, color=ORANGE))
 c.set(xlabel="zero radius $b=\\rho/R$", ylabel="kernel $|K(b)|$", xlim=(0.2, 1.6), ylim=(0, 0.19))
 c.set_title("$A=18\\,s\\,|K(b)|\\,a/(A_cR)$")
-for ax, l in ((a, "a"), (b, "b"), (c, "c")):
+for ax, l in ((a, "a"), (mp, "b"), (b, "c"), (c, "d")):
     panel_letter(ax, l)
 finish(fig, "fig6_cubic_term_draft.png")

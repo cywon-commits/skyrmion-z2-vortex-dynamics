@@ -820,3 +820,8 @@ is the grad-c term. It is a finite-core correction of order (xi_e/R)^2 ln, not a
 `scripts/three_body_core_mixing.py` -> `data/defect_dynamics/three_body_core_mixing_output.txt`. Canting cores that move with the zeros add
 kappa_k = 2 I q_n(Z_k)/A_c to G_XX and a mixed block Gamma_X,Zk = (kappa_k/2)(-J + b^2 tau_k); the sum rule is kept. Calibrated from the static excess,
 the relative mode moves by 0.5-2% in frequency and 1-3% in dZ/dX (g = 0.53: -7.83 -> -8.02...-8.09, lattice -8.25).
+
+## Manuscript draft v0, 2026-12-23
+`manuscript/draft.md`: first prose draft following the outline (abstract, Secs. 1-8, figure list, references with their check status).
+Draft figures 2, 4, 5, 6 in `figures/` (`scripts/draft_figures.py`); Figs. 1, 3, 7 are not drawn. In Fig. 4 the g = 0.60 lattice mode at 0.01065
+is left out: it is a disk mode, not the relative mode.
