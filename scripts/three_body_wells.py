@@ -18,7 +18,7 @@ envelopes), the type-B gyration and all amplitude ratios are then predictions.  
 dZ/dX = -G_X/2G_v (sum rule G_X dX + 2 G_v dZ = 0).  The London Hessian is taken at the actual positions; the zeros' offset from
 rho* (the London force there) is held by the same wells.
 (Freezing n gives far stiffer zero modes than the free lattice: n relaxes around the cores; printed only as a check.)
-environment: TBW_E3=1 adds the closed-form third-order (lattice) term to the London energy of (X, zeta_1, zeta_2)
+environment: TBW_AXIS initial pair axis in deg (default 0; with strong wells the pair stays near it); TBW_E3=1 adds the closed-form third-order (lattice) term to the London energy of (X, zeta_1, zeta_2)
 usage: python3 three_body_wells.py g R [Rd/R=8] [kappa=0.005] [nmodes=8]"""
 import numpy as np, sys, os
 from scipy.optimize import brentq
@@ -26,7 +26,7 @@ from scipy.linalg import eig
 from free3_common import *
 g,R=float(sys.argv[1]),float(sys.argv[2]); k=float(sys.argv[3]) if len(sys.argv)>3 else 8.
 kap=float(sys.argv[4]) if len(sys.argv)>4 else 0.005; nm=int(sys.argv[5]) if len(sys.argv)>5 else 8
-ns=setup(g,R,k,kap); eq=equilibrium(ns); fr=frame(ns,eq)
+ns=setup(g,R,k,kap); eq=equilibrium(ns,axis=np.radians(float(os.environ.get("TBW_AXIS","0")))); fr=frame(ns,eq)   # TBW_AXIS: initial pair axis (deg)
 D,A,BC,GX,Gv,c=ns["D"],ns["A"],ns["BC"],ns["GX"],ns["Gv"],ns["c"]
 S0,X0,Z0=eq["S0"],eq["X0"],eq["Z0"]
 rho=g*(1-c*c)/np.sqrt(3); rho_B=np.sqrt(np.sqrt(3)/2*c*(c+g)/np.sqrt(3)); RD=k*R-1.5; Kbd=32*np.pi*rho_B*R*R/RD**4
@@ -129,7 +129,13 @@ if USE_E3:
         for z in (q[2:4],q[4:6]):
             d=Wg-complex(*(z-q[0:2]))/R; ad=np.abs(d); out=out*np.conj(d)/ad*np.tanh(ad*R/(np.sqrt(2)*xi_))
         return pref*np.sum(out)
-    ph3=np.angle(I3(q0))+np.pi                                # E3 = Re[e^{-i ph3} I3] = -|I3| at q0
+    # I3 turns as e^{-4 i alpha} with the pair angle; for the edge phase of the ansatz (psi = 0) the minimum is at a pair axis of
+    # 45 deg (mod 90) (cubic_term_map.py; the relaxed axis at g = 0.53 is +-43 deg).  TBW_E3_MIN=1 puts the phase at the minimum
+    # for the actual positions instead.
+    zax=Z0[0]-Z0[1]; a_act=np.degrees(np.arctan2(zax[1],zax[0])); dmis=((a_act-45.+45.)%90.)-45.
+    if os.environ.get("TBW_E3_MIN","0")=="1": dmis=0.
+    ph3=np.angle(I3(q0))+np.pi+np.radians(4*dmis)             # E3 = Re[e^{-i ph3} I3] = -|I3| cos(4 dmis) at q0
+    print(f"  pair axis {a_act:.1f} deg; offset from the minimum of the third-order term {dmis:+.1f} deg (cos 4x = {np.cos(np.radians(4*dmis)):+.3f})")
     e3=lambda q: (np.exp(-1j*ph3)*I3(q)).real
     H3=hess(e3,q0,h=0.08); A3=abs(I3(q0)); HL=HL+H3
     T=np.zeros((6,2)); T[2:4]=np.eye(2); T[4:6]=np.eye(2)       # common translation of the zeros against X
@@ -161,7 +167,7 @@ from scipy.optimize import fsolve
 u0=2*np.pi*rho/R**2
 if max(np.linalg.norm(t[1]["da"]) for t in free)<0.3:
     print("  no localized differential mode among the computed modes: raise nmodes"); sys.exit()
-_fd=lambda x: [w_ for w_,z,dd in three(x,x) if dd>0.5][0]-wdf
+_fd=lambda x: ([w_ for w_,z,dd in three(x,x) if dd>0.5] or [0.])[0]-wdf      # no stable differential mode: counts as below
 if _fd(0.)>0:
     print(f"  the model without wells already puts the differential mode at {_fd(0.)+wdf:.5f}, above the lattice {wdf:.5f}: no well fitted to it"); Kiso=0.
 else: Kiso=brentq(_fd,0.,0.05)
