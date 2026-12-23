@@ -18,8 +18,9 @@ envelopes), the type-B gyration and all amplitude ratios are then predictions.  
 dZ/dX = -G_X/2G_v (sum rule G_X dX + 2 G_v dZ = 0).  The London Hessian is taken at the actual positions; the zeros' offset from
 rho* (the London force there) is held by the same wells.
 (Freezing n gives far stiffer zero modes than the free lattice: n relaxes around the cores; printed only as a check.)
+environment: TBW_E3=1 adds the closed-form third-order (lattice) term to the London energy of (X, zeta_1, zeta_2)
 usage: python3 three_body_wells.py g R [Rd/R=8] [kappa=0.005] [nmodes=8]"""
-import numpy as np, sys
+import numpy as np, sys, os
 from scipy.optimize import brentq
 from scipy.linalg import eig
 from free3_common import *
@@ -116,6 +117,26 @@ def full_model(Kr,Kt,Kxb,Gxb,dXf):
 # ---- 1. equilibrium: where the zeros sit, and the London force there -------------------------------------------------------
 rz=[np.linalg.norm(z-X0) for z in Z0]
 q0=np.concatenate([X0,Z0[0],Z0[1]]); HL=hess(london,q0)
+# ---- third-order (lattice) gradient term, closed form (cubic_term_closed_form.py), TBW_E3=1 ------------------------------
+# E3 = (18 s/(A_c R)) Re[e^{-i psi0} Int wbar^2 prod_j (wbar - wbar_j) f_j/|w - w_j| /(1+|w|^2)^3 d^2w],  w_j = (zeta_j - X)/R.
+# It depends on the zeros relative to X only; psi0 (the held far canting phase) is taken at its minimum for the actual positions.
+USE_E3=os.environ.get("TBW_E3","0")=="1"
+if USE_E3:
+    s_c=np.sqrt(1-c*c); xi_=0.5*np.sqrt(g/(2*g-1)); hw=0.006; aw=(np.arange(-1000,1001)+0.5)*hw; Xw,Yw=np.meshgrid(aw,aw,indexing="ij")
+    Wg=Xw+1j*Yw; ker=np.conj(Wg)**2/(1+np.abs(Wg)**2)**3*hw*hw; pref=18*s_c/(ns["A_c"]*R)
+    def I3(q):
+        out=ker.copy()
+        for z in (q[2:4],q[4:6]):
+            d=Wg-complex(*(z-q[0:2]))/R; ad=np.abs(d); out=out*np.conj(d)/ad*np.tanh(ad*R/(np.sqrt(2)*xi_))
+        return pref*np.sum(out)
+    ph3=np.angle(I3(q0))+np.pi                                # E3 = Re[e^{-i ph3} I3] = -|I3| at q0
+    e3=lambda q: (np.exp(-1j*ph3)*I3(q)).real
+    H3=hess(e3,q0,h=0.08); A3=abs(I3(q0)); HL=HL+H3
+    T=np.zeros((6,2)); T[2:4]=np.eye(2); T[4:6]=np.eye(2)       # common translation of the zeros against X
+    u_=(Z0[0]-Z0[1])/np.linalg.norm(Z0[0]-Z0[1]); t_=np.array([-u_[1],u_[0]]); dt=np.concatenate([[0,0],t_,-t_]); dr=np.concatenate([[0,0],u_,-u_])
+    print(f"  third-order term: A = {A3:.5f}; Hessian (units 2 pi rho/R^2 = {2*np.pi*rho/R**2:.5f}): common translation of the zeros "
+          f"{np.round(np.linalg.eigvalsh(T.T@H3@T)/2/(2*np.pi*rho/R**2),3).tolist()} per zero (London {np.round(np.linalg.eigvalsh(T.T@(HL-H3)@T)/2/(2*np.pi*rho/R**2),3).tolist()});"
+          f" pair rotation {dt@H3@dt/2/(2*np.pi*rho/R**2):+.3f} per zero (16A/(2 rho_p^2) = {16*A3/(2*np.mean(rz)**2)/(2*np.pi*rho/R**2):.3f}), breathing {dr@H3@dr/2/(2*np.pi*rho/R**2):+.3f}")
 F=-np.array([(london(q0+1e-4*np.eye(6)[i])-london(q0-1e-4*np.eye(6)[i]))/2e-4 for i in range(6)])
 Frad=[F[2+2*i:4+2*i]@((Z0[i]-X0)/rz[i]) for i in range(2)]
 print(f"g={g} R={R} Rd={k}R  rho_n={rho:.4f} rho_B={rho_B:.4f}  G_X={GX:.4f} G_v={Gv:.4f}  K_bd={Kbd:.2e}  "
@@ -140,13 +161,20 @@ from scipy.optimize import fsolve
 u0=2*np.pi*rho/R**2
 if max(np.linalg.norm(t[1]["da"]) for t in free)<0.3:
     print("  no localized differential mode among the computed modes: raise nmodes"); sys.exit()
-Kiso=brentq(lambda x: [w_ for w_,z,dd in three(x,x) if dd>0.5][0]-wdf,0.,0.05)
+_fd=lambda x: [w_ for w_,z,dd in three(x,x) if dd>0.5][0]-wdf
+if _fd(0.)>0:
+    print(f"  the model without wells already puts the differential mode at {_fd(0.)+wdf:.5f}, above the lattice {wdf:.5f}: no well fitted to it"); Kiso=0.
+else: Kiso=brentq(_fd,0.,0.05)
 def pick(Kr,Kt):
     ms=three(Kr,Kt); dif=[w_ for w_,z,dd in ms if dd>0.5]; com=[w_ for w_,z,dd in ms if dd<0.5 and np.real(z)>0]
     return (com[0] if com else 0.), (dif[0] if dif else 0.)
 Kr,Kt=fsolve(lambda p: np.array(pick(*p))-np.array([wcm,wdf]),[Kiso,Kiso],full_output=True)[0]
 print(f"  wells (units 2 pi rho/R^2 = {u0:.5f}): isotropic K_w = {Kiso:.5f} ({Kiso/u0:.2f}) from the differential mode {wdf:.5f};"
       f"  K_r, K_t = {Kr:+.5f}, {Kt:+.5f} ({Kr/u0:+.2f}, {Kt/u0:+.2f}) from common {wcm:.5f} + differential")
+try:
+    Kc=brentq(lambda x: pick(x,x)[0]-wcm,0.,0.05)
+    print(f"  isotropic well from the common mode alone: K_c = {Kc:.5f} ({Kc/u0:.2f}); predicted differential mode {pick(Kc,Kc)[1]:.5f} (lattice {wdf:.5f})")
+except ValueError: Kc=None; print("  isotropic well from the common mode alone: no solution")
 print("  three-body model (X, zeta_1, zeta_2) [w, dZ/dX, differential share]:")
 for lab,ms in (("London only",three(0,0)),("isotropic K_w",three(Kiso,Kiso)),("K_r, K_t",three(Kr,Kt))):
     print(f"    {lab:14s}: "+";  ".join(f"{w_:.5f} {z.real:+.2f} d{dd:.2f}" for w_,z,dd in ms))
@@ -158,7 +186,7 @@ print(", ".join(f"{om:.5f}" for om,dS in slow_modes(D.Jm,S0,np.array([i for i in
 mu=kap*eq["dP"]; Kxb,Gxb,dXf=xb_block([("J0",1),("J2c",1),("J2s",1)],mu)
 print(f"  full model (X, rotation envelopes J0 + J2(cos, sin), zeta_1, zeta_2), mu = {mu:.2e} (G_X in block {abs(Gxb[0,1]):.4f}; "
       f"flux centre per beta_k: {', '.join(f'{np.linalg.norm(dXf[0][:,j]):.2f}' for j in range(2,dXf[0].shape[1]))}):")
-for lab,(a_,b_) in (("London only",(0,0)),("isotropic K_w",(Kiso,Kiso))):
+for lab,(a_,b_) in (("London only" if not USE_E3 else "London + E3",(0,0)),("isotropic K_w",(Kiso,Kiso)))+((("K_c (common mode only)",(Kc,Kc)),) if Kc is not None else ()):
     print(f"   {lab}:")
     for t in full_model(a_,b_,Kxb,Gxb,dXf)[:7]:
         print(f"    w {t['w']:.5f} {t['sn']:3s}  dZ/dX {t['z'].real:+6.2f}  (dZ/dX_Az {t['za'].real:+6.2f})  differential {t['d']:.2f}  R|beta|/2 {t['b']:.3f}")
