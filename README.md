@@ -815,3 +815,8 @@ with both formulas to 0.1% at q = 0.05. The resulting change of the gyro shares 
 Splitting sum (c_i - c) q_n by region: 70-90% comes from the canting cores of the two pinned zeros (c -> 1 there, weighted by the skyrmion
 density q_n at the zero), the smooth gradient-induced part is |.| < 0.1% and agrees with (|grad e|^2 - |grad n|^2)/(16g), the rest (0.05-0.24%)
 is the grad-c term. It is a finite-core correction of order (xi_e/R)^2 ln, not a lattice effect.
+
+## Finite-core gyro mixing in the free three-body modes, 2026-12-23
+`scripts/three_body_core_mixing.py` -> `data/defect_dynamics/three_body_core_mixing_output.txt`. Canting cores that move with the zeros add
+kappa_k = 2 I q_n(Z_k)/A_c to G_XX and a mixed block Gamma_X,Zk = (kappa_k/2)(-J + b^2 tau_k); the sum rule is kept. Calibrated from the static excess,
+the relative mode moves by 0.5-2% in frequency and 1-3% in dZ/dX (g = 0.53: -7.83 -> -8.02...-8.09, lattice -8.25).
