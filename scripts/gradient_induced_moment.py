@@ -26,7 +26,8 @@ def energy_cell(sA, sB, sC, g, qvec):
     z = np.array([0., 0., 1.])
 
     def pair(si, sj):
-        return si[2] * sj[2] + gam * (si[:2] @ sj[:2]) + kap * (z @ np.cross(si, sj))
+        # s_i . Rot(z, phi) s_j = s_i^z s_j^z + cos(phi) s_i_perp . s_j_perp - sin(phi) z . (s_i x s_j)
+        return si[2] * sj[2] + gam * (si[:2] @ sj[:2]) - kap * (z @ np.cross(si, sj))
     return 3 * (pair(sA, sB) + g * pair(sB, sC) + pair(sC, sA))
 
 
@@ -67,3 +68,13 @@ if __name__ == '__main__':
                 # with e0 chosen so that omega.e = -q sin chi: grad n . grad e = +q^2 sin chi cos chi
                 me_f = 2 * c * (2 * g * g - 1) * (np.sin(chi) * np.cos(chi)) / 4
                 print(f'{g:5.2f} {chi_deg:3d} {q:5.2f} | {dc:+.5f} {dc_f:+.5f} | {o["m_e"]/q**2:+.5f} {me_f:+.5f} | {o["m_y"]/q**2:+.2e}')
+    # third order: out-of-plane moment m_perp = (1/24) Re[e2 . D^3 E], E = s e, e2 = n x e (= +y here).
+    # On a spiral: m_perp = -(s/24) q^3 cos(3 phi_q) cos(chi).
+    print('# out-of-plane moment; columns: g chi phi_q q | m_y/q^3 lattice, formula -(s/24) cos(3 phi_q) cos(chi)')
+    for g in (0.53, 0.62, 1.0):
+        s = np.sqrt(1 - 1 / (4 * g * g))
+        for chi_deg, phi_deg in ((0, 0), (30, 0), (60, 0), (0, 20), (0, 30), (0, 60), (30, 45)):
+            for q in (0.05, 0.1):
+                o = relax(g, q, np.radians(chi_deg), np.radians(phi_deg))
+                f = -(s / 24) * np.cos(3 * np.radians(phi_deg)) * np.cos(np.radians(chi_deg))
+                print(f'{g:5.2f} {chi_deg:3d} {phi_deg:3d} {q:5.2f} | {o["m_y"]/q**3:+.5f} {f:+.5f}')

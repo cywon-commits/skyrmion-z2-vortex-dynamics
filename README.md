@@ -803,3 +803,9 @@ Generalises the L-elimination of Dombre and Read (PRB 39, 6797, eqs. 28–29) fr
 a texture changes the canting by δc = (|∇e|² − |∇n|²)/(16g) (moment 2δc along n) and tilts the B, C pair by
 η = (2g² − 1)(∇n·∇e)/4 (moment 2cη along e). Exact lattice spirals (g = 0.53–1.0, four axis angles) agree
 with both formulas to 0.1% at q = 0.05. The resulting change of the gyro shares is of order (a/R)², below 1% at R = 11.
+
+## Out-of-plane moment and draft figures, 2026-12-23
+- `scripts/gradient_induced_moment.py` (second block of the output): the third-order gradient term tilts the B, C pair out of the spin plane,
+  m_perp = (1/24) Re[e2 . D^3 E] (E = s e, e2 = n x e; stiffness 12 g). On spirals m_perp = -(s/24) q^3 cos(3 phi_q) cos(chi); lattice agrees to 1% (g = 0.53, 0.62, 1.0).
+  Sign convention fixed: neighbours of A in B, of B in C and of C in A sit at +delta_k (delta at 0, 120, 240 deg). With my B = Dombre-Read's sublattice 3 this reproduces the sign of their eq. (29).
+- `scripts/draft_figures.py` -> `figures/fig{2,4,5,6}_*_draft.png`: drafts of outline figures 2, 4, 5, 6 from the stored text data.
