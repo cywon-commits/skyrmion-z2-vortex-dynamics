@@ -1,0 +1,27 @@
+# 2026-12-23: python3 scripts/static_gyro_mixing.py g R [Rd/R] [rho/R] [h0] [w]   -- INCONCLUSIVE, see the note at the end
+zero at (6.944, 0.259) (pin at 6.351, 0); d(zero)/d(pin) = [[1.149, 0.149], [0.267, 1.13]]; d(zero)/dX = [[-0.004, 0.106], [-0.006, 0.479]]
+g=0.53 R=11 Rd=5R rho/R=0.632 soft pins h0=0.3 w=1.0 d=0.2: max gradient 1.6e-07
+  G^A = +4.6497;  Omega_XxXy = -4.1651  ->  2 kappa/|G^A| = +0.0090
+  Omega_ZxZy = -0.2398  (-G_v = -0.2738)  ->  response r = 0.936
+  Omega_XZ: xx -0.00206  xy -0.01774  yx -0.06629  yy +0.02336
+  antisymmetric part +0.02427  prediction r kappa/2 = +0.00979   ratio 2.48
+  symmetric part     -0.04201  prediction r b^2 kappa/2 = +0.00391   ratio -10.75
+zero at (6.879, 0.153) (pin at 6.347, 0); d(zero)/d(pin) = [[1.064, 0.019], [0.029, 1.328]]; d(zero)/dX = [[-0.058, 0.003], [-0.01, 0.174]]
+g=0.53 R=11 Rd=5R rho/R=0.626 soft pins h0=0.6 w=1.0 d=0.2: max gradient 2.4e-07
+  G^A = +4.6497;  Omega_XxXy = -4.1687  ->  2 kappa/|G^A| = +0.0098
+  Omega_ZxZy = -0.2020  (-G_v = -0.2738)  ->  response r = 0.859
+  Omega_XZ: xx -0.00242  xy -0.01500  yx -0.00851  yy +0.00152
+  antisymmetric part -0.00325  prediction r kappa/2 = +0.00975   ratio -0.33
+  symmetric part     -0.01176  prediction r b^2 kappa/2 = +0.00382   ratio -3.08
+zero at (6.912, 0.112) (pin at 6.351, 0); d(zero)/d(pin) = [[1.154, 0.037], [-0.098, 1.461]]; d(zero)/dX = [[-0.035, -0.097], [-0.009, 0.454]]
+g=0.56 R=11 Rd=5R rho/R=0.628 soft pins h0=0.3 w=1.0 d=0.2: max gradient 2.2e-07
+  G^A = +4.6497;  Omega_XxXy = -3.6965  ->  2 kappa/|G^A| = +0.0093
+  Omega_ZxZy = -0.4038  (-G_v = -0.5182)  ->  response r = 0.883
+  Omega_XZ: xx -0.00573  xy -0.04130  yx -0.09391  yy -0.03108
+  antisymmetric part +0.02631  prediction r kappa/2 = +0.00952   ratio 2.76
+  symmetric part     -0.06761  prediction r b^2 kappa/2 = +0.00376   ratio -17.98
+# Note: the method does not work. The soft pin does not hold the zero at its centre (the zero sits 0.5-0.6 a outside, off axis),
+# the zero moves by up to 0.48 d when the skyrmion is shifted, and after converting to the zero's own position the control
+# quantity Omega_ZxZy is 12-26% below G_v (it should equal it). The mixed block changes sign between h0 = 0.3 and 0.6.
+# No conclusion on Gamma_XZ can be drawn from these numbers. First run without the conversion (pin coordinates), g=0.53:
+#   Omega_ZxZy = -0.3020, Omega_XZ: xx -0.00856 xy -0.01958 yx +0.05525 yy +0.00499.
