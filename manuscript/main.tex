@@ -1,0 +1,637 @@
+% Physical Review B, Regular Article.  REVTeX 4.2 (prb, reprint).  If REVTeX is not installed the file falls back to a
+% two-column article class so that the text and cross references can still be checked; that output is NOT the journal layout.
+\IfFileExists{revtex4-2.cls}{%
+  \documentclass[aps,prb,reprint,superscriptaddress,longbibliography,amsmath,amssymb]{revtex4-2}
+  \newcommand{\bibstylename}{apsrev4-2}
+}{%
+  \documentclass[10pt,twocolumn]{article}
+  \usepackage[margin=0.75in]{geometry}
+  \usepackage{amsmath,amssymb}
+  \newcommand{\affiliation}[1]{}
+  \newcommand{\email}[1]{}
+  \newenvironment{ruledtabular}{}{}
+  \newenvironment{acknowledgments}{\section*{Acknowledgments}}{}
+  \newcommand{\bibstylename}{unsrt}
+}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{hyperref}
+
+% symbols
+\newcommand{\vn}{\mathbf{n}}
+\newcommand{\ve}{\mathbf{e}}
+\newcommand{\vnu}{\bm{\nu}}
+\newcommand{\vS}{\mathbf{S}}
+\newcommand{\Ac}{A_{\mathrm{c}}}
+\newcommand{\rhon}{\rho_n}
+\newcommand{\xie}{\xi_e}
+\newcommand{\GX}{G_X}
+\newcommand{\Gv}{G_v}
+\newcommand{\Kw}{K_w}
+\newcommand{\wrel}{\omega_{\mathrm{rel}}}
+\newcommand{\re}{\operatorname{Re}}
+
+\begin{document}
+
+\title{Transfer of the gyrotropic coupling from a skyrmion to canting vortices\\ at a collinear-to-coplanar transition}
+
+\author{Changyeon Won}
+\email{cywon@khu.ac.kr}
+\affiliation{Department of Physics, Kyung Hee University, Seoul 02447, Republic of Korea}
+
+\date{\today}
+
+\begin{abstract}
+The gyrotropic coupling of a ferrimagnetic skyrmion is proportional to the net spin density, which can be tuned to zero.
+We follow this coupling through a continuous transition from a collinear ferrimagnet to a coplanar canted state on the
+triangular lattice, where the order-parameter space changes from a sphere to the rotation group and the skyrmion must
+carry two vortices of the canting field. Combining symmetry arguments, a three-body collective-coordinate theory, and
+lattice spin dynamics, we show that the coupling is conserved by a sum rule fixed by the sublattice winding numbers and is
+handed over from the skyrmion to the vortices in the ratio $(2c-1):2(1-c)$, where $c$ is the cosine of the canting angle.
+With free vortices the skyrmion and the vortices counter-rotate at a frequency that remains finite at the transition; with
+vortices held by the lattice the skyrmion orbits them at a frequency that vanishes there. A single ratio of the Peierls
+well of a vortex core to the long-range attraction separates the two regimes, and the boundary depends on the skyrmion
+radius only logarithmically. The leading lattice correction is the third-order gradient term of the exchange energy, for
+which we obtain a closed form that selects the orientation of the vortex pair. The partition of a conserved gyrotropic
+coupling among composite defects is thus observable in internal-mode frequencies even where the net moment vanishes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The motion of a magnetic texture is tied to its topology by the gyrotropic term of Thiele's
+equation~\cite{Thiele1973}: a skyrmion of charge $Q$ in a medium of spin density $s$ experiences a force
+$\mathbf{G}\times\dot{\mathbf{X}}$ with $G=4\pi Q s$. In ferrimagnets $s$ is the net spin density of antiparallel
+sublattices, and it vanishes at the angular-momentum compensation point, where the skyrmion Hall effect
+disappears~\cite{Hirata2019,Kim2022}. The coupling of each sublattice nevertheless survives. When the two sublattice
+textures are treated as separate objects bound by the intersublattice exchange, their opposite gyrotropic couplings give a
+finite-frequency gyration and an inertial mass~\cite{ChudnovskyGaranin2026}.
+
+We ask what happens to the gyrotropic coupling when the order-parameter space itself changes along the way. The
+triangular-lattice Heisenberg antiferromagnet with one coupling different from the other two provides a clean test. For
+$g=J_{BC}/J_{AB}<1/2$ the ground state is a collinear ferrimagnet with order-parameter space $S^2$; for $g>1/2$ the two
+equivalent sublattices cant, the state is coplanar, and the order parameter is a frame in
+$SO(3)$~\cite{KawamuraMiyashita1984,DombreRead1989,PradenasTchernyshyov2024}. The transition is continuous, and the net
+moment falls as $2c-1$ with $c=1/(2g)$, vanishing at the $120^\circ$ state $g=1$. A skyrmion of the collinear axis cannot
+remain alone in the canted phase: the canting field is a section of the tangent bundle over the texture and must vanish at
+$2|Q|$ points~\cite{MerminHo1976,companion}. Each zero is a vortex of the frame, a $\mathbb{Z}_2$ vortex in the language of
+noncollinear antiferromagnets~\cite{KawamuraMiyashita1984,Osorio2019}. A skyrmion with $Q=1$ therefore enters the canted
+phase as a composite of three objects, the skyrmion and two canting vortices.
+
+Three features distinguish this composite from the two-sublattice ferrimagnet. The shares of the gyrotropic coupling move
+continuously along the transition and are fixed by $c$ alone. The partner that receives the coupling is not a second
+skyrmion but a pair of point defects of a different field, bound to the skyrmion by a logarithmic interaction at a distance
+of the order of its radius $R$. And the vortex cores have a size $\xie$ comparable to the lattice constant except close to
+the transition, so that the lattice decides whether the vortices move at all.
+
+Our results are as follows. A sum rule fixed by the sublattice winding numbers conserves the total coupling and assigns
+the shares $2c-1$ to the skyrmion and $1-c$ to each vortex (Sec.~\ref{sec:symmetry}). In a three-body theory the shares
+appear in two limits: free vortices counter-rotate with the skyrmion at a frequency that stays finite at the transition,
+whereas a skyrmion orbiting held vortices slows down to zero (Sec.~\ref{sec:threebody}). The lattice selects between the
+limits through the Peierls well of a vortex core, and the boundary $g^*(R)$ moves toward the transition only
+logarithmically with $R$ (Sec.~\ref{sec:wells}). The leading registry-independent lattice correction is the third-order
+gradient term of the exchange energy, known for the $120^\circ$ state since Dombre and Read~\cite{DombreRead1989}; we
+extend it to the canted phase, evaluate it in closed form on the skyrmion, and show that it fixes the orientation and the
+differential mode of the vortex pair (Sec.~\ref{sec:cubic}). Section~\ref{sec:model} defines the model and the methods,
+Sec.~\ref{sec:disk} treats finite disks, and Sec.~\ref{sec:discussion} discusses the range of validity.
+
+\section{Model, continuum description, and methods}
+\label{sec:model}
+
+\subsection{Model}
+
+We study classical spins of length $S$ on the triangular lattice with lattice constant $a$,
+\begin{equation}
+H=\sum_{\langle ij\rangle}J_{ij}\,\vS_i\cdot\vS_j ,\qquad J_{AB}=J_{AC}=J>0,\quad J_{BC}=gJ ,
+\label{eq:H}
+\end{equation}
+where $A$, $B$, $C$ label the three sublattices and the magnetic cell has area $\Ac=3\sqrt3a^2/2$. We set $J=S=a=1$.
+The dynamics is the undamped Landau-Lifshitz equation $\dot{\vS}_i=-\vS_i\times\partial H/\partial\vS_i$. For $g>1/2$ the
+ground state is
+\begin{equation}
+\vS_A=-\vn,\qquad \vS_{B,C}=c\,\vn\pm s\,\ve,
+\label{eq:canted}
+\end{equation}
+with $c=1/(2g)$, $s=\sqrt{1-c^2}$, and $\ve\perp\vn$. The frame $(\vn,\ve,\vnu=\vn\times\ve)$ is the order parameter, and the net spin per cell is
+$(2c-1)\vn$.
+
+\subsection{Stiffnesses and length scales}
+
+The three bonds that connect a site to its neighbors on another sublattice are $120^\circ$ apart, so a uniform twist has no
+first-order energy and an isotropic second-order one. Twists of the frame about $\vn$, $\ve$, and $\vnu$ cost
+\begin{equation}
+\rhon=\frac{g s^2}{\sqrt3},\qquad \rho_e=\frac{\sqrt3}{2}c,\qquad \rho_\nu=\frac{c+g}{\sqrt3}=\rhon+\rho_e .
+\label{eq:stiff}
+\end{equation}
+The first is the stiffness of the canting phase; the identity among the three holds for any coplanar
+order~\cite{companion}. The canting amplitude heals over
+\begin{equation}
+\xie=\frac12\sqrt{\frac{g}{2g-1}} ,
+\label{eq:xi}
+\end{equation}
+which diverges at the transition. A continuum description of a skyrmion of radius $R$ with its vortices requires
+$a\ll\xie\ll R/\sqrt3$.
+
+\subsection{Skyrmion and canting vortices}
+
+The collinear axis carries a Belavin-Polyakov texture $\vn(\mathbf r)$ of radius $R$ and density
+$q_n=4R^2/(r^2+R^2)^2$~\cite{BelavinPolyakov1975}. Because $\ve$ is tangent to the sphere of $\vn$, the covariant gradient
+of the canting phase has curl $2\pi\sum_k\delta(\mathbf r-\bm\zeta_k)-q_n$: the skyrmion acts on the canting phase as a
+background charge $-4\pi Q$ that $2|Q|$ vortices must compensate~\cite{MerminHo1976,companion}. In the London limit
+$\xie\to0$ the energy of two vortices at $\bm\zeta_{1,2}$ and a skyrmion centered at $\mathbf X$ is
+\begin{equation}
+E_L=2\pi\rhon\sum_{k=1,2}\ln\!\left(|\bm\zeta_k-\mathbf X|^2+R^2\right)-2\pi\rhon\ln|\bm\zeta_1-\bm\zeta_2| ,
+\label{eq:london}
+\end{equation}
+which is minimal for vortices opposite each other at the distance $\rho^*=R/\sqrt3$ from the center [Fig.~\ref{fig:concept}(a)].
+
+\subsection{Numerical methods}
+\label{sec:methods}
+
+Lattice results are obtained on disks of radius $R_D=5R$ to $12R$ cut from the triangular lattice, with the outermost
+ring of spins held fixed or, where stated, with only its collinear axis fixed. An isolated skyrmion is not stable in the
+model~\eqref{eq:H}; its size is held by a quadratic constraint on the flux of $\vn$, and the associated multiplier is
+included in the model calculations where it matters (Sec.~\ref{sec:disk}). Equilibria are found by quasi-Newton
+minimization to a maximal torque of order $10^{-6}$ or below. Normal modes are computed from the linearized Landau-Lifshitz equation
+about the equilibrium and were checked against time integration. The position of a vortex is read from the far field of
+the canting phase and the position of the skyrmion from the center of its flux, the coordinates conjugate to the
+gyrotropic couplings used below. We cover $g=0.52$ to $0.62$ and $R=8$ to $22$. Parameters are listed in
+Appendix~\ref{app:numerics}. The numerical codes were written with the assistance of an AI model (Claude, Anthropic); all
+results quoted here were checked against the analytic expressions of Secs.~\ref{sec:symmetry}--\ref{sec:cubic} or against
+independent calculations.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig1_concept.pdf}
+\caption{A skyrmion in the canted phase is a composite whose gyrotropic coupling is shared between the skyrmion and two
+canting vortices. (a)~Skyrmion density of the collinear axis $\vn$ (shading) and the two zeros of the canting field $\ve$
+at the distance $R/\sqrt3$. (b)~Shares of the total coupling $4\pi S|Q|/\Ac$ as a function of $g$, Eq.~\eqref{eq:shares}.
+(c)~Relative mode: free vortices counter-rotate with the skyrmion; when the lattice holds the vortices only the skyrmion
+orbits. Panels (a) and (c) are schematic.}
+\label{fig:concept}
+\end{figure*}
+
+\section{Symmetry: Goldstone modes and the sum rule}
+\label{sec:symmetry}
+
+\subsection{Goldstone modes}
+
+The canted state breaks all three generators of spin rotations. The net spin density $s_{\mathrm{net}}=(2c-1)/\Ac$ points
+along $\vn$, so the commutator of the generators of rotations about $\ve$ and $\vnu$ has a finite expectation value. The
+counting rule for nonrelativistic systems~\cite{WatanabeMurayama2012,Hidaka2013} then gives one type-B mode, in which the
+rotations about $\ve$ and $\vnu$ are conjugate, and one type-A mode, the rotation about $\vn$:
+\begin{equation}
+s_{\mathrm{net}}\,\omega_B=\sqrt{\rho_e\rho_\nu}\,k^2,\qquad \omega_A=c_Ak ,
+\label{eq:goldstone}
+\end{equation}
+with $c_A=\sqrt{\rhon/\chi_n}=(3/\sqrt2)\,g s$.
+The type-B mode is the precession of the tilt of $\vn$ and continues the spin wave of the collinear ferrimagnet. The
+type-A mode is the wave of the canting phase; its inertia is the susceptibility along $\vn$, $\chi_n=1/(3g\Ac)$, and its
+velocity vanishes at the transition as $\sqrt{2g-1}$. On uniform disks with a fixed edge the lowest modes of both types
+agree with Eq.~\eqref{eq:goldstone} to better than $1\%$ without any adjustable parameter (Fig.~\ref{fig:goldstone}).
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig2_goldstone_modes.pdf}
+\caption{The Goldstone modes of the canted state follow Eq.~\eqref{eq:goldstone} without adjustable parameters.
+(a)~Lowest type-B ($m=0$) and type-A ($m=0,\pm1$) frequencies of uniform disks with a fixed edge against the prediction;
+the line marks equality. (b)~Relative deviation. Disks of radius $33$ to $88$; $g=0.53$, $0.56$, $0.60$.}
+\label{fig:goldstone}
+\end{figure}
+
+\subsection{Sum rule for the gyrotropic coupling}
+
+The Berry phase of the lattice is a sum over sublattices. For any texture translated rigidly, each sublattice contributes
+$4\pi S$ per cell times its own winding number. In the canted phase the windings of $(A,B,C)$ are $(-Q,Q,Q)$ for every
+$g>1/2$, because $\vS_B$ and $\vS_C$ are obtained from $\vn$ by a deformation that never passes through $-\vn$. Hence
+\begin{equation}
+G_{\mathrm{tot}}=\frac{4\pi S|Q|}{\Ac}\qquad\text{for all } g>\tfrac12 ,
+\label{eq:total}
+\end{equation}
+although the net spin density falls to zero at $g=1$. With the parametrization~\eqref{eq:canted} the Berry curvature of the
+$B$ and $C$ sublattices is $2c\,q_n$ away from the vortices plus a contribution concentrated where $c\to1$, and the total
+splits as
+\begin{equation}
+\GX=\frac{4\pi S(2c-1)}{\Ac},\qquad \Gv=\frac{4\pi S(1-c)}{\Ac},
+\label{eq:shares}
+\end{equation}
+with $\GX+2|Q|\Gv=G_{\mathrm{tot}}$.
+The vortex share does not depend on the core profile: it is the integral of $\nabla c\times\nabla\varphi$ around a zero,
+$2\pi(c-1)$, for any profile that interpolates between $c$ far away and $1$ at the zero. The sum rule therefore holds
+beyond the London limit.
+
+Figure~\ref{fig:sumrule} tests Eq.~\eqref{eq:shares} on the lattice. Shifting the skyrmion with the vortices held gives a
+skyrmion share within $2\%$ of $2c-1$, and the sublattice solid angle around a vortex converges to $4\pi(1-c)$. The
+skyrmion share exceeds $2c-1$ by a small amount that decreases with $R$. It is a finite-core effect: the skyrmion density
+that overlaps the canting cores of the held vortices is counted with the skyrmion. The excess is of order
+$(\xie/R)^2\ln(R/\xie)$, remains finite at the transition, and disappears for point vortices
+(Appendix~\ref{app:moments}).
+
+Because a composite whose vortices are held by the lattice has no steady drift, the observable consequence of
+Eq.~\eqref{eq:shares} is not a Hall angle but the frequencies and amplitude ratios of the internal modes, to which we now
+turn.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig3_sum_rule.pdf}
+\caption{The gyrotropic coupling is shared between the skyrmion and the vortices as $2c-1$ and $2(1-c)$.
+(a)~Lattice measurements for $R=11$: skyrmion share from a static shift of the skyrmion with the vortices held (circles)
+and vortex share from the sublattice solid angle within $5.5a$ of a vortex (squares); lines are Eq.~\eqref{eq:shares}.
+(b)~Excess of the skyrmion share over $2c-1$, a finite-core correction that decreases with $R$. Disk radius $5R$.}
+\label{fig:sumrule}
+\end{figure}
+
+\section{Three-body dynamics}
+\label{sec:threebody}
+
+We take $\mathbf X$, $\bm\zeta_1$, and $\bm\zeta_2$ as collective coordinates with gyrotropic couplings $\GX$, $\Gv$, $\Gv$
+of the same sense and the energy~\eqref{eq:london}:
+\begin{equation}
+G_a\,\hat{\mathbf z}\times\dot{\mathbf q}_a=-\frac{\partial E_L}{\partial\mathbf q_a} .
+\label{eq:thiele}
+\end{equation}
+
+\subsection{Held vortices}
+
+If the vortices are fixed at $\pm\rho^*$ on the $x$ axis, the skyrmion moves in the anisotropic potential
+$K_{xx}=3\pi\rhon/R^2$, $K_{yy}=6\pi\rhon/R^2$ and orbits at
+\begin{equation}
+\omega_X=\frac{\sqrt{K_{xx}K_{yy}}}{\GX}=\frac{3\sqrt2\,\pi\rhon}{\GX R^2} .
+\label{eq:omegaX}
+\end{equation}
+Since $\rhon\propto s^2$, this frequency vanishes at the transition.
+
+\subsection{Free vortices}
+
+The energy~\eqref{eq:london} depends only on differences. The common displacement $\mathbf Z$ of the two vortices and
+$\mathbf X$ therefore form a two-body problem with the reduced coupling $G_{\mathrm{red}}=2\GX\Gv/(\GX+2\Gv)$:
+\begin{equation}
+\wrel=\omega_X\left(1+\frac{\GX}{2\Gv}\right)=\frac{0.398\,g(2g+1)}{(1-g)R^2},
+\label{eq:rel}
+\end{equation}
+and the two partners move oppositely with the amplitude ratio
+\begin{equation}
+\frac{\delta\mathbf Z}{\delta\mathbf X}=-\frac{\GX}{2\Gv}=-\frac{2c-1}{2(1-c)} .
+\label{eq:ratio}
+\end{equation}
+Near the transition $G_{\mathrm{red}}\to2\Gv\propto s^2$ cancels $\rhon\propto s^2$, and $\wrel R^2\to0.796$: the partner
+with the small gyrotropic coupling takes over the motion, and the mode does not soften
+[Fig.~\ref{fig:threebody}(a)]. The amplitude ratio~\eqref{eq:ratio} is the direct signature of the shares.
+
+On the lattice the relative mode at $g=0.53$ agrees with Eq.~\eqref{eq:rel}, evaluated at the measured vortex distance,
+within $2\%$ in frequency and $6\%$ in amplitude ratio [Fig.~\ref{fig:threebody}(b), Table~\ref{tab:rel}]. At $g=0.56$ the
+relative motion hybridizes with a disk mode of the same symmetry (Sec.~\ref{sec:disk}) and the lower branch lies within
+$5\%$ of the prediction. At $g=0.60$ the vortices are held by the lattice and the skyrmion orbits them at $0.82\,\omega_X$.
+The canting cores that travel with the vortices add a mixed gyrotropic term between $\mathbf X$ and $\bm\zeta_k$ that
+preserves the sum rule; we estimate that it changes the frequency by at most $2\%$ and the amplitude ratio by at most
+$3\%$ (Appendix~\ref{app:moments}).
+
+\begin{table}[b]
+\caption{Relative mode of the skyrmion against the vortex pair. Lattice normal modes on disks of radius $8R$ compared
+with Eq.~\eqref{eq:rel} evaluated at the measured vortex distance $\rho$. The amplitude ratio (theory, Eq.~\eqref{eq:ratio}, in parentheses) is given where the mode
+is not hybridized with a disk mode.}
+\label{tab:rel}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+ & & & \multicolumn{2}{c}{$\omega$ ($10^{-3}J$)} & \\
+$g$ & $R$ & $\rho/R$ & lattice & theory & $\delta Z/\delta X$\\
+\hline
+0.53 & 11 & 0.670 & 6.05 & 6.13 & $-8.25$ ($-7.83$)\\
+0.56 & 11 & 0.591 & 8.98 & 8.61 & \\
+0.56 & 16 & 0.581 & 4.36 & 4.16 & \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig4_three_body_modes.pdf}
+\caption{With free vortices the relative mode stays at a finite frequency at the transition, whereas the orbit about held
+vortices slows to zero. (a)~$\omega R^2$ from Eqs.~\eqref{eq:omegaX} and \eqref{eq:rel} for vortices at $R/\sqrt3$ (lines),
+lattice relative modes (circles, squares), and the orbit about lattice-held vortices at $g=0.60$ (triangle).
+(b)~Lattice frequency divided by Eq.~\eqref{eq:rel} at the measured vortex distance; at $g=0.56$ the mode is the lower
+hybrid with an $m=2$ disk mode. Disk radius $8R$.}
+\label{fig:threebody}
+\end{figure}
+
+\subsection{Zero modes of the London energy}
+
+The common translation of the three objects and the rotation of the vortex pair about the skyrmion cost no London
+energy. Radial displacements of the pair from $\rho^*$ make it precess about the skyrmion, with a sense that reverses
+across $\rho^*$; we observe the reversal at $g=0.52$. Any frequency of the two zero modes on the lattice is a lattice
+effect. The common translation probes the Peierls wells of the vortices (Sec.~\ref{sec:wells}), and the rotation of the
+pair probes the third-order gradient term (Sec.~\ref{sec:cubic}).
+
+\section{How the lattice holds the vortices}
+\label{sec:wells}
+
+\subsection{Peierls well of a canting vortex}
+
+The core of a vortex is centered on a site of the $A$ sublattice, where the $B$-$C$ honeycomb has a hexagon center, and
+moving it costs a periodic energy. We describe it by an isotropic well $\tfrac12\Kw|\delta\bm\zeta|^2$ for each vortex and
+read $\Kw$ from the common translation mode in two independent ways, from the vortex share $\delta Z/\delta X$ of the
+motion and from the frequency; the two readings agree within $30\%$. Figure~\ref{fig:wells}(a) shows that the well falls
+exponentially with the core size,
+\begin{equation}
+\frac{\Kw}{\rhon}\simeq A_w\,e^{-\kappa\xie},\qquad A_w=169,\quad \kappa=7.43 ,
+\label{eq:well}
+\end{equation}
+over a factor of 40 in $\Kw/\rhon$ for $R=11$, with the other radii within $30\%$. The exponential form is that of a
+lattice Fourier component of the core energy: a rigid lattice sum of a Ginzburg-Landau core gives the slope $8.4$ at the
+first shell of the $B$-$C$ superlattice, $|\mathbf G|=4\pi/3$. The prefactor exceeds the rigid sum by about 2 because the
+relaxed cores are $10\%$ to $20\%$ narrower than $\xie$ (Appendix~\ref{app:numerics}).
+
+\subsection{Free-pinned boundary}
+
+The well competes with the curvature $2\pi\rhon/R^2$ of the London energy. Their ratio
+\begin{equation}
+\lambda=\frac{\Kw R^2}{2\pi\rhon}
+\label{eq:lambda}
+\end{equation}
+does not contain $\rhon$ and depends on $R$ and $\xie$ only. For $\lambda\ll1$ the vortices are free and
+Eq.~\eqref{eq:rel} applies; for $\lambda\gg1$ the skyrmion orbits nearly stationary vortices at $\omega_X$ while the
+vortices gyrate separately at $\Kw/\Gv$. The London scale decreases as $R^{-2}$ whereas the well is a property of the core,
+so that at a given $g$ larger skyrmions have pinned vortices. Setting $\lambda=1$ in Eq.~\eqref{eq:well} gives
+\begin{equation}
+\xie^*(R)=\frac{1}{\kappa}\ln\frac{A_wR^2}{2\pi},\quad
+g^*-\frac12\simeq\frac{\kappa^2}{16\ln^2(A_wR^2/2\pi)} ,
+\label{eq:boundary}
+\end{equation}
+so the window of free vortices closes toward $g=1/2$ only logarithmically in $R$. The line $\lambda=1$ passes within
+$0.007$ of the values of $g$ at which the lattice $\lambda$ crosses unity for $R=8$, $11$, and $16$
+[Fig.~\ref{fig:wells}(b), Table~\ref{tab:wells}].
+
+In the continuum limit $a/\xie\to0$ the vortices are always free. The statement that the vortices take over the motion
+at the transition therefore holds for $\xie\gtrsim\xie^*(R)$.
+
+\begin{table}[b]
+\caption{Peierls well of a canting vortex and the free-pinned boundary. $\Kw/\rhon$ is the geometric mean of the two
+readings from the common translation mode for $R=11$ with the vortex pair in the trough of the third-order term
+(Sec.~\ref{sec:cubic}); $\lambda$ is Eq.~\eqref{eq:lambda}. The last rows give $g^*$ from Eqs.~\eqref{eq:well} and \eqref{eq:lambda} and the value of $g$ at which the lattice $\lambda$ crosses unity.}
+\label{tab:wells}
+\begin{ruledtabular}
+\begin{tabular}{cccc}
+$g$ & $\xie$ & $\Kw/\rhon$ & $\lambda$ ($R=11$)\\
+\hline
+0.54 & 1.299 & 0.0101 & 0.19\\
+0.55 & 1.173 & 0.0290 & 0.56\\
+0.56 & 1.080 & 0.0577 & 1.11\\
+0.57 & 1.009 & 0.0981 & 1.89\\
+0.58 & 0.952 & 0.148 & 2.85\\
+0.60 & 0.866 & 0.278 & 5.35\\
+0.62 & 0.804 & 0.394 & 7.58\\
+\hline
+$R$ & 8 & 11 & 16\\
+$g^*$ ($\lambda=1$) & 0.571 & 0.559 & 0.549\\
+$g^*$ (lattice) & 0.569 & 0.564 & 0.555\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig5_wells_boundary.pdf}
+\caption{The Peierls well of a vortex core falls exponentially with the core size, and its ratio $\lambda$ to the London
+curvature separates free from pinned vortices. (a)~$\Kw/\rhon$ against $\xie$ from the common translation mode; line:
+Eq.~\eqref{eq:well}. (b)~$\log_{10}\lambda$ from Eq.~\eqref{eq:well}; the line is $\lambda=1$ and the circles are the
+values of $g$ at which the lattice $\lambda$ crosses unity. Disk radius $8R$.}
+\label{fig:wells}
+\end{figure}
+
+\section{Third-order gradient term}
+\label{sec:cubic}
+
+\subsection{Origin and form}
+
+The three bonds $\bm\delta_k$ from a site of one sublattice to its neighbors on another have a vanishing first moment
+and an isotropic second moment. Their third moment is a $C_3$ tensor,
+\begin{equation}
+\sum_{k=1}^{3}(\bm\delta_k\cdot\nabla)^3=\frac34\,\re\,D^3,\qquad D=\partial_x-i\partial_y ,
+\label{eq:third}
+\end{equation}
+that changes sign when the two sublattices are exchanged. The exchange energy of a three-sublattice texture therefore
+contains a term of third order in gradients. Dombre and Read found it for the $120^\circ$ state~\cite{DombreRead1989}. For
+a general three-sublattice texture we obtain, up to total derivatives,
+\begin{equation}
+E_3=\frac{1}{4\Ac}\,\re\!\int\!(\vS_A-g\mathbf N)\cdot D^3\mathbf E\;d^2r ,
+\label{eq:E3general}
+\end{equation}
+where $\mathbf N=(\vS_B+\vS_C)/2$ and $\mathbf E=(\vS_B-\vS_C)/2$, which for the canted state~\eqref{eq:canted} becomes
+\begin{equation}
+E_3=-\frac{3s}{8\Ac}\,\re\!\int\!\vn\cdot D^3\ve\;d^2r .
+\label{eq:E3}
+\end{equation}
+At $g=1$ Eq.~\eqref{eq:E3general} reduces to the static third-order term of Ref.~\cite{DombreRead1989} with the same
+coefficient. The term is linear in the canting vector, does not depend on the registry of the texture with the lattice,
+is of relative order $a/R$, and is the lowest term that distinguishes lattice directions.
+
+\subsection{Closed form on the skyrmion}
+
+In the conformal frame of the Belavin-Polyakov texture, with $w=(x+iy)/R$ and the canting field written as a complex
+amplitude $\psi$ in that frame, two integrations by parts give (Appendix~\ref{app:closed})
+\begin{equation}
+E_3=\frac{18}{\Ac R}\,\re\!\int\!\frac{\bar w^2\bar\psi}{(1+|w|^2)^3}\,d^2w .
+\label{eq:E3conf}
+\end{equation}
+The kernel $|w|^2/(1+|w|^2)^3$ is largest at $r=0.71R$, close to the vortices. For the London phase of two vortices at
+$\pm b\,e^{i\alpha}$ and a canting phase $\psi_0$ far from the skyrmion,
+\begin{equation}
+E_3=-A\cos(\psi_0+4\alpha),\qquad A=\frac{18\,s\,|K(b)|}{\Ac}\,\frac aR ,
+\label{eq:A}
+\end{equation}
+where $K(b)$ is a dimensionless integral [Fig.~\ref{fig:cubic}(d)], $K(0.67)=-0.060$. The angular form follows from symmetry
+alone: $E_3$ is linear in $\ve$, and a state with pair angle $\alpha$ is the combined spin and space rotation of a state
+with pair angle zero, which multiplies the integral by $e^{-3i\alpha}$. Only the combinations $\psi-4\alpha$ and
+$\psi+2\alpha$ of the pair angle and the far canting phase $\psi$ can appear, and the second is absent for a conformal
+texture.
+
+\subsection{Pair-orientation energy}
+
+We hold the canting phase at the edge of the disk at $\psi$ and the vortex pair at the angle $\alpha$ and relax all other
+degrees of freedom. The energy is described by three harmonics [Figs.~\ref{fig:cubic}(a) and \ref{fig:cubic}(b)],
+\begin{align}
+E(\alpha,\psi)={}&c_0+A\cos(\psi-4\alpha)+A'\cos(\psi+2\alpha)\nonumber\\
+&+B\cos2(\psi-\alpha) .
+\label{eq:landscape}
+\end{align}
+The amplitude $A$ agrees with Eq.~\eqref{eq:A} within $3\%$ for all parameters studied [Fig.~\ref{fig:cubic}(c),
+Table~\ref{tab:cubic}], and scales as $s\,a/R$. The landscape does not depend on the registry of the skyrmion center
+with the lattice or on the way the vortices are held. The second term is the other harmonic allowed by symmetry, with
+$A'\approx0.2A$ independent of $g$. The third is the continuum shear coupling
+$\tfrac12\rhon(\ve\cdot\partial\vn)^2$, which vanishes for a conformal texture and grows with $g$. With the edge phase
+fixed the pair experiences a $\cos4\alpha$ landscape of depth $2A$, whose preferred axis is set by $\psi$.
+
+\begin{table}[b]
+\caption{Amplitudes of the pair-orientation energy, Eq.~\eqref{eq:landscape}, in units of $10^{-2}J$, from fits to 36
+relaxed states for each parameter set, compared with the closed form~\eqref{eq:A}.}
+\label{tab:cubic}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$g$ & $R$ & $A$ [Eq.~\eqref{eq:A}] & $A$ (fit) & $A'$ (fit) & $B$ (fit)\\
+\hline
+0.52 & 11 & 0.85 & 0.86 & 0.16 & 0.18\\
+0.53 & 11 & 1.11 & 1.08 & 0.20 & 0.38\\
+0.55 & 11 & 1.47 & 1.44 & 0.31 & 0.94\\
+0.53 & 8 & 1.33 & 1.37 & 0.25 & 0.46\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/fig6_cubic_term.pdf}
+\caption{The third-order gradient term locks the orientation of the vortex pair to the canting phase as
+$\cos(\psi-4\alpha)$. (a)~Energy of relaxed states with the edge canting phase held at $\psi$ for three pair angles
+$\alpha$ (symbols) and the fit of Eq.~\eqref{eq:landscape} (lines); $g=0.53$, $R=11$, disk radius $5R$. (b)~Fitted
+landscape; the dashed line is the trough of the first harmonic and the vertical lines mark the cuts of panel (a).
+(c)~Fitted amplitude $A$ against the closed form~\eqref{eq:A}; the line marks equality. (d)~Kernel $|K(b)|$ of
+Eq.~\eqref{eq:A}; the circle marks the measured vortex distance.}
+\label{fig:cubic}
+\end{figure*}
+
+\subsection{Consequences for the dynamics}
+
+The rotation of the vortex pair is a zero mode of the London energy, so the differential mode of the pair, in which the
+two vortices move oppositely, owes its frequency to Eq.~\eqref{eq:A} and to the wells of Sec.~\ref{sec:wells}.
+Figure~\ref{fig:diff} compares the lattice frequency with the three-body model. Close to the transition, where the wells
+are negligible, the third-order term alone accounts for the frequency within $15\%$; the London energy alone gives 0.6 of
+it. For $g\ge0.55$ the wells contribute, and the model with the well read from the common mode follows the lattice within
+$20\%$. At $g=0.56$ a pair prepared along a lattice axis remains on the maximum of $E_3$, held by the wells, at an energy
+$2A$ above the state in the trough; the two states have different differential-mode frequencies, as the model predicts.
+
+The term also displaces the vortices outward from $\rho^*$. The predicted shift has the correct sign and trend and
+accounts for $30\%$ to $60\%$ of the measured one.
+
+The two lattice corrections scale differently. The Peierls well depends on the registry and falls as $e^{-\kappa\xie}$;
+the third-order term is independent of the registry and falls as $s\,a/R$. Since $A/\rhon\propto a/(sR)$, the third-order
+term grows relative to the London energy toward the transition, and the continuum limit is reached at fixed $s$ with
+$a/R\to0$.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig7_differential_mode.pdf}
+\caption{The differential mode of the vortex pair owes its frequency to the third-order gradient term and, away from the
+transition, to the Peierls wells. Lattice normal modes for $R=11$ (open circles) compared with the three-body model with
+the London energy alone, with the third-order term~\eqref{eq:A} added, and with the well read from the common translation
+mode added. At $g=0.56$ the pair is either along a lattice axis or in the trough of $E_3$. Disk radius $8R$.}
+\label{fig:diff}
+\end{figure}
+
+\section{Finite disks}
+\label{sec:disk}
+
+On a disk with a fixed edge the orbit of the skyrmion mixes with the type-B rotation of the disk, because a global spin
+rotation of the Belavin-Polyakov texture is a M\"obius map that also shifts its center. With held vortices, two
+coordinates suffice, the skyrmion position and a rotation $\beta$ with the radial envelope $J_0$. Their frequencies obey
+\begin{equation}
+(1+\eta)\,\omega^2-(\omega_{X0}-\omega_{\beta0})\,\omega-\omega_{X0}\,\omega_{\beta0}=0,\qquad \eta=\frac{C^2}{\GX G_\beta} ,
+\label{eq:twomode}
+\end{equation}
+where $\omega_{X0}$ and $\omega_{\beta0}$ are the uncoupled frequencies and $C$ is the mixed gyrotropic coefficient. The
+edge holds the tail of the texture and adds the stiffness $K_{\mathrm{bd}}=32\pi\rho_BR^2/R_D^4$ with
+$\rho_B=\sqrt{\rho_e\rho_\nu}$ to the skyrmion coordinate. Both modes agree with the lattice within $15\%$ for
+$R_D/R\ge4$. The symmetry of the state, a rotation by $\pi$ in space combined with a spin rotation by $\pi$, allows the
+envelopes with $m=0$ and $m=2$ to mix with the skyrmion coordinate and forbids $m=\pm1$; this is the origin of the
+hybridization at $g=0.56$ in Fig.~\ref{fig:threebody}(b).
+
+\section{Discussion}
+\label{sec:discussion}
+
+The picture that emerges is that of a conserved gyrotropic coupling redistributed among the parts of a composite defect.
+The sum rule~\eqref{eq:shares} is topological and does not rely on the model: it requires only that the canted sublattices
+wind with the collinear axis and that the canting vanishes at isolated points. The dynamics that reveals the shares, by
+contrast, depends on whether the vortices can move, and this is decided by $\lambda$.
+
+\textit{Relation to earlier work.} The sublattice-resolved Thiele description is that of
+Ref.~\cite{ChudnovskyGaranin2026} for collinear ferrimagnets, where two sublattice skyrmions with couplings fixed by the
+spin densities are bound by a contact interaction. Here the shares vary continuously with $c$, the partner is a pair of
+point defects of a different field, and the binding is logarithmic, which makes the frequencies scale as $R^{-2}$. The
+existence of the third-order term and its form at $g=1$ are due to Ref.~\cite{DombreRead1989}; its extension to the canted
+phase, its closed form on a texture, and its role for the orientation and dynamics of defects are new, as is the criterion
+$\lambda$.
+
+\textit{Range of validity.} The lattice results cover $g=0.52$ to $0.62$, $R=8$ to $16$ with some results at $R=22$, and
+disks of radius $5R$ to $12R$. Within this range the vortices are free for $g<g^*(R)$ and locked for $g\gtrsim0.57$ to
+$0.60$; statements about the $120^\circ$ state at these radii are extrapolations of the sum rule, not of the dynamics. The
+amplitude ratio was verified at one parameter set, $g=0.53$ and $R=11$, where the relative mode is not hybridized. Two
+quantities are not reproduced quantitatively by the model: the amplitude ratio of the upper hybrid mode at $g=0.56$, and
+the full outward shift of the vortices. Damping and driving are not included.
+
+\textit{Outlook.} The combination required for the effects described here is a ferrimagnet whose collinear order becomes
+unstable toward canting of one sublattice pair, with spin-rotation symmetry broken weakly enough that the canting phase
+remains soft. Anisotropy or Dzyaloshinskii-Moriya coupling reduces the symmetry to $U(1)$ and gaps the type-B mode, but
+the sum rule and the partition of the coupling do not depend on that symmetry. A measurement of the internal-mode
+frequency of a skyrmion across such a canting transition would distinguish a mode that softens with the net moment from
+one that does not.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The gyrotropic coupling of a skyrmion is not lost when the net moment decreases along a collinear-to-coplanar
+transition. It is transferred, in the ratio $(2c-1):2(1-c)$, to the canting vortices that the skyrmion must carry. Free
+vortices reveal the transfer through a relative mode whose frequency stays finite at the transition; vortices held by the
+lattice hide it, and the skyrmion orbit softens. The ratio $\lambda$ of the Peierls well to the London curvature decides
+between the two, and the third-order gradient term of the exchange energy sets the orientation of the vortex pair.
+
+\begin{acknowledgments}
+This research was supported by the National Research Foundation (NRF) of Korea funded by the Korean Government
+(NRF-2023R1A2C1006050). An AI model (Claude, Anthropic) was used to assist with writing numerical code and with editing
+the manuscript; the author verified all results and takes responsibility for the content.
+\end{acknowledgments}
+
+\section*{Data availability}
+The codes and data that support the findings of this article are openly available at
+\url{https://github.com/cywon-commits/skyrmion-z2-vortex-dynamics}.
+
+\appendix
+
+\section{Closed form of the third-order term}
+\label{app:closed}
+
+Let $w=z/R$, $P=1+|w|^2$, and let $\mathbf u=P\,\partial_w\vn$ be the conformal tangent frame of the Belavin-Polyakov
+texture, with $\partial_w\mathbf u=-(\bar w/P)\mathbf u$ and $\partial_{\bar w}\mathbf u=(w/P)\mathbf u-(2/P)\vn$. Writing
+the canting vector as $\ve=\tfrac12(\psi\mathbf u+\bar\psi\bar{\mathbf u})$ and discarding total derivatives,
+$\vn\cdot\partial_w^3\ve=-P^{-2}\partial_w^2(P\bar\psi)$. Two integrations by parts in Eq.~\eqref{eq:E3} give
+Eq.~\eqref{eq:E3conf}. For the London phase $\psi=f\,e^{i\psi_0}\prod_j(w-w_j)/|w-w_j|$ with core profile $f$ and vortices
+at $w_{1,2}=\pm b\,e^{i\alpha}$, the substitution $w=v\,e^{i\alpha}$ extracts the phase $e^{-i(\psi_0+4\alpha)}$ and leaves
+\begin{equation}
+K(b)=\int\!\frac{\bar v^2(\bar v^2-b^2)\,f}{|v^2-b^2|\,(1+|v|^2)^3}\,d^2v ,
+\end{equation}
+which is real. For point vortices $K(0.5)=-0.032$, $K(0.67)=-0.060$, and $K(1)=-0.118$. Analytic textures placed on the
+lattice without relaxation reproduce Eq.~\eqref{eq:A} within $6\%$.
+
+\section{Gradient-induced moments and finite-core corrections}
+\label{app:moments}
+
+The gradient expansion that gives Eq.~\eqref{eq:E3general} also gives the response of the three hard modes of a cell, the
+canting angle, the common in-plane rotation of $\vS_B$ and $\vS_C$, and their common out-of-plane tilt, to a texture. With
+$\bm\omega_\mu$ the rotation vector of the frame along direction $\mu$,
+\begin{align}
+\delta c&=\frac{|\nabla\ve|^2-|\nabla\vn|^2}{16g},\\
+\eta&=\frac{2g^2-1}{4}\,\nabla\vn\cdot\nabla\ve,\\
+m_\perp&=\frac{1}{24}\,\re\left[\vnu\cdot D^3\mathbf E\right],
+\end{align}
+where $2\,\delta c$, $2c\,\eta$, and $m_\perp$ are the induced moments per cell along $\vn$, $\ve$, and $\vnu$. The soft
+denominator of the canting mode cancels against the factor $s$ of the force, so $\delta c$ remains finite at the
+transition. The first two expressions reduce at $g=1$ to the result of eliminating the magnetization in
+Ref.~\cite{DombreRead1989}, whose dynamical third-order term is the coupling of these moments to the angular velocity of
+the frame. Exact lattice spirals reproduce the three expressions within $1\%$.
+
+For the composite, the Berry curvature of the $B$ and $C$ sublattices is $2c(\mathbf r)\,q_n$ plus terms in $\nabla c$.
+With vortices held, the skyrmion share exceeds $2c-1$ by $\sum_kq_n(\bm\zeta_k)I/(2\pi)$ in units of $4\pi/\Ac$, where
+$I=\int[c(r)-c]\,d^2r$ is the weight of a canting core; $s^2\xie^2/(2c)$, which sets $I$, tends to $1/8$ at the
+transition. On the lattice most of the measured excess, $65\%$ to $90\%$ depending on the radius assigned to a core, comes from
+the cores, and the smooth part agrees with $\delta c$ above. When the cores move with the vortices the same weight produces a mixed gyrotropic block between
+$\mathbf X$ and $\bm\zeta_k$ whose antisymmetric part cancels the excess under a common translation, so that
+Eq.~\eqref{eq:total} is preserved. We have not measured this block directly.
+
+\section{Numerical details}
+\label{app:numerics}
+
+Disks contain $1.1\times10^4$ to $6.3\times10^4$ spins. Vortices are held, where stated, either by fixing the $B$ and $C$
+spins nearest to the target position along the local $\vn$ or by a Gaussian field along $\vn$ of width $a$; the
+pair-orientation energy is independent of the choice. The edge canting phase is imposed on the outermost ring. Normal
+modes are obtained by sparse diagonalization of the linearized equations. The well $\Kw$ is obtained by inverting the
+three-body model, including the edge stiffness of Sec.~\ref{sec:disk}, for the measured vortex share and frequency of the
+common mode. The fitted core width of relaxed vortices is $0.90\,\xie$ at $g=0.53$ and $0.79\,\xie$ at $g=0.62$; the
+continuum canting equation accounts for $1.5\%$ to $5.5\%$ of the narrowing.
+
+\bibliographystyle{\bibstylename}
+\bibliography{refs}
+
+\end{document}

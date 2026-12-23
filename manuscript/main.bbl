@@ -1,0 +1,78 @@
+\begin{thebibliography}{10}
+
+\bibitem{Thiele1973}
+A.~A. Thiele.
+\newblock Steady-state motion of magnetic domains.
+\newblock {\em Phys. Rev. Lett.}, 30:230, 1973.
+
+\bibitem{Hirata2019}
+Yuushou Hirata, Duck-Ho Kim, Se~Kwon Kim, Dong-Kyu Lee, Se-Hyeok Oh, Dae-Yun
+  Kim, Tomoe Nishimura, Takaya Okuno, Yasuhiro Futakawa, Hiroki Yoshikawa,
+  Arata Tsukamoto, Yaroslav Tserkovnyak, Yoichi Shiota, Takahiro Moriyama,
+  Sug-Bong Choe, Kyung-Jin Lee, and Teruo Ono.
+\newblock Vanishing skyrmion {Hall} effect at the angular momentum compensation
+  temperature of a ferrimagnet.
+\newblock {\em Nat. Nanotechnol.}, 14:232, 2019.
+
+\bibitem{Kim2022}
+Se~Kwon Kim, Geoffrey S.~D. Beach, Kyung-Jin Lee, Teruo Ono, Theo Rasing, and
+  Hyunsoo Yang.
+\newblock Ferrimagnetic spintronics.
+\newblock {\em Nat. Mater.}, 21:24, 2022.
+
+\bibitem{ChudnovskyGaranin2026}
+Eugene~M. Chudnovsky and Dmitry~A. Garanin.
+\newblock Skyrmion cyclotron resonance in ferrimagnets, 2026.
+\newblock arXiv:2603.06477.
+
+\bibitem{KawamuraMiyashita1984}
+Hikaru Kawamura and Seiji Miyashita.
+\newblock Phase transition of the two-dimensional {Heisenberg} antiferromagnet
+  on the triangular lattice.
+\newblock {\em J. Phys. Soc. Jpn.}, 53:4138, 1984.
+
+\bibitem{DombreRead1989}
+T.~Dombre and N.~Read.
+\newblock Nonlinear $\sigma$ models for triangular quantum antiferromagnets.
+\newblock {\em Phys. Rev. B}, 39:6797, 1989.
+
+\bibitem{PradenasTchernyshyov2024}
+Basti{\'a}n Pradenas and Oleg Tchernyshyov.
+\newblock Spin-frame field theory of a three-sublattice antiferromagnet.
+\newblock {\em Phys. Rev. Lett.}, 132:096703, 2024.
+
+\bibitem{MerminHo1976}
+N.~D. Mermin and Tin-Lun Ho.
+\newblock Circulation and angular momentum in the {$A$} phase of superfluid
+  helium-3.
+\newblock {\em Phys. Rev. Lett.}, 36:594, 1976.
+
+\bibitem{companion}
+Changyeon Won.
+\newblock Forced correspondence between skyrmions and {$\mathbb{Z}_2$} vortices
+  across a collinear-to-coplanar transition.
+\newblock (unpublished), 2026.
+
+\bibitem{Osorio2019}
+S.~A. Osorio, M.~B. Sturla, H.~D. Rosales, and D.~C. Cabra.
+\newblock From skyrmions to {$\mathbb{Z}_2$} vortices in distorted chiral
+  antiferromagnets.
+\newblock {\em Phys. Rev. B}, 100:220404(R), 2019.
+
+\bibitem{BelavinPolyakov1975}
+A.~A. Belavin and A.~M. Polyakov.
+\newblock Metastable states of two-dimensional isotropic ferromagnets.
+\newblock {\em JETP Lett.}, 22:245, 1975.
+
+\bibitem{WatanabeMurayama2012}
+Haruki Watanabe and Hitoshi Murayama.
+\newblock Unified description of {Nambu-Goldstone} bosons without {Lorentz}
+  invariance.
+\newblock {\em Phys. Rev. Lett.}, 108:251602, 2012.
+
+\bibitem{Hidaka2013}
+Yoshimasa Hidaka.
+\newblock Counting rule for {Nambu-Goldstone} modes in nonrelativistic systems.
+\newblock {\em Phys. Rev. Lett.}, 110:091601, 2013.
+
+\end{thebibliography}
