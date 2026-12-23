@@ -41,7 +41,8 @@ for i, l in enumerate(txt):
         for l2 in txt[i:i + 6]:
             m2 = re.search(r"G_X/\(-G\^A\) = ([\d.]+)", l2)
             if m2:
-                rows.append((float(m[1]), float(m[3]), float(m[4]) / float(m[3]), float(m2[1])))
+                gv = [float(re.search(r"r_c=5.5: ([+-][\d.]+)", l3)[1]) for l3 in txt[i:i + 11] if "r_c=5.5" in l3][0]
+                rows.append((float(m[1]), float(m[3]), float(m[4]) / float(m[3]), float(m2[1]), gv))
 rows = np.array(rows)
 fig, (a, b) = plt.subplots(1, 2, figsize=(FW, 2.9), layout="constrained")
 gg = np.linspace(0.5, 1.0, 200)
@@ -50,9 +51,10 @@ a.plot(gg, 2 - 1 / gg, color=ORANGE, lw=1.5, ls="--")
 a.text(0.80, 0.30, "skyrmion, $2c-1$", color=BLUE, fontsize=8)
 a.text(0.62, 0.80, "two zeros, $2(1-c)$", color=ORANGE, fontsize=8)
 sel = (rows[:, 1] == 11) & (rows[:, 2] == 5)
-a.plot(rows[sel, 0], rows[sel, 3], "o", ms=4, color=BLUE, mec="white", mew=0.5, label="lattice, $R=11$ (static)")
-a.legend(loc="center right", bbox_to_anchor=(1.0, 0.56))
-a.set(xlabel="coupling ratio $g=J_{BC}/J_{AB}$", ylabel="share of gyro coupling $G/(4\\pi S/A_c)$", xlim=(0.49, 1.01), ylim=(-0.03, 1.08))
+a.plot(rows[sel, 0], rows[sel, 3], "o", ms=4, color=BLUE, mec="white", mew=0.5, label="skyrmion, zeros pinned")
+a.plot(rows[sel, 0], rows[sel, 4] * (2 - 1 / rows[sel, 0]), "s", ms=4, color=ORANGE, mec="white", mew=0.5, label="zeros, solid angle within $5.5a$")
+a.legend(loc="upper right", title="lattice, $R=11$")
+a.set(xlabel="coupling ratio $g=J_{BC}/J_{AB}$", ylabel="share of gyro coupling $G/(4\\pi S/A_c)$", xlim=(0.49, 1.01), ylim=(-0.03, 1.55), yticks=[0, 0.25, 0.5, 0.75, 1.0])
 a.set_title("Shares along the transition")
 dev = rows[:, 3] / (1 / rows[:, 0] - 1) - 1
 for R, mk in ((11, "o"), (16, "s"), (22, "^")):

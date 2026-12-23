@@ -809,3 +809,9 @@ with both formulas to 0.1% at q = 0.05. The resulting change of the gyro shares 
   m_perp = (1/24) Re[e2 . D^3 E] (E = s e, e2 = n x e; stiffness 12 g). On spirals m_perp = -(s/24) q^3 cos(3 phi_q) cos(chi); lattice agrees to 1% (g = 0.53, 0.62, 1.0).
   Sign convention fixed: neighbours of A in B, of B in C and of C in A sit at +delta_k (delta at 0, 120, 240 deg). With my B = Dombre-Read's sublattice 3 this reproduces the sign of their eq. (29).
 - `scripts/draft_figures.py` -> `figures/fig{2,4,5,6}_*_draft.png`: drafts of outline figures 2, 4, 5, 6 from the stored text data.
+
+## Excess of the skyrmion gyro share, 2026-12-23
+`scripts/gyro_share_excess.py` -> `data/defect_dynamics/gyro_share_excess_output.txt`. The static G_X exceeds (2c-1)|G^A| by 0.3-1.1% of |G^A|.
+Splitting sum (c_i - c) q_n by region: 70-90% comes from the canting cores of the two pinned zeros (c -> 1 there, weighted by the skyrmion
+density q_n at the zero), the smooth gradient-induced part is |.| < 0.1% and agrees with (|grad e|^2 - |grad n|^2)/(16g), the rest (0.05-0.24%)
+is the grad-c term. It is a finite-core correction of order (xi_e/R)^2 ln, not a lattice effect.
