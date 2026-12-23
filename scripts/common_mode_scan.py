@@ -8,6 +8,7 @@ inverted for K_w separately: two independent readings of the same number.
 Expected form [estimate]: the zero is a canting vortex with core xi_e = (1/2) sqrt(g/(2g - 1)); its Peierls well is the lattice
 Fourier component of the core, ~ (rho_n/xi_e^2) exp(-kappa xi_e), so lambda xi_e^2/R^2 ~ C exp(-kappa xi_e) and the boundary
 lambda = 1 moves to larger xi_e (closer to the transition) only logarithmically with R.
+environment: CMS_AXIS initial pair axis in deg (default 0; with the edge phase of the ansatz the third-order term has its minimum at 45)
 usage: python3 common_mode_scan.py scan g R [Rd/R=8] [nmodes=4]
        python3 common_mode_scan.py zeros g R w0 [nmodes=10] [Rd/R=8]     localized zero modes near w0 (shift-invert)"""
 import numpy as np, sys
@@ -20,7 +21,10 @@ if mode=="scan":
 else:
     w0=float(sys.argv[4]); nm=int(sys.argv[5]) if len(sys.argv)>5 else 10; k=float(sys.argv[6]) if len(sys.argv)>6 else 8.
 kap=0.005
-ns=setup(g,R,k,kap); eq=equilibrium(ns); fr=frame(ns,eq)
+import os
+ns=setup(g,R,k,kap); eq=equilibrium(ns,axis=np.radians(float(os.environ.get("CMS_AXIS","0")))); fr=frame(ns,eq)   # CMS_AXIS: initial pair axis (deg)
+_z=eq["Z0"][0]-eq["Z0"][1]; _S=eq["S0"]
+print(f"  pair axis {np.degrees(np.arctan2(_z[1],_z[0])):.1f} deg, half-length {np.linalg.norm(_z)/2:.2f}, E = {0.5*np.sum(_S*(ns['D'].Jm@_S))+0.5*kap*eq['dP']**2:.5f}")
 D,GX,Gv,c=ns["D"],ns["GX"],ns["Gv"],ns["c"]; S0,X0,Z0=eq["S0"],eq["X0"],eq["Z0"]
 rho=g*(1-c*c)/np.sqrt(3); rho_B=np.sqrt(np.sqrt(3)/2*c*(c+g)/np.sqrt(3)); RD=k*R-1.5; Kbd=32*np.pi*rho_B*R*R/RD**4
 xi=0.5*np.sqrt(g/(2*g-1)); u0=2*np.pi*rho/R**2; J=np.array([[0,-1.],[1,0]])

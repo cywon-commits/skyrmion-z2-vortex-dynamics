@@ -1,0 +1,20 @@
+# 2026-12-23: common-mode wells with the pair started at 40 deg (trough of the third-order term): CMS_AXIS=40 python3 scripts/common_mode_scan.py scan g 11 8 4
+  pair axis 41.8 deg, half-length 6.98, E = -40679.37315
+RESULT g=0.55 R=11.0 xi_e=1.173 w_c=0.00053 s=+0.669 K_w(share)=0.00142 K_w(freq)=0.00180 lambda(share)=0.496 lambda(freq)=0.628 rho_n=0.05511
+  pair axis 41.4 deg, half-length 6.88, E = -40505.19539
+RESULT g=0.56 R=11.0 xi_e=1.080 w_c=0.00094 s=+0.502 K_w(share)=0.00342 K_w(freq)=0.00419 lambda(share)=1.003 lambda(freq)=1.231 rho_n=0.06557
+  pair axis 41.3 deg, half-length 6.85, E = -40346.90255
+RESULT g=0.57 R=11.0 xi_e=1.009 w_c=0.00139 s=+0.366 K_w(share)=0.00685 K_w(freq)=0.00809 lambda(share)=1.738 lambda(freq)=2.053 rho_n=0.07587
+  pair axis 41.3 deg, half-length 6.85, E = -40203.67390
+RESULT g=0.58 R=11.0 xi_e=0.952 w_c=0.00182 s=+0.261 K_w(share)=0.01245 K_w(freq)=0.01298 lambda(share)=2.787 lambda(freq)=2.906 rho_n=0.08601
+  pair axis 42.1 deg, half-length 6.60, E = -40074.74276
+RESULT g=0.59 R=11.0 xi_e=0.905 w_c=0.00247 s=+0.247 K_w(share)=0.01609 K_w(freq)=0.02395 lambda(share)=3.227 lambda(freq)=4.804 rho_n=0.09600
+  pair axis 42.4 deg, half-length 6.51, E = -39959.39769
+RESULT g=0.6 R=11.0 xi_e=0.866 w_c=0.00297 s=+0.178 K_w(share)=0.02678 K_w(freq)=0.03230 lambda(share)=4.872 lambda(freq)=5.876 rho_n=0.10585
+  pair axis 42.8 deg, half-length 6.42, E = -39766.83410
+RESULT g=0.62 R=11.0 xi_e=0.804 w_c=0.00396 s=+0.113 K_w(share)=0.05418 K_w(freq)=0.04481 lambda(share)=8.337 lambda(freq)=6.895 rho_n=0.12515
+# R = 11 fits over g = 0.54-0.62 (K_w = geometric mean of the two readings; g = 0.54 from the axis-0 run, where the pair turns by itself):
+#   axis 0 (old)        : K_w/rho_n = 146 exp(-7.38 xi_e), rms ln 0.13, lambda = 1 at g*(11) = 0.561
+#   axis ~41-43 (trough): K_w/rho_n = 169 exp(-7.43 xi_e), rms ln 0.05, lambda = 1 at g*(11) = 0.559
+#   K_w/rho_n trough: 0.54: 0.0101, 0.55: 0.0290, 0.56: 0.0577, 0.57: 0.0981, 0.58: 0.1478, 0.59: 0.2045, 0.60: 0.2779, 0.62: 0.3937
+#   K_w/rho_n axis 0:                         0.56: 0.0376, 0.57: 0.0832, 0.58: 0.1413, 0.59: 0.1995, 0.60: 0.2572, 0.62: 0.3557
