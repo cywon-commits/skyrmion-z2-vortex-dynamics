@@ -12,3 +12,11 @@
 - `refs.bib`: 12 entries resolved through Crossref or arXiv; `companion` is a placeholder.
 
 ## v0.1 (2026-12-23) — `draft.md`, prose draft with grade tags
+
+## v1.1-prb-revtex (2026-12-24)
+- Compiled with REVTeX 4.2f (2022/06/05; aps, prb, reprint) and apsrev4-2.bst: 10 pages, 0 overfull boxes, 0 undefined
+  references, 0 BibTeX warnings, all fonts embedded, no Type 3. `main.pdf` is this build.
+- Layout only, no change of text, numbers or figures: Eq. (1) spacing tightened (was 2.3 pt overfull in the PRB column);
+  float placement specifiers removed (REVTeX default); Fig. 1 defined before Sec. I and Fig. 6 before Sec. VI C so that
+  no column float waits behind a two-column float (that had left half-empty columns).
+- Remaining REVTeX warnings: two "float is stuck" notices (floats land on the next page, no gap), hyperref `\\` in title.

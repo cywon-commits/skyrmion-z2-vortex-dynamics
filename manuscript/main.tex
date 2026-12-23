@@ -58,6 +58,16 @@ coupling among composite defects is thus observable in internal-mode frequencies
 
 \maketitle
 
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/fig1_concept.pdf}
+\caption{A skyrmion in the canted phase is a composite whose gyrotropic coupling is shared between the skyrmion and two
+canting vortices. (a)~Skyrmion density of the collinear axis $\vn$ (shading) and the two zeros of the canting field $\ve$
+at the distance $R/\sqrt3$. (b)~Shares of the total coupling $4\pi S|Q|/\Ac$ as a function of $g$, Eq.~\eqref{eq:shares}.
+(c)~Relative mode: free vortices counter-rotate with the skyrmion; when the lattice holds the vortices only the skyrmion
+orbits. Panels (a) and (c) are schematic.}
+\label{fig:concept}
+\end{figure*}
+
 \section{Introduction}
 \label{sec:intro}
 
@@ -104,7 +114,7 @@ Sec.~\ref{sec:disk} treats finite disks, and Sec.~\ref{sec:discussion} discusses
 
 We study classical spins of length $S$ on the triangular lattice with lattice constant $a$,
 \begin{equation}
-H=\sum_{\langle ij\rangle}J_{ij}\,\vS_i\cdot\vS_j ,\qquad J_{AB}=J_{AC}=J>0,\quad J_{BC}=gJ ,
+H=\sum_{\langle ij\rangle}J_{ij}\,\vS_i\cdot\vS_j ,\quad J_{AB}=J_{AC}=J>0,\;\; J_{BC}=gJ ,
 \label{eq:H}
 \end{equation}
 where $A$, $B$, $C$ label the three sublattices and the magnetic cell has area $\Ac=3\sqrt3a^2/2$. We set $J=S=a=1$.
@@ -162,15 +172,6 @@ Appendix~\ref{app:numerics}. The numerical codes were written with the assistanc
 results quoted here were checked against the analytic expressions of Secs.~\ref{sec:symmetry}--\ref{sec:cubic} or against
 independent calculations.
 
-\begin{figure*}[t]
-\includegraphics[width=\textwidth]{figures/fig1_concept.pdf}
-\caption{A skyrmion in the canted phase is a composite whose gyrotropic coupling is shared between the skyrmion and two
-canting vortices. (a)~Skyrmion density of the collinear axis $\vn$ (shading) and the two zeros of the canting field $\ve$
-at the distance $R/\sqrt3$. (b)~Shares of the total coupling $4\pi S|Q|/\Ac$ as a function of $g$, Eq.~\eqref{eq:shares}.
-(c)~Relative mode: free vortices counter-rotate with the skyrmion; when the lattice holds the vortices only the skyrmion
-orbits. Panels (a) and (c) are schematic.}
-\label{fig:concept}
-\end{figure*}
 
 \section{Symmetry: Goldstone modes and the sum rule}
 \label{sec:symmetry}
@@ -191,7 +192,7 @@ type-A mode is the wave of the canting phase; its inertia is the susceptibility 
 velocity vanishes at the transition as $\sqrt{2g-1}$. On uniform disks with a fixed edge the lowest modes of both types
 agree with Eq.~\eqref{eq:goldstone} to better than $1\%$ without any adjustable parameter (Fig.~\ref{fig:goldstone}).
 
-\begin{figure}[t]
+\begin{figure}
 \includegraphics[width=\columnwidth]{figures/fig2_goldstone_modes.pdf}
 \caption{The Goldstone modes of the canted state follow Eq.~\eqref{eq:goldstone} without adjustable parameters.
 (a)~Lowest type-B ($m=0$) and type-A ($m=0,\pm1$) frequencies of uniform disks with a fixed edge against the prediction;
@@ -231,7 +232,7 @@ Because a composite whose vortices are held by the lattice has no steady drift, 
 Eq.~\eqref{eq:shares} is not a Hall angle but the frequencies and amplitude ratios of the internal modes, to which we now
 turn.
 
-\begin{figure}[t]
+\begin{figure}
 \includegraphics[width=\columnwidth]{figures/fig3_sum_rule.pdf}
 \caption{The gyrotropic coupling is shared between the skyrmion and the vortices as $2c-1$ and $2(1-c)$.
 (a)~Lattice measurements for $R=11$: skyrmion share from a static shift of the skyrmion with the vortices held (circles)
@@ -285,7 +286,7 @@ The canting cores that travel with the vortices add a mixed gyrotropic term betw
 preserves the sum rule; we estimate that it changes the frequency by at most $2\%$ and the amplitude ratio by at most
 $3\%$ (Appendix~\ref{app:moments}).
 
-\begin{table}[b]
+\begin{table}
 \caption{Relative mode of the skyrmion against the vortex pair. Lattice normal modes on disks of radius $8R$ compared
 with Eq.~\eqref{eq:rel} evaluated at the measured vortex distance $\rho$. The amplitude ratio (theory, Eq.~\eqref{eq:ratio}, in parentheses) is given where the mode
 is not hybridized with a disk mode.}
@@ -302,7 +303,7 @@ $g$ & $R$ & $\rho/R$ & lattice & theory & $\delta Z/\delta X$\\
 \end{ruledtabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}
 \includegraphics[width=\columnwidth]{figures/fig4_three_body_modes.pdf}
 \caption{With free vortices the relative mode stays at a finite frequency at the transition, whereas the orbit about held
 vortices slows to zero. (a)~$\omega R^2$ from Eqs.~\eqref{eq:omegaX} and \eqref{eq:rel} for vortices at $R/\sqrt3$ (lines),
@@ -362,7 +363,7 @@ $0.007$ of the values of $g$ at which the lattice $\lambda$ crosses unity for $R
 In the continuum limit $a/\xie\to0$ the vortices are always free. The statement that the vortices take over the motion
 at the transition therefore holds for $\xie\gtrsim\xie^*(R)$.
 
-\begin{table}[b]
+\begin{table}
 \caption{Peierls well of a canting vortex and the free-pinned boundary. $\Kw/\rhon$ is the geometric mean of the two
 readings from the common translation mode for $R=11$ with the vortex pair in the trough of the third-order term
 (Sec.~\ref{sec:cubic}); $\lambda$ is Eq.~\eqref{eq:lambda}. The last rows give $g^*$ from Eqs.~\eqref{eq:well} and \eqref{eq:lambda} and the value of $g$ at which the lattice $\lambda$ crosses unity.}
@@ -386,7 +387,7 @@ $g^*$ (lattice) & 0.569 & 0.564 & 0.555\\
 \end{ruledtabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}
 \includegraphics[width=\columnwidth]{figures/fig5_wells_boundary.pdf}
 \caption{The Peierls well of a vortex core falls exponentially with the core size, and its ratio $\lambda$ to the London
 curvature separates free from pinned vortices. (a)~$\Kw/\rhon$ against $\xie$ from the common translation mode; line:
@@ -442,6 +443,17 @@ with pair angle zero, which multiplies the integral by $e^{-3i\alpha}$. Only the
 $\psi+2\alpha$ of the pair angle and the far canting phase $\psi$ can appear, and the second is absent for a conformal
 texture.
 
+\begin{figure*}
+\includegraphics[width=\textwidth]{figures/fig6_cubic_term.pdf}
+\caption{The third-order gradient term locks the orientation of the vortex pair to the canting phase as
+$\cos(\psi-4\alpha)$. (a)~Energy of relaxed states with the edge canting phase held at $\psi$ for three pair angles
+$\alpha$ (symbols) and the fit of Eq.~\eqref{eq:landscape} (lines); $g=0.53$, $R=11$, disk radius $5R$. (b)~Fitted
+landscape; the dashed line is the trough of the first harmonic and the vertical lines mark the cuts of panel (a).
+(c)~Fitted amplitude $A$ against the closed form~\eqref{eq:A}; the line marks equality. (d)~Kernel $|K(b)|$ of
+Eq.~\eqref{eq:A}; the circle marks the measured vortex distance.}
+\label{fig:cubic}
+\end{figure*}
+
 \subsection{Pair-orientation energy}
 
 We hold the canting phase at the edge of the disk at $\psi$ and the vortex pair at the angle $\alpha$ and relax all other
@@ -458,7 +470,7 @@ $A'\approx0.2A$ independent of $g$. The third is the continuum shear coupling
 $\tfrac12\rhon(\ve\cdot\partial\vn)^2$, which vanishes for a conformal texture and grows with $g$. With the edge phase
 fixed the pair experiences a $\cos4\alpha$ landscape of depth $2A$, whose preferred axis is set by $\psi$.
 
-\begin{table}[b]
+\begin{table}
 \caption{Amplitudes of the pair-orientation energy, Eq.~\eqref{eq:landscape}, in units of $10^{-2}J$, from fits to 36
 relaxed states for each parameter set, compared with the closed form~\eqref{eq:A}.}
 \label{tab:cubic}
@@ -474,16 +486,6 @@ $g$ & $R$ & $A$ [Eq.~\eqref{eq:A}] & $A$ (fit) & $A'$ (fit) & $B$ (fit)\\
 \end{ruledtabular}
 \end{table}
 
-\begin{figure*}[t]
-\includegraphics[width=\textwidth]{figures/fig6_cubic_term.pdf}
-\caption{The third-order gradient term locks the orientation of the vortex pair to the canting phase as
-$\cos(\psi-4\alpha)$. (a)~Energy of relaxed states with the edge canting phase held at $\psi$ for three pair angles
-$\alpha$ (symbols) and the fit of Eq.~\eqref{eq:landscape} (lines); $g=0.53$, $R=11$, disk radius $5R$. (b)~Fitted
-landscape; the dashed line is the trough of the first harmonic and the vertical lines mark the cuts of panel (a).
-(c)~Fitted amplitude $A$ against the closed form~\eqref{eq:A}; the line marks equality. (d)~Kernel $|K(b)|$ of
-Eq.~\eqref{eq:A}; the circle marks the measured vortex distance.}
-\label{fig:cubic}
-\end{figure*}
 
 \subsection{Consequences for the dynamics}
 
@@ -503,7 +505,7 @@ the third-order term is independent of the registry and falls as $s\,a/R$. Since
 term grows relative to the London energy toward the transition, and the continuum limit is reached at fixed $s$ with
 $a/R\to0$.
 
-\begin{figure}[t]
+\begin{figure}
 \includegraphics[width=\columnwidth]{figures/fig7_differential_mode.pdf}
 \caption{The differential mode of the vortex pair owes its frequency to the third-order gradient term and, away from the
 transition, to the Peierls wells. Lattice normal modes for $R=11$ (open circles) compared with the three-body model with
