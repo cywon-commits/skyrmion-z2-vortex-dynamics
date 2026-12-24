@@ -1,0 +1,83 @@
+# 2026-12-24: python3 scripts/three_body_wells.py g 11 8 0.005 10   (g = 0.52, 0.54; amplitude ratio of the relative mode)
+g=0.52 R=11.0 Rd=8.0R  rho_n=0.0226 rho_B=0.8440  G_X=4.4647 G_v=0.1860  K_bd=1.83e-04  zeros at 7.69, 7.71 from the flux centre (rho* 6.35); London radial force there -0.00291, -0.00292 (2 pi rho/R = 0.0129)
+  free lattice modes (X flux centre; Z dipole centre of the zeros; Za amplitude centroid; da differential amplitude):
+    w 0.00004  CCW  |X| 0.262  |Z| 0.271  dZ/dX  +1.04+0.01i  (amp  +0.99; dZ/dX_Az  +1.07)  |da| 0.026  res 0.22
+    w 0.00214  CW   |X| 0.003  |Z| 0.047  dZ/dX -13.87+2.16i  (amp -12.28; dZ/dX_Az  -0.15)  |da| 0.002  res 0.35
+    w 0.00332  CW   |X| 0.000  |Z| 0.000  dZ/dX  -0.06+3.68i  (amp +28.02; dZ/dX_Az  -0.31)  |da| 0.027  res 0.90
+    w 0.00494  CCW  |X| 0.000  |Z| 0.002  dZ/dX  -9.86+2.16i  (amp  +9.31; dZ/dX_Az  -4.09)  |da| 0.048  res 0.38
+    w 0.00531  CCW  |X| 0.058  |Z| 0.742  dZ/dX -12.68-0.05i  (amp -11.09; dZ/dX_Az  -8.95)  |da| 0.066  res 0.13
+    w 0.00641  CCW  |X| 0.001  |Z| 0.008  dZ/dX -15.85+1.43i  (amp -130.47; dZ/dX_Az -10.06)  |da| 0.714  res 0.26
+    w 0.00841  CCW  |X| 0.006  |Z| 0.149  dZ/dX +17.36+1.86i  (amp  +7.98; dZ/dX_Az  +1.59)  |da| 0.011  res 0.39
+    w 0.00864  CW   |X| 0.001  |Z| 0.020  dZ/dX -20.85+25.13i  (amp  -4.75; dZ/dX_Az  +1.13)  |da| 0.000  res 0.76
+    w 0.00909  CCW  |X| 0.000  |Z| 0.001  dZ/dX -34.45-19.20i  (amp -646.98; dZ/dX_Az -13.10)  |da| 0.155  res 0.55
+    w 0.01178  CCW  |X| 0.005  |Z| 0.079  dZ/dX  -7.51-9.42i  (amp -11.55; dZ/dX_Az  -0.58)  |da| 0.008  res 0.77
+  wells (units 2 pi rho/R^2 = 0.00118): isotropic K_w = 0.00031 (0.27) from the differential mode 0.00641;  K_r, K_t = -0.00006, +0.00047 (-0.05, +0.40) from common 0.00004 + differential
+  isotropic well from the common mode alone: K_c = 0.00000 (0.00); predicted differential mode 0.00436 (lattice 0.00641)
+  three-body model (X, zeta_1, zeta_2) [w, dZ/dX, differential share]:
+    London only   : 0.00004 +1.01 d0.00;  0.00436 -11.91 d0.71;  0.00538 -11.92 d0.01
+    isotropic K_w : 0.00014 +0.74 d0.00;  0.00641 -15.40 d0.71;  0.00714 -15.09 d0.01
+    K_r, K_t      : 0.00004 +1.12 d0.00;  0.00570 -13.68 d0.01;  0.00641 -13.60 d0.71
+  check, n frozen: model (K_w) 0.00641, 0.00683;  lattice 0.00613, 0.00725
+  full model (X, rotation envelopes J0 + J2(cos, sin), zeta_1, zeta_2), mu = -5.71e-04 (G_X in block 4.3514; flux centre per beta_k: 5.12, 5.12, 2.47, 2.47, 2.47, 2.47):
+   London only:
+    w 0.00005 CCW  dZ/dX  +1.03  (dZ/dX_Az  +1.06)  differential 0.00  R|beta|/2 0.007
+    w 0.00214 CW   dZ/dX -14.66  (dZ/dX_Az  -0.17)  differential 0.00  R|beta|/2 0.764
+    w 0.00436 CCW  dZ/dX -11.43  (dZ/dX_Az  -9.06)  differential 0.71  R|beta|/2 0.000
+    w 0.00530 CCW  dZ/dX -11.35  (dZ/dX_Az  -8.63)  differential 0.01  R|beta|/2 0.018
+    w 0.00851 CW   dZ/dX -15.27  (dZ/dX_Az  +1.69)  differential 0.00  R|beta|/2 0.665
+    w 0.00883 CW   dZ/dX -24.42  (dZ/dX_Az  +1.53)  differential 0.00  R|beta|/2 5.499
+   isotropic K_w:
+    w 0.00015 CCW  dZ/dX  +0.75  (dZ/dX_Az  +0.77)  differential 0.00  R|beta|/2 0.007
+    w 0.00215 CW   dZ/dX  -8.28  (dZ/dX_Az  -0.14)  differential 0.00  R|beta|/2 0.838
+    w 0.00641 CCW  dZ/dX -14.49  (dZ/dX_Az -10.06)  differential 0.71  R|beta|/2 0.000
+    w 0.00697 CCW  dZ/dX -13.98  (dZ/dX_Az  -8.86)  differential 0.02  R|beta|/2 0.039
+    w 0.00861 CCW  dZ/dX -24.68  (dZ/dX_Az  +4.09)  differential 0.01  R|beta|/2 0.340
+    w 0.00883 CCW  dZ/dX -23.93  (dZ/dX_Az  +3.44)  differential 0.00  R|beta|/2 5.497
+   K_c (common mode only):
+    w 0.00005 CCW  dZ/dX  +1.03  (dZ/dX_Az  +1.06)  differential 0.00  R|beta|/2 0.007
+    w 0.00214 CW   dZ/dX -14.66  (dZ/dX_Az  -0.17)  differential 0.00  R|beta|/2 0.764
+    w 0.00436 CCW  dZ/dX -11.43  (dZ/dX_Az  -9.06)  differential 0.71  R|beta|/2 0.000
+    w 0.00530 CCW  dZ/dX -11.35  (dZ/dX_Az  -8.63)  differential 0.01  R|beta|/2 0.018
+    w 0.00851 CW   dZ/dX -15.28  (dZ/dX_Az  +1.69)  differential 0.00  R|beta|/2 0.665
+    w 0.00883 CW   dZ/dX -24.43  (dZ/dX_Az  +1.53)  differential 0.00  R|beta|/2 5.499
+g=0.54 R=11.0 Rd=8.0R  rho_n=0.0445 rho_B=0.8238  G_X=4.1202 G_v=0.3583  K_bd=1.79e-04  zeros at 7.14, 7.15 from the flux centre (rho* 6.35); London radial force there -0.00366, -0.00368 (2 pi rho/R = 0.0254)
+  free lattice modes (X flux centre; Z dipole centre of the zeros; Za amplitude centroid; da differential amplitude):
+    w 0.00022  CCW  |X| 0.263  |Z| 0.226  dZ/dX  +0.86+0.01i  (amp  +1.30; dZ/dX_Az  +0.87)  |da| 0.005  res 0.18
+    w 0.00216  CW   |X| 0.008  |Z| 0.040  dZ/dX  -4.34+0.27i  (amp  -6.33; dZ/dX_Az  -0.12)  |da| 0.001  res 0.31
+    w 0.00351  CCW  |X| 0.000  |Z| 0.001  dZ/dX  -3.22-2.29i  (amp  -2.73; dZ/dX_Az  -0.18)  |da| 0.035  res 0.90
+    w 0.00516  CCW  |X| 0.000  |Z| 0.001  dZ/dX  -6.24-2.30i  (amp  -8.74; dZ/dX_Az  -0.19)  |da| 0.044  res 0.42
+    w 0.00733  CCW  |X| 0.068  |Z| 0.476  dZ/dX  -6.95-0.03i  (amp  -9.71; dZ/dX_Az  -3.82)  |da| 0.015  res 0.11
+    w 0.00840  CCW  |X| 0.001  |Z| 0.005  dZ/dX  -3.48+3.04i  (amp  -5.37; dZ/dX_Az  -1.65)  |da| 0.908  res 0.21
+    w 0.00908  CCW  |X| 0.002  |Z| 0.029  dZ/dX -12.94+0.86i  (amp -11.63; dZ/dX_Az  +2.40)  |da| 0.003  res 0.58
+    w 0.00924  CCW  |X| 0.025  |Z| 0.279  dZ/dX -10.78+0.60i  (amp -13.78; dZ/dX_Az  +6.62)  |da| 0.011  res 0.19
+    w 0.01239  CCW  |X| 0.013  |Z| 0.074  dZ/dX  -4.86-2.93i  (amp  -9.41; dZ/dX_Az  -0.39)  |da| 0.008  res 0.68
+    w 0.01270  CCW  |X| 0.000  |Z| 0.001  dZ/dX  -1.24-1.78i  (amp  -7.80; dZ/dX_Az  -0.20)  |da| 0.096  res 0.53
+  wells (units 2 pi rho/R^2 = 0.00231): isotropic K_w = 0.00121 (0.52) from the differential mode 0.00840;  K_r, K_t = +0.00014, +0.00165 (+0.06, +0.71) from common 0.00022 + differential
+  isotropic well from the common mode alone: K_c = 0.00053 (0.23); predicted differential mode 0.00612 (lattice 0.00840)
+  three-body model (X, zeta_1, zeta_2) [w, dZ/dX, differential share]:
+    London only   : 0.00004 +1.01 d0.00;  0.00403 -5.69 d0.71;  0.00679 -5.72 d0.00
+    isotropic K_w : 0.00038 +0.64 d0.00;  0.00840 -8.95 d0.71;  0.01001 -8.31 d0.00
+    K_r, K_t      : 0.00022 +0.89 d0.00;  0.00827 -7.56 d0.03;  0.00840 -7.53 d0.71
+  check, n frozen: model (K_w) 0.00840, 0.00937;  lattice 0.01036, 0.01129
+  full model (X, rotation envelopes J0 + J2(cos, sin), zeta_1, zeta_2), mu = -1.07e-03 (G_X in block 4.0156; flux centre per beta_k: 5.12, 5.12, 2.47, 2.47, 2.47, 2.47):
+   London only:
+    w 0.00005 CCW  dZ/dX  +1.03  (dZ/dX_Az  +1.06)  differential 0.00  R|beta|/2 0.006
+    w 0.00215 CW   dZ/dX  -7.57  (dZ/dX_Az  -0.18)  differential 0.00  R|beta|/2 0.782
+    w 0.00403 CCW  dZ/dX  -5.48  (dZ/dX_Az  -4.45)  differential 0.71  R|beta|/2 0.000
+    w 0.00648 CCW  dZ/dX  -5.39  (dZ/dX_Az  -3.80)  differential 0.00  R|beta|/2 0.061
+    w 0.00925 CCW  dZ/dX  -7.61  (dZ/dX_Az  +3.56)  differential 0.00  R|beta|/2 0.476
+    w 0.00928 CCW  dZ/dX  -7.57  (dZ/dX_Az  +3.48)  differential 0.00  R|beta|/2 5.416
+   isotropic K_w:
+    w 0.00040 CCW  dZ/dX  +0.64  (dZ/dX_Az  +0.64)  differential 0.00  R|beta|/2 0.007
+    w 0.00217 CW   dZ/dX  -2.53  (dZ/dX_Az  -0.11)  differential 0.00  R|beta|/2 0.960
+    w 0.00840 CCW  dZ/dX  -7.34  (dZ/dX_Az  -2.81)  differential 0.71  R|beta|/2 0.004
+    w 0.00847 CCW  dZ/dX  -7.07  (dZ/dX_Az  -2.48)  differential 0.05  R|beta|/2 0.310
+    w 0.00928 CCW  dZ/dX  -8.37  (dZ/dX_Az  -3.82)  differential 0.00  R|beta|/2 5.499
+    w 0.01048 CCW  dZ/dX  -8.55  (dZ/dX_Az -12.52)  differential 0.00  R|beta|/2 0.099
+   K_c (common mode only):
+    w 0.00024 CCW  dZ/dX  +0.81  (dZ/dX_Az  +0.83)  differential 0.00  R|beta|/2 0.005
+    w 0.00216 CW   dZ/dX  -4.29  (dZ/dX_Az  -0.14)  differential 0.00  R|beta|/2 0.874
+    w 0.00612 CCW  dZ/dX  -6.94  (dZ/dX_Az  -5.07)  differential 0.71  R|beta|/2 0.000
+    w 0.00763 CCW  dZ/dX  -6.33  (dZ/dX_Az  -3.68)  differential 0.00  R|beta|/2 0.114
+    w 0.00928 CCW  dZ/dX  -7.85  (dZ/dX_Az  +5.24)  differential 0.00  R|beta|/2 5.494
+    w 0.00951 CCW  dZ/dX  -7.77  (dZ/dX_Az  +8.17)  differential 0.00  R|beta|/2 0.265

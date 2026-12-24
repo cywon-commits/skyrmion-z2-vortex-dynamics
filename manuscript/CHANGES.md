@@ -20,3 +20,16 @@
   float placement specifiers removed (REVTeX default); Fig. 1 defined before Sec. I and Fig. 6 before Sec. VI C so that
   no column float waits behind a two-column float (that had left half-empty columns).
 - Remaining REVTeX warnings: two "float is stuck" notices (floats land on the next page, no gap), hyperref `\\` in title.
+
+## v1.2 (2026-12-24): items approved by the author
+- Finite disks: Sec. VII moved to Appendix C (label `app:disk`); numerical details are now Appendix D. No change of content.
+- Fig. 2 and Fig. 7 now read their values from the data files (parsing rules in `figures/make_figures.py`). The parsed values
+  equal the ones typed in before, except that Fig. 7 gains one point that is in the file and had been left out
+  (g = 0.56, trough: London + E3 = 0.00745).
+- Fig. 1(a), (c): schematic replaced by the relaxed lattice state and the lattice relative mode at g = 0.53, R = 11
+  (`scripts/fig1_state.py`, `data/defect_dynamics/fig1_state_g0.53_R11.npz`).
+- New calculation: relative mode at g = 0.52 and 0.54 (R = 11, 8R), `three_body_wells_g052_g054_output.txt`.
+  dZ/dX = -12.68 (Eq. (12): -12.00) and -6.95 (-5.75); frequency 5.31 (5.38) and 7.33 (6.79) x 10^-3.
+  Text, Table I and Fig. 4(b) changed accordingly: agreement within 6% holds at g = 0.52, 0.53 (lambda < 0.03);
+  at g = 0.54 (lambda ~ 0.2) the ratio is 21% and the frequency 8% above the prediction.
+- Fig. 6(b) kept as the fitted landscape (caption already says so). Affiliation: postal code removed.

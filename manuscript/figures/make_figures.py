@@ -1,7 +1,6 @@
 """Figures 1-7 of the manuscript at their final size (Physical Review B: single column 3.375 in, double column 7.0 in).
 Vector PDF, Type 42 fonts, one style for all figures.  Usage: python3 manuscript/figures/make_figures.py
-Reads the text data in data/defect_dynamics/.  Figures 3 and 7 use values tabulated from uniform_disk_modes*_output.txt and
-three_body_cubic*_output.txt (see the comments at those figures).
+Reads the text data in data/defect_dynamics/.  All plotted values are read from those files; the parsing rules are in the comments at each figure.
 """
 import os, re, sys
 from pathlib import Path
@@ -9,6 +8,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Circle
 
 try:  # optional styling/check helpers (Claude Science); plain matplotlib otherwise
     exec(open(os.environ["CS_PLUGINS"] + "/claude-science/skills/sci-core-figure-style/kernel.py", "rb").read())
@@ -70,11 +70,51 @@ b.set(xlabel="coupling ratio $g$", ylabel="$G_X$: lattice / $(2c-1)$ $-$ 1  (%)"
 letter(a, "a"); letter(b, "b")
 finish(fig, "fig3_sum_rule.pdf", W1)
 
+
+def tb_blocks(name):
+    """Blocks of a three_body_wells.py output file.  A block starts at a line "g=.. R=.."; the line before it gives the pair axis
+    when the third-order term was included.  Per block: the lattice relative mode (largest |Z| among the lattice modes with
+    Re dZ/dX < 0 and |X| > 0.02), the entries of the three-body "London only" line (relative: differential share < 0.5 and
+    dZ/dX < 0; differential: share > 0.5), and the line "isotropic well from the common mode alone"."""
+    out = []
+    chunks = re.split(r"(?m)^(?=g=[\d.]+ R=)", (DATA / name).read_text())
+    for prev, blk in zip(chunks[:-1], chunks[1:]):
+        m = re.match(r"g=([\d.]+) R=([\d.]+)", blk)
+        ax = re.search(r"pair axis ([-\d.]+) deg", "\n".join(prev.splitlines()[-3:]))
+        zz = re.search(r"zeros at ([\d.]+), ([\d.]+) from the flux centre", blk)
+        lat = [tuple(float(x) for x in t) for t in re.findall(
+            r"w ([\d.]+)\s+C?CW\s+\|X\| ([\d.]+)\s+\|Z\| ([\d.]+)\s+dZ/dX\s+([-+][\d.]+)[-+][\d.]+i", blk)]
+        cand = [t for t in lat if t[3] < 0 and t[1] > 0.02]
+        relm = max(cand, key=lambda t: t[2]) if cand else None
+        lo = re.search(r"London only\s+: ([^\n]*)", blk); dif = lrel = None
+        if lo:
+            ent = [(float(w), float(z), float(d)) for w, z, d in re.findall(r"([\d.]+) ([-+][\d.]+) d([\d.]+)", lo[1])]
+            dif = next((w for w, z, d in ent if d > 0.5), None); lrel = next((w for w, z, d in ent if d < 0.5 and z < 0), None)
+        cm = re.search(r"predicted differential mode ([\d.]+) \(lattice ([\d.]+)\)", blk)
+        out.append(dict(g=float(m[1]), R=float(m[2]), axis=float(ax[1]) if ax else None, dif=dif, london_rel=lrel,
+                        rho=0.5 * (float(zz[1]) + float(zz[2])) if zz else None,
+                        w_rel=relm[0] if relm else None, ratio=relm[3] if relm else None,
+                        well=float(cm[1]) if cm else None, lattice=float(cm[2]) if cm else None))
+    return out
+
+def one(blocks, g, R=11., axis=None):
+    hit = [b for b in blocks if b["g"] == g and b["R"] == R and (axis is None or (b["axis"] is not None and abs(b["axis"] - axis) < 6))]
+    assert len(hit) == 1, (g, R, axis, len(hit)); return hit[0]
+
 # ---------- Fig. 4: relative mode with free zeros ----------
 ft = (DATA / "free_three_body_output.txt").read_text()
 rel = np.array([[float(x) for x in m] for m in re.findall(
     r"g=([\d.]+) R=(\d+): rho_actual ([\d.]+) \(rho\* [\d.]+\)\s+predicted ([\d.]+)\s+lattice ([\d.]+)", ft)])
 rel = rel[rel[:, 0] < 0.6]      # g = 0.60: that lattice mode is a disk mode, the zeros are lattice-held (goldstone doc, sec. 5.5)
+# g = 0.52, 0.54 (R = 11) from the later runs: (g, R, rho, London three-body at the actual distance, lattice)
+tbx = tb_blocks("three_body_wells_g052_g054_output.txt")
+rel = np.vstack([rel, [[b_["g"], b_["R"], b_["rho"], b_["london_rel"], b_["w_rel"]] for b_ in tbx]])
+rel = rel[np.lexsort((rel[:, 0], rel[:, 1]))]
+# amplitude ratio dZ/dX of the lattice relative mode over Eq. (12), -(2c - 1)/(2(1 - c)); only where the mode is not hybridized
+amp = np.array([(b_["g"], b_["ratio"] / (-(1 / b_["g"] - 1) / (2 * (1 - 1 / (2 * b_["g"])))))
+                for b_ in tbx + [one(tb_blocks("three_body_wells_output.txt"), 0.53)]])
+amp = amp[np.argsort(amp[:, 0])]
+print("Fig. 4 frequency ratio", np.round(np.c_[rel[:, :2], rel[:, 4] / rel[:, 3]], 3).tolist(), "amplitude ratio / Eq. (12)", np.round(amp, 3).tolist())
 fig, (a, b) = plt.subplots(2, 1, figsize=(W1 - 0.12, 4.6), layout="constrained")
 gg = np.linspace(0.5, 0.64, 200)
 wrel = 0.398 * gg * (2 * gg + 1) / (1 - gg)
@@ -87,16 +127,17 @@ for R, mfc in ((11, BLUE), (16, "white")):
     a.plot(rel[s, 0], rel[s, 4] * R**2, "o" if R == 11 else "s", ms=4.5, color=BLUE, mfc=mfc, label=f"lattice, relative mode, $R={R}$")
 a.plot([0.60], [0.00296 * 121], "v", ms=5, color=ORANGE, label="lattice, lattice-held vortices")
 a.plot([0.5], [0.796], "D", ms=4, color=DARK, clip_on=False)
-a.annotate("0.796 at the transition", (0.5, 0.796), (0.503, 1.38), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.5, color=GREY))
+a.annotate("0.796 at the transition", (0.5, 0.796), (0.503, 1.50), fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.5, color=GREY))
 a.legend(loc="upper left")
 a.set(xlabel="coupling ratio $g$", ylabel="mode frequency $\\omega R^2/J$", xlim=(0.497, 0.70), ylim=(0, 2.7), xticks=[0.5, 0.52, 0.54, 0.56, 0.58, 0.6, 0.62, 0.64])
 for R, mfc in ((11, DARK), (16, "white")):
     s = rel[:, 1] == R
-    b.plot(rel[s, 0], rel[s, 4] / rel[s, 3], "o" if R == 11 else "s", ms=4.5, color=DARK, mfc=mfc, label=f"$R={R}$")
+    b.plot(rel[s, 0], rel[s, 4] / rel[s, 3], "o" if R == 11 else "s", ms=4.5, color=DARK, mfc=mfc, label=f"frequency, $R={R}$")
+b.plot(amp[:, 0], amp[:, 1], "D", ms=4.5, color=PURPLE, mfc="white", mew=1.0, label="amplitude ratio, $R=11$")
 b.axhline(1, color=GREY, lw=0.6)
-b.legend(loc="upper right")
-b.set(xlabel="coupling ratio $g$", ylabel="lattice / prediction", ylim=(0.9, 1.1), xlim=(0.515, 0.575))
-b.text(0.5585, 1.062, "lower hybrid with\nan $m=2$ disk mode", fontsize=8, color=GREY, ha="right")
+b.legend(loc="upper left")
+b.set(xlabel="coupling ratio $g$", ylabel="lattice / prediction", ylim=(0.88, 1.45), xlim=(0.512, 0.568))
+b.text(0.5665, 0.905, "lower hybrid with\nan $m=2$ disk mode", fontsize=8, color=GREY, ha="right")
 letter(a, "a"); letter(b, "b")
 finish(fig, "fig4_three_body_modes.pdf", W1)
 
@@ -185,11 +226,32 @@ for ax, l in ((a, "a"), (mp, "b"), (b, "c"), (c, "d")):
     letter(ax, l)
 finish(fig, "fig6_cubic_term.pdf", W2)
 
-# ---------- Fig. 3: Goldstone modes of uniform disks (values of uniform_disk_modes*_output.txt as tabulated in the project notes) ----------
-# g, Rd, B m=0 lattice, prediction, A m=0 lattice, prediction, A m=+-1 lattice, prediction
-UD = [(0.60, 33, 0.01746, 0.01755, 0.05393, 0.05371, 0.0859, 0.0856), (0.60, 55, 0.00609, 0.00609, 0.03169, 0.03163, 0.05048, 0.05039),
-      (0.60, 88, 0.00233, 0.00233, None, None, None, None), (0.56, 55, 0.00539, 0.00538, 0.02410, 0.02405, 0.03841, 0.03832),
-      (0.53, 55, 0.00494, 0.00493, 0.01681, 0.01676, 0.02681, 0.02671)]
+# ---------- Fig. 2: Goldstone modes of uniform disks, read from uniform_disk_modes*_output.txt ----------
+# Each block "uniform g=.. Rd=.." lists the lattice modes in ascending order.  Lattice values: type B, m = 0 is the lowest mode;
+# the type-A modes are those with "A weight 0.00" (no A-sublattice motion): the lowest is m = 0, the next one m = +-1.
+# Predictions: type B from the block's line for R_D = Rd - 1.5; type A is c_A j_{m,1}/R_D with c_A = (3/sqrt 2) g s
+# (the block's own "type-A" line, where present, is checked against this).
+from scipy.special import jn_zeros
+def uniform_blocks(name):
+    out = {}
+    for blk in re.split(r"(?m)^(?=uniform g=)", (DATA / name).read_text()):
+        m = re.match(r"uniform g=([\d.]+) Rd=([\d.]+)", blk)
+        if m:
+            out[(float(m[1]), float(m[2]))] = blk
+    return out
+ubl = uniform_blocks("uniform_disk_modes_output.txt"); ubl.update(uniform_blocks("uniform_disk_modes_typeA_output.txt"))
+UD = []
+for (g_, Rd_), blk in sorted(ubl.items()):
+    RD = Rd_ - 1.5
+    modes_ = [(float(w), float(aw)) for w, aw in re.findall(r"omega ([\d.]+)\s+m [+-]\d+\s+tilt sense \w+\s+A weight ([\d.]+)", blk)]
+    predB = float(re.search(rf"type-B prediction, R_D={RD:.1f}: m=0: ([\d.]+)", blk)[1])
+    cA = 3 / np.sqrt(2) * g_ * np.sqrt(1 - 1 / (4 * g_ * g_)); pA = [cA * jn_zeros(m_, 1)[0] / RD for m_ in (0, 1)]
+    chk = re.search(rf"type-A:.*R_D={RD:.1f}: m=0: ([\d.]+)\s+m=1: ([\d.]+)", blk)
+    if chk:
+        assert abs(float(chk[1]) - pA[0]) < 1e-5 and abs(float(chk[2]) - pA[1]) < 1e-5, (g_, Rd_)
+    tA = [w for w, aw in modes_ if aw == 0.0]
+    UD.append((g_, Rd_, modes_[0][0], predB, tA[0] if tA else None, pA[0] if tA else None,
+               tA[1] if len(tA) > 1 else None, pA[1] if len(tA) > 1 else None))
 fig, (a, b) = plt.subplots(2, 1, figsize=(W1 - 0.12, 4.6), layout="constrained")
 sets = (("type B, $m=0$", 2, "o", DARK), ("type A, $m=0$", 4, "s", TEAL), ("type A, $m=\\pm1$", 6, "^", PURPLE))
 for lab, i, mk, col in sets:
@@ -204,10 +266,16 @@ b.set(xlabel="coupling ratio $g$ (symbols offset for clarity)", ylabel="lattice 
 letter(a, "a"); letter(b, "b")
 finish(fig, "fig2_goldstone_modes.pdf", W1)
 
-# ---------- Fig. 7: differential mode of the pair (three_body_cubic*_output.txt as tabulated in the project notes) ----------
-# label, lattice, London only, London + E3, + isotropic well read from the common mode
-DM = [("0.53\ntrough", 0.00699, 0.00422, 0.00805, 0.00822), ("0.55\ntrough", 0.01092, None, 0.00768, 0.01190),
-      ("0.56\nlattice axis", 0.00836, 0.00213, None, 0.00670), ("0.56\ntrough", 0.01425, None, None, 0.01562)]
+# ---------- Fig. 7: differential mode of the pair, read from three_body_wells_output.txt and three_body_cubic*_output.txt ----------
+#   lattice, "+ well": the line "isotropic well from the common mode alone: ... predicted differential mode P (lattice L)";
+#   "London + E3": the entry with differential share > 0.5 of the "London only" line of the runs with TBW_E3=1 (absent when the
+#                  model has no stable differential mode);  "London only": the same entry of the runs without the term.
+tb0 = tb_blocks("three_body_wells_output.txt"); tb3 = tb_blocks("three_body_cubic_output.txt"); tb56 = tb_blocks("three_body_cubic_g056_output.txt")
+DM = []
+for lab, b3, b0 in (("0.53\ntrough", one(tb3, 0.53), one(tb0, 0.53)), ("0.55\ntrough", one(tb3, 0.55), None),
+                    ("0.56\nlattice axis", one(tb56, 0.56, axis=0.), one(tb0, 0.56)), ("0.56\ntrough", one(tb56, 0.56, axis=41.4), None)):
+    DM.append((lab, b3["lattice"], b0["dif"] if b0 else None, b3["dif"], b3["well"]))
+    print("Fig. 7", lab.replace("\n", " "), DM[-1][1:], "pair axis", b3["axis"])
 fig, a = plt.subplots(figsize=(W1 - 0.12, 2.7), layout="constrained")
 xs = np.arange(len(DM))
 ser = (("lattice", 1, "o", DARK, 0), ("London only", 2, "v", GREY, -0.18), ("London + $E_3$", 3, "s", TEAL, 0.0), ("London + $E_3$ + well", 4, "D", PURPLE, 0.18))
@@ -220,38 +288,51 @@ a.legend(loc="upper left", ncols=2)
 a.margins(0.04)
 finish(fig, "fig7_differential_mode.pdf", W1)
 
-# ---------- Fig. 1: concept ----------
-from matplotlib.patches import Circle, FancyArrowPatch, Arc
-fig, (a, b, c) = plt.subplots(1, 3, figsize=(W2 - 0.12, 2.5), layout="constrained", gridspec_kw=dict(width_ratios=[1, 1.15, 1]))
+# ---------- Fig. 1: the composite on the lattice (fig1_state_g0.53_R11.npz, written by scripts/fig1_state.py) ----------
+# (a) relaxed lattice state: shading (1 - n_z)/2 on the A sites, contours of the canting amplitude (B, C sites) and the in-plane
+#     components of the canting vector on a subsample of B sites; (c) orbits Re[q e^{i w t}] of the flux centre X and of the two
+#     vortices (amplitude centroids) in the lattice relative mode, all enlarged by the same factor.
+import matplotlib.tri as mtri
+from matplotlib.colors import LinearSegmentedColormap
+st = np.load(DATA / "fig1_state_g0.53_R11.npz")
+pos, sub, nvec, evec, ampl = st["pos"], st["sub"], st["n"], st["evec"], st["amp"]
+Rs, gs_, Zs = float(st["R"]), float(st["g"]), st["Z0"]
+L = 1.3 * Rs
+fig, (a, b, c) = plt.subplots(1, 3, figsize=(W2 - 0.12, 2.75), layout="constrained", gridspec_kw=dict(width_ratios=[1, 1, 1], wspace=0.08))
+b.set_box_aspect(1)
+blues = LinearSegmentedColormap.from_list("b", ["white", "#9fc2e6", BLUE])
+A_ = sub == 0; BC_ = ~A_
+triBC = mtri.Triangulation(pos[BC_, 0], pos[BC_, 1])
 for ax in (a, c):
-    ax.set_aspect("equal"); ax.set_xlim(-1.75, 1.75); ax.set_ylim(-1.75, 1.75); set_frame(ax, "none"); ax.set_xticks([]); ax.set_yticks([])
-rr = np.linspace(0, 1.7, 200); xx, yy = np.meshgrid(np.linspace(-1.75, 1.75, 300), np.linspace(-1.75, 1.75, 300))
-q = 1 / (1 + xx**2 + yy**2)**2
-for ax in (a, c):
-    ax.imshow(q, extent=(-1.75, 1.75, -1.75, 1.75), cmap="Blues", vmin=0, vmax=1.6, origin="lower", zorder=0)
-b0 = 1 / np.sqrt(3)
-for sx in (1, -1):
-    a.add_patch(Circle((sx * b0, 0), 0.09, fc=ORANGE, ec="white", lw=0.6, zorder=3))
-a.plot([0], [0], "+", color=DARK, ms=7, mew=1.2)
-a.annotate("skyrmion of $\\mathbf{n}$\nshare $2c-1$", (0.05, 0.08), (-1.65, 1.15), fontsize=8, color=BLUE, arrowprops=dict(arrowstyle="-", lw=0.5, color=BLUE))
-a.annotate("vortices of the canting $\\mathbf{e}$\nshare $1-c$ each", (b0, -0.09), (-0.6, -1.6), fontsize=8, color=ORANGE, arrowprops=dict(arrowstyle="-", lw=0.5, color=ORANGE))
-a.plot([0, b0], [0.42, 0.42], color=DARK, lw=0.6); a.text(b0 / 2, 0.47, "$R/\\sqrt{3}$", fontsize=7, ha="center")
+    ax.set_aspect("equal"); ax.set_xlim(-L, L); ax.set_ylim(-L, L); set_frame(ax, "none"); ax.set_xticks([]); ax.set_yticks([])
+    ax.tripcolor(mtri.Triangulation(pos[A_, 0], pos[A_, 1]), (1 - nvec[A_, 2]) / 2, cmap=blues, vmin=0, vmax=1.25, shading="gouraud", rasterized=True, zorder=0)
+a.tricontourf(triBC, ampl[BC_], levels=[0, 0.5], colors=[ORANGE], zorder=3)
+a.tricontour(triBC, ampl[BC_], levels=[0.8], colors=ORANGE, linewidths=0.7, zorder=3)
+Bs = np.where((sub == 1) & (np.abs(pos[:, 0]) < L) & (np.abs(pos[:, 1]) < L))[0]
+key = np.round(pos[Bs] / 1.9).astype(int); _, first = np.unique(key, axis=0, return_index=True); Bq = Bs[first]
+a.quiver(pos[Bq, 0], pos[Bq, 1], evec[Bq, 0], evec[Bq, 1], color=DARK, pivot="mid", scale=19, width=0.005, headwidth=3.4, headlength=3.8, alpha=0.7, zorder=2)
+a.plot([0], [0], "+", color="white", ms=7, mew=1.2, zorder=4)
+a.text(0.0, 1.02, "skyrmion of $\\mathbf{n}$ (shading): share $2c-1$", transform=a.transAxes, fontsize=8, color=BLUE, va="bottom")
+a.text(0.0, -0.02, "vortices of the canting $\\mathbf{e}$ (cores,\narrows): share $1-c$ each", transform=a.transAxes, fontsize=8, color=ORANGE, va="top")
+a.plot([0.2 * Rs, 1.2 * Rs], [-1.2 * Rs, -1.2 * Rs], color=DARK, lw=1.0, solid_capstyle="butt"); a.text(0.7 * Rs, -1.17 * Rs, "$R$", fontsize=7, ha="center", va="bottom")
 gg = np.linspace(0.5, 1.0, 200)
 b.fill_between(gg, 0, 1 / gg - 1, color=BLUE, alpha=0.85, lw=0)
 b.fill_between(gg, 1 / gg - 1, 1, color=ORANGE, alpha=0.85, lw=0)
 b.text(0.53, 0.38, "skyrmion\n$2c-1$", color="white", fontsize=8)
-b.text(0.80, 0.62, "two vortices\n$2(1-c)$", color="white", fontsize=8)
+b.text(0.70, 0.62, "two vortices\n$2(1-c)$", color="white", fontsize=8)
 b.set(xlabel="coupling ratio $g$", ylabel="share of $4\\pi S|Q|/A_c$", xlim=(0.5, 1.0), ylim=(0, 1), xticks=[0.5, 0.75, 1.0], yticks=[0, 0.5, 1])
 b.text(0.5, 1.03, "collinear", fontsize=7, ha="left"); b.text(1.0, 1.03, "120° state", fontsize=7, ha="right")
-th = np.linspace(0, 2 * np.pi, 200)
-c.plot(0.16 * np.cos(th), 0.16 * np.sin(th), color=BLUE, lw=1.2)
-for sx in (1, -1):
-    c.plot(sx * b0 + 0.42 * np.cos(th), 0.42 * np.sin(th), color=ORANGE, lw=1.2)
-    c.add_patch(Circle((sx * b0 + 0.42, 0), 0.07, fc=ORANGE, ec="white", lw=0.6, zorder=3))
-c.add_patch(Circle((-0.16, 0), 0.07, fc=BLUE, ec="white", lw=0.6, zorder=3))
-c.text(0, 1.45, "free vortices ($\\lambda\\ll1$): counter-motion,", fontsize=8, ha="center")
-c.text(0, 1.18, "$\\delta Z/\\delta X=-G_X/2G_v$", fontsize=8, ha="center")
-c.text(0, -1.3, "held vortices ($\\lambda\\gg1$): only the", fontsize=8, ha="center", color=DARK)
-c.text(0, -1.57, "skyrmion orbits, $\\omega_X\\to0$", fontsize=8, ha="center", color=DARK)
-letter(a, "a"); letter(b, "b"); letter(c, "c")
+ph = np.linspace(0, 2 * np.pi, 241); eph = np.exp(1j * ph)
+orb = lambda q: np.real(np.outer(eph, q))                         # (len(ph), 2): Re[q e^{i w t}]
+zmax = max(np.abs(orb(st["z1"])).max(), np.abs(orb(st["z2"])).max()); sc = 5.0
+for q, cen, col in ((st["X"], np.zeros(2), BLUE), (st["z1"], Zs[0], ORANGE), (st["z2"], Zs[1], ORANGE)):
+    o = cen + sc * orb(q)
+    c.plot(o[:, 0], o[:, 1], color="white", lw=2.4, zorder=3); c.plot(o[:, 0], o[:, 1], color=col, lw=1.2, zorder=4)
+    c.add_patch(Circle(o[0], 0.035 * Rs, fc=col, ec="white", lw=0.6, zorder=6))
+    c.annotate("", o[22], o[14], arrowprops=dict(arrowstyle="-|>", lw=0, color=col, mutation_scale=7), zorder=5)
+rmeas = (np.vdot(st["X"], st["Z"]) / np.vdot(st["X"], st["X"])).real
+c.text(0.0, 1.02, "relative mode on the lattice, $g=%.2f$" % gs_, transform=c.transAxes, fontsize=8, va="bottom")
+c.text(0.0, -0.02, "$\\delta Z/\\delta X=%.2f$ (lattice)\n$-G_X/2G_v=%.2f$" % (rmeas, -(1 / gs_ - 1) / (2 * (1 - 1 / (2 * gs_)))), transform=c.transAxes, fontsize=8, va="top")
+print("Fig. 1(c): omega", float(st["omega"]), "dZ/dX", round(rmeas, 2), "orbit enlargement", round(sc, 1))
+letter(a, "a", dx=-0.2); letter(b, "b", dx=-0.4); letter(c, "c", dx=-0.2)
 finish(fig, "fig1_concept.pdf", W2)

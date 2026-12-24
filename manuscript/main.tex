@@ -37,7 +37,7 @@
 
 \author{Changyeon Won}
 \email{cywon@khu.ac.kr}
-\affiliation{Department of Physics, Kyung Hee University, Seoul 02447, Republic of Korea}
+\affiliation{Department of Physics, Kyung Hee University, Seoul, Republic of Korea}
 
 \date{\today}
 
@@ -61,10 +61,13 @@ coupling among composite defects is thus observable in internal-mode frequencies
 \begin{figure*}
 \includegraphics[width=\textwidth]{figures/fig1_concept.pdf}
 \caption{A skyrmion in the canted phase is a composite whose gyrotropic coupling is shared between the skyrmion and two
-canting vortices. (a)~Skyrmion density of the collinear axis $\vn$ (shading) and the two zeros of the canting field $\ve$
-at the distance $R/\sqrt3$. (b)~Shares of the total coupling $4\pi S|Q|/\Ac$ as a function of $g$, Eq.~\eqref{eq:shares}.
-(c)~Relative mode: free vortices counter-rotate with the skyrmion; when the lattice holds the vortices only the skyrmion
-orbits. Panels (a) and (c) are schematic.}
+canting vortices. (a)~Relaxed lattice state at $g=0.53$ and $R=11$: $(1-n_z)/2$ of the collinear axis $\vn$ (shading), the cores of the two
+canting vortices (filled where the canting amplitude is below half its bulk value; line: 0.8), and the in-plane
+components of the canting vector $\ve$ on a subset of the $B$ sites (arrows). The cross marks the skyrmion center.
+(b)~Shares of the total coupling $4\pi S|Q|/\Ac$ as a function of $g$, Eq.~\eqref{eq:shares}.
+(c)~Orbits of the skyrmion center (blue) and of the two vortices (orange) in the relative mode of the same lattice state,
+drawn with one common amplitude: the vortices move opposite to the skyrmion, with $\delta Z/\delta X=-8.25$ against
+$-7.83$ from Eq.~\eqref{eq:ratio}. Disk radius $8R$.}
 \label{fig:concept}
 \end{figure*}
 
@@ -105,7 +108,7 @@ logarithmically with $R$ (Sec.~\ref{sec:wells}). The leading registry-independen
 gradient term of the exchange energy, known for the $120^\circ$ state since Dombre and Read~\cite{DombreRead1989}; we
 extend it to the canted phase, evaluate it in closed form on the skyrmion, and show that it fixes the orientation and the
 differential mode of the vortex pair (Sec.~\ref{sec:cubic}). Section~\ref{sec:model} defines the model and the methods,
-Sec.~\ref{sec:disk} treats finite disks, and Sec.~\ref{sec:discussion} discusses the range of validity.
+Sec.~\ref{sec:discussion} discusses the range of validity, and Appendix~\ref{app:disk} treats finite disks.
 
 \section{Model, continuum description, and methods}
 \label{sec:model}
@@ -155,7 +158,8 @@ $\xie\to0$ the energy of two vortices at $\bm\zeta_{1,2}$ and a skyrmion centere
 E_L=2\pi\rhon\sum_{k=1,2}\ln\!\left(|\bm\zeta_k-\mathbf X|^2+R^2\right)-2\pi\rhon\ln|\bm\zeta_1-\bm\zeta_2| ,
 \label{eq:london}
 \end{equation}
-which is minimal for vortices opposite each other at the distance $\rho^*=R/\sqrt3$ from the center [Fig.~\ref{fig:concept}(a)].
+which is minimal for vortices opposite each other at the
+distance $\rho^*=R/\sqrt3$ from the center. In the relaxed lattice state of Fig.~\ref{fig:concept}(a) they sit at $0.67R$.
 
 \subsection{Numerical methods}
 \label{sec:methods}
@@ -163,7 +167,7 @@ which is minimal for vortices opposite each other at the distance $\rho^*=R/\sqr
 Lattice results are obtained on disks of radius $R_D=5R$ to $12R$ cut from the triangular lattice, with the outermost
 ring of spins held fixed or, where stated, with only its collinear axis fixed. An isolated skyrmion is not stable in the
 model~\eqref{eq:H}; its size is held by a quadratic constraint on the flux of $\vn$, and the associated multiplier is
-included in the model calculations where it matters (Sec.~\ref{sec:disk}). Equilibria are found by quasi-Newton
+included in the model calculations where it matters (Appendix~\ref{app:disk}). Equilibria are found by quasi-Newton
 minimization to a maximal torque of order $10^{-6}$ or below. Normal modes are computed from the linearized Landau-Lifshitz equation
 about the equilibrium and were checked against time integration. The position of a vortex is read from the far field of
 the canting phase and the position of the skyrmion from the center of its flux, the coordinates conjugate to the
@@ -278,9 +282,13 @@ Near the transition $G_{\mathrm{red}}\to2\Gv\propto s^2$ cancels $\rhon\propto s
 with the small gyrotropic coupling takes over the motion, and the mode does not soften
 [Fig.~\ref{fig:threebody}(a)]. The amplitude ratio~\eqref{eq:ratio} is the direct signature of the shares.
 
-On the lattice the relative mode at $g=0.53$ agrees with Eq.~\eqref{eq:rel}, evaluated at the measured vortex distance,
-within $2\%$ in frequency and $6\%$ in amplitude ratio [Fig.~\ref{fig:threebody}(b), Table~\ref{tab:rel}]. At $g=0.56$ the
-relative motion hybridizes with a disk mode of the same symmetry (Sec.~\ref{sec:disk}) and the lower branch lies within
+On the lattice the relative mode at $g=0.52$ and $0.53$, where the lattice does not yet hold the vortices
+($\lambda<0.03$, Sec.~\ref{sec:wells}), agrees with Eq.~\eqref{eq:rel}, evaluated at the measured vortex distance,
+within $2\%$ in frequency and with Eq.~\eqref{eq:ratio} within $6\%$ in amplitude ratio
+[Fig.~\ref{fig:threebody}(b), Table~\ref{tab:rel}]. At $g=0.54$, where $\lambda\approx0.2$, the frequency is $8\%$
+and the amplitude ratio $21\%$ above the prediction; a well of that size on each vortex shifts both in this direction
+in the three-body model. At $g=0.56$ the
+relative motion hybridizes with a disk mode of the same symmetry (Appendix~\ref{app:disk}) and the lower branch lies within
 $5\%$ of the prediction. At $g=0.60$ the vortices are held by the lattice and the skyrmion orbits them at $0.82\,\omega_X$.
 The canting cores that travel with the vortices add a mixed gyrotropic term between $\mathbf X$ and $\bm\zeta_k$ that
 preserves the sum rule; we estimate that it changes the frequency by at most $2\%$ and the amplitude ratio by at most
@@ -296,7 +304,9 @@ is not hybridized with a disk mode.}
  & & & \multicolumn{2}{c}{$\omega$ ($10^{-3}J$)} & \\
 $g$ & $R$ & $\rho/R$ & lattice & theory & $\delta Z/\delta X$\\
 \hline
+0.52 & 11 & 0.700 & 5.31 & 5.38 & $-12.68$ ($-12.00$)\\
 0.53 & 11 & 0.670 & 6.05 & 6.13 & $-8.25$ ($-7.83$)\\
+0.54 & 11 & 0.650 & 7.33 & 6.79 & $-6.95$ ($-5.75$)\\
 0.56 & 11 & 0.591 & 8.98 & 8.61 & \\
 0.56 & 16 & 0.581 & 4.36 & 4.16 & \\
 \end{tabular}
@@ -308,8 +318,9 @@ $g$ & $R$ & $\rho/R$ & lattice & theory & $\delta Z/\delta X$\\
 \caption{With free vortices the relative mode stays at a finite frequency at the transition, whereas the orbit about held
 vortices slows to zero. (a)~$\omega R^2$ from Eqs.~\eqref{eq:omegaX} and \eqref{eq:rel} for vortices at $R/\sqrt3$ (lines),
 lattice relative modes (circles, squares), and the orbit about lattice-held vortices at $g=0.60$ (triangle).
-(b)~Lattice frequency divided by Eq.~\eqref{eq:rel} at the measured vortex distance; at $g=0.56$ the mode is the lower
-hybrid with an $m=2$ disk mode. Disk radius $8R$.}
+(b)~Lattice frequency divided by Eq.~\eqref{eq:rel} at the measured vortex distance (circles, squares) and lattice
+amplitude ratio divided by Eq.~\eqref{eq:ratio} (diamonds, $R=11$); at $g=0.56$ the mode is the lower hybrid with an
+$m=2$ disk mode. Disk radius $8R$.}
 \label{fig:threebody}
 \end{figure}
 
@@ -514,23 +525,6 @@ mode added. At $g=0.56$ the pair is either along a lattice axis or in the trough
 \label{fig:diff}
 \end{figure}
 
-\section{Finite disks}
-\label{sec:disk}
-
-On a disk with a fixed edge the orbit of the skyrmion mixes with the type-B rotation of the disk, because a global spin
-rotation of the Belavin-Polyakov texture is a M\"obius map that also shifts its center. With held vortices, two
-coordinates suffice, the skyrmion position and a rotation $\beta$ with the radial envelope $J_0$. Their frequencies obey
-\begin{equation}
-(1+\eta)\,\omega^2-(\omega_{X0}-\omega_{\beta0})\,\omega-\omega_{X0}\,\omega_{\beta0}=0,\qquad \eta=\frac{C^2}{\GX G_\beta} ,
-\label{eq:twomode}
-\end{equation}
-where $\omega_{X0}$ and $\omega_{\beta0}$ are the uncoupled frequencies and $C$ is the mixed gyrotropic coefficient. The
-edge holds the tail of the texture and adds the stiffness $K_{\mathrm{bd}}=32\pi\rho_BR^2/R_D^4$ with
-$\rho_B=\sqrt{\rho_e\rho_\nu}$ to the skyrmion coordinate. Both modes agree with the lattice within $15\%$ for
-$R_D/R\ge4$. The symmetry of the state, a rotation by $\pi$ in space combined with a spin rotation by $\pi$, allows the
-envelopes with $m=0$ and $m=2$ to mix with the skyrmion coordinate and forbids $m=\pm1$; this is the origin of the
-hybridization at $g=0.56$ in Fig.~\ref{fig:threebody}(b).
-
 \section{Discussion}
 \label{sec:discussion}
 
@@ -550,7 +544,8 @@ $\lambda$.
 \textit{Range of validity.} The lattice results cover $g=0.52$ to $0.62$, $R=8$ to $16$ with some results at $R=22$, and
 disks of radius $5R$ to $12R$. Within this range the vortices are free for $g<g^*(R)$ and locked for $g\gtrsim0.57$ to
 $0.60$; statements about the $120^\circ$ state at these radii are extrapolations of the sum rule, not of the dynamics. The
-amplitude ratio was verified at one parameter set, $g=0.53$ and $R=11$, where the relative mode is not hybridized. Two
+amplitude ratio was verified at $g=0.52$ and $0.53$ for $R=11$, where the vortices are free and the relative mode is
+not hybridized; at $g=0.54$ it already exceeds the prediction by $21\%$. Two
 quantities are not reproduced quantitatively by the model: the amplitude ratio of the upper hybrid mode at $g=0.56$, and
 the full outward shift of the vortices. Damping and driving are not included.
 
@@ -622,6 +617,23 @@ the cores, and the smooth part agrees with $\delta c$ above. When the cores move
 $\mathbf X$ and $\bm\zeta_k$ whose antisymmetric part cancels the excess under a common translation, so that
 Eq.~\eqref{eq:total} is preserved. We have not measured this block directly.
 
+\section{Finite disks}
+\label{app:disk}
+
+On a disk with a fixed edge the orbit of the skyrmion mixes with the type-B rotation of the disk, because a global spin
+rotation of the Belavin-Polyakov texture is a M\"obius map that also shifts its center. With held vortices, two
+coordinates suffice, the skyrmion position and a rotation $\beta$ with the radial envelope $J_0$. Their frequencies obey
+\begin{equation}
+(1+\eta)\,\omega^2-(\omega_{X0}-\omega_{\beta0})\,\omega-\omega_{X0}\,\omega_{\beta0}=0,\qquad \eta=\frac{C^2}{\GX G_\beta} ,
+\label{eq:twomode}
+\end{equation}
+where $\omega_{X0}$ and $\omega_{\beta0}$ are the uncoupled frequencies and $C$ is the mixed gyrotropic coefficient. The
+edge holds the tail of the texture and adds the stiffness $K_{\mathrm{bd}}=32\pi\rho_BR^2/R_D^4$ with
+$\rho_B=\sqrt{\rho_e\rho_\nu}$ to the skyrmion coordinate. Both modes agree with the lattice within $15\%$ for
+$R_D/R\ge4$. The symmetry of the state, a rotation by $\pi$ in space combined with a spin rotation by $\pi$, allows the
+envelopes with $m=0$ and $m=2$ to mix with the skyrmion coordinate and forbids $m=\pm1$; this is the origin of the
+hybridization at $g=0.56$ in Fig.~\ref{fig:threebody}(b).
+
 \section{Numerical details}
 \label{app:numerics}
 
@@ -629,7 +641,7 @@ Disks contain $1.1\times10^4$ to $6.3\times10^4$ spins. Vortices are held, where
 spins nearest to the target position along the local $\vn$ or by a Gaussian field along $\vn$ of width $a$; the
 pair-orientation energy is independent of the choice. The edge canting phase is imposed on the outermost ring. Normal
 modes are obtained by sparse diagonalization of the linearized equations. The well $\Kw$ is obtained by inverting the
-three-body model, including the edge stiffness of Sec.~\ref{sec:disk}, for the measured vortex share and frequency of the
+three-body model, including the edge stiffness of Appendix~\ref{app:disk}, for the measured vortex share and frequency of the
 common mode. The fitted core width of relaxed vortices is $0.90\,\xie$ at $g=0.53$ and $0.79\,\xie$ at $g=0.62$; the
 continuum canting equation accounts for $1.5\%$ to $5.5\%$ of the narrowing.
 

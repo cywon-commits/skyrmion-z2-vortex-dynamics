@@ -829,3 +829,15 @@ is left out: it is a disk mode, not the relative mode.
 ## Draft v0.1 and Figs. 1, 3, 7 (2026-12-23)
 Decided: a paper of its own, with the third-order gradient term as one section. `manuscript/draft.md` v0.1; draft figures 1-7 in `figures/`
 (Fig. 1 is a schematic; Figs. 3 and 7 use the values tabulated in the notes). References: Watanabe-Murayama, Hidaka, Thiele DOIs resolved.
+
+## 원고 승인 항목 반영 (2026-12-24, `scripts/fig1_state.py`, `manuscript/figures/make_figures.py`)
+- **진폭 비 추가 계산** (`three_body_wells_g052_g054_output.txt`; `python3 scripts/three_body_wells.py g 11 8 0.005 10`):
+  | g (R = 11, 8R) | ρ/R | 격자 ω (10⁻³) | London 3체 ω | 격자 δZ/δX | −G_X/2G_v | λ (공통 모드) |
+  |---|---|---|---|---|---|---|
+  | 0.52 | 0.700 | 5.31 | 5.38 | −12.68 | −12.00 | 0.00 |
+  | 0.53 | 0.670 | 6.05 | 6.13 | −8.25 | −7.83 | 0.03 |
+  | 0.54 | 0.650 | 7.33 | 6.79 | −6.95 | −5.75 | 0.17–0.23 |
+  영점이 자유로운 g = 0.52, 0.53에서 진폭 비는 6% 안, 진동수는 2% 안. g = 0.54에서는 우물이 들어와 진폭 비가 21%, 진동수가 8% 크다(우물을 넣은 3체 모형도 같은 방향: −7.6…−9.0).
+- **Fig. 1의 격자 상태** (`fig1_state_g0.53_R11.npz`, `fig1_state_output.txt`): g = 0.53, R = 11, 8R의 완화 상태(영점 (5.39, 5.09), (−5.32, −5.05); 쌍 축 43°)와 상대 모드(ω = 0.00605)의 X, ζ₁, ζ₂ 복소 진폭.
+- **그림 2, 7**은 `uniform_disk_modes*_output.txt`, `three_body_*_output.txt`를 직접 읽는다. 읽은 값은 이전에 적어 넣은 값과 같고, Fig. 7에 빠져 있던 점 하나(g = 0.56 골, London + E₃ = 0.00745)가 더해졌다.
+- 원고: 유한 원판 절을 부록 C로 옮김. REVTeX 4.2 조판 10쪽 (`manuscript/main.pdf`).
